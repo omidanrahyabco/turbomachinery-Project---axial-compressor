@@ -1,0 +1,40 @@
+<!doctype html><html lang="fa" dir="rtl"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>M701JAC | Mach</title><style>body{margin:auto;max-width:970px;background:#f3f6f7;font:16px/1.9 Tahoma,Arial;color:#173248;padding:2%}section,header{background:white;padding:18px;border-radius:12px;margin:12px 0}header{background:#12354c;color:white}h1,h2{margin:0;font-size:21px}select{font:inherit;padding:5px;border-radius:6px;margin:5px}svg{width:100%;direction:ltr}table{width:100%;border-collapse:collapse;font-size:14px}td,th{padding:6px;border-bottom:1px solid #dfe7ed;text-align:center}b{color:#087972}small{color:#49657b}p{margin:.5em 0}label{display:inline-block}article{display:flex;flex-wrap:wrap;gap:12px}article section{flex:1;min-width:270px;margin:0}output{color:#b34016}</style>
+<header><h1>جریان در کمپرسور محوری M701JAC</h1>مدل آموزشی نقطهٔ مرجع ۴۴۸ مگاواتی • ۱۵ مرحله • ۳۰۰۰ دور بر دقیقه</header>
+<section><label>مرحله <select id="stage"></select></label><label>توان توزیع چرخش k <select id="power"><option>0</option><option selected>-0.5</option><option>-0.8</option></select></label><label>سطح مقطع <select id="station"><option>ورودی روتور</option><option>خروجی روتور و ورودی استاتور</option><option>خروجی استاتور</option></select></label>
+<div id="summary"></div></section>
+<article><section><h2>تغییر ماخ در ارتفاع پره</h2><div id="span"></div><small>محور افقی از ریشه تا نوک بر حسب درصد است. منحنی‌ها از بازسازی شعاعی مقطع انتخابی به دست آمده‌اند.</small></section>
+<section><h2>تغییر ماخ در ۱۵ مرحله</h2><div id="trend"></div><small>در نوک پره، برای مقطع انتخابی. خط عمودی مرحله انتخابی را نشان می‌دهد.</small></section></article>
+<section><b>آبی • ماخ مطلق　</b><span style="color:#cb4d1f">نارنجی • ماخ نسبی　</span>خاکستری • ماخ محوری. در استاتور ملاک فیزیکی ماخ مطلق است. خط‌چین ماخ یک را نشان می‌دهد.
+<h2>نتایج مدل یک‌بعدی در میان‌ارتفاع</h2><div id="tab"></div></section>
+<section><h2>آرایش بازشدهٔ ردیف‌ها روی سطح استوانه‌ای</h2><div id="blades"></div><div id="ang"></div>
+<small>جریان از چپ به راست و حرکت روتور رو به بالاست. خطوط میانی با شیب زاویه‌های جریان نسبی در روتور و مطلق در استاتور رسم شده‌اند. ضخامت، گام و فاصلهٔ ردیف‌ها نمایشی و اختلاف زاویهٔ فلز با جریان در رسم صفر است. از شکل، مساحت گلوگاه و محل شوک قابل استخراج نیست.</small></section>
+<section><h2>دامنه اعتبار</h2>فرض‌های محاسبه شامل بازده پلی‌تروپیک ۰٫۸۶، قطر نوک ۲٫۶۲۶ متر، سرعت محوری مبنا ۱۷۰ متر بر ثانیه، واکنش ۵۰٪، خروج محوری و نبود برداشت، انسداد و میعان است. برای برآورد فشار بین روتور و استاتور، نیمی از تولید آنتروپی هر مرحله به روتور تخصیص یافته است. در مدل شعاعی، هر مقطع جداگانه با آنتالپی و آنتروپی سکون یکنواخت و چرخش متناسب با توان k شعاع، به دبی ۷۴۴٫۶۴ کیلوگرم بر ثانیه مقید شده است. این کار یک حل سه‌بعدی پیوسته نیست. نتایج بیانگر هندسه و مقادیر اندازه‌گیری‌شدهٔ سازنده نیستند.</section>
+<script>
+const [mean,rad,diff,st]=DATA_JSON;
+const el=id=>document.getElementById(id),fmt=x=>x.toFixed(3);
+for(let i=1;i<=15;i++)el('stage').add(new Option(i,i));
+function plot(a,span,n){
+let x=i=>43+350*i/(a.length-1),y=v=>224-v*165;
+let g='<svg viewBox="0 0 420 258" font-family="Arial" font-size="12">';
+for(let v of [0,.25,.5,.75,1,1.25])g+='<path stroke="'+(v==1?'#9b4726':'#dfe7ed')+'" stroke-dasharray="4 3" d="M43 '+y(v)+'h350"/><text x="5" y="'+(y(v)+4)+'">'+v+'</text>';
+if(!span)g+='<path d="M'+x(n)+' 15v209" stroke="#92acb2"/>';
+a.forEach((v,i)=>{if(!span||i%4==0)g+='<text x="'+x(i)+'" y="244" text-anchor="middle">'+(span?i*5+'%':i+1)+'</text>'});
+for(let [f,c] of [['Mx','#687985'],['Mabs','#087972'],['Mrel','#cb4d1f']]){
+g+='<polyline fill="none" stroke="'+c+'" stroke-width="2.6" points="'+a.map((v,i)=>x(i)+','+y(v[f])).join(' ')+'"/>';
+a.forEach((v,i)=>g+='<circle fill="'+c+'" cx="'+x(i)+'" cy="'+y(v[f])+'" r="3"><title>'+f+' '+fmt(v[f])+'</title></circle>')}
+return g+'</svg>'}
+function draw(){
+let n=el('stage').selectedIndex,j=el('station').selectedIndex,k=+el('power').value,t=st[n],a=rad.filter(v=>v.exponent==k&&v.station==j+1),b=a.filter(v=>v.stage==n+1),f=j?'Mabs':'Mrel';
+el('summary').innerHTML='ماخ '+(j?'مطلق':'نسبی')+' در ریشه، نیمه و نوک　 <output dir="ltr">'+[0,10,20].map(i=>fmt(b[i][f])).join('　 /　 ')+'</output>';
+el('span').innerHTML=plot(b,true,n);el('trend').innerHTML=plot(a.filter(v=>v.span==1),false,n);
+el('tab').innerHTML='<table><tr><th>مقطع</th><th>Mx</th><th>M</th><th>Mrel</th><th>p (kPa)</th><th>T (K)</th></tr>'+mean.slice(n*3,n*3+3).map((v,i)=>'<tr><td>'+['ورود','بین دو ردیف','خروج'][i]+'</td>'+[v.Mx,v.Mabs,i==2?null:v.Mrel,v.p_kPa,v.T_K].map(w=>'<td>'+(w==null?'—':fmt(w))+'</td>').join('')+'</tr>').join('')+'</table>';
+let g='<svg viewBox="0 0 760 322"><defs><marker id="arr" markerWidth="7" markerHeight="7" refX="6" refY="3" orient="auto"><path d="M0 0L6 3L0 6Z" fill="#627887"/></marker></defs>';
+for(let [x,p,q,c,name] of [[152,t.beta1,t.beta2,'#087972','Rotor · W'],[473,t.alpha2,t.alpha3,'#305577','Stator · C']]){
+let u=-Math.tan(p*Math.PI/180),v=-Math.tan(q*Math.PI/180),d=55*(u+v);
+g+='<text x="'+(x+55)+'" y="19" text-anchor="middle" fill="'+c+'">'+name+'</text>';
+for(let i=-1;i<=1;i++){let y=173+i*58-d/2;
+g+='<path fill="'+c+'" d="M'+x+' '+y+' c 30 '+(30*u-13)+' 80 '+(d-30*v-7)+' 110 '+d+' c -30 '+(-30*v+4)+' -80 '+(30*u-d+10)+' -110 '+(-d)+'Z"/>'}
+g+='<path stroke="#627887" stroke-width="2" marker-end="url(#arr)" d="M'+(x-37)+' '+(173-d/2-37*u)+' l 32 '+32*u+' M'+(x+117)+' '+(173+d/2+7*v)+' l 32 '+32*v+'"/>'}
+el('blades').innerHTML=g+'<path d="M56 207v-78" stroke="#627887" marker-end="url(#arr)"/><text x="36" y="166">U</text></svg>';
+el('ang').innerHTML='<p dir="ltr">β₁ → β₂ = '+t.beta1.toFixed(1)+'° → '+t.beta2.toFixed(1)+'°　 |　 α₂ → α₃ = '+t.alpha2.toFixed(1)+'° → '+t.alpha3.toFixed(1)+'°</p>'}
+document.querySelectorAll('select').forEach(e=>e.onchange=draw);draw()</script></html>

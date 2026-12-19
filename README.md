@@ -1,3 +1,11 @@
+# فاینال ۲ | Final 2 · M701JAC
+
+[مدل جدید و فایل‌های هر مرحله](Final-2/README.md) · [دانلود اسمبلی SolidWorks](https://github.com/omidanrahyabco/turbomachinery-Project---axial-compressor/raw/refs/heads/final-2/Final-2/outputs/Gap633/SolidWorks633.zip) · [همه قطعات](Final-2/outputs/Gap633/Native) · [تک‌بدنه STEP](Final-2/outputs/Gap633/SingleBody)
+
+![G633](Final-2/outputs/Gap633/Cutaway.png)
+
+---
+
 # AI-Assisted Reverse Engineering of an Axial-Flow Compressor
 
 **Turbomachinery course project, Amirkabir University of Technology (Tehran Polytechnic)**

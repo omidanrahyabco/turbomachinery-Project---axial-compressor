@@ -1,0 +1,87 @@
+# encoding: utf-8
+# Ansys Workbench 2024 R2 journal - CFX single-passage runs (Rotor 37 validation, M701JAC R1 at ISO and Tehran hot day)
+# Run from Workbench: File > Scripting > Run Script File...   Input: ANSYS\cfd\runs\cases.csv and one folder per case.
+# Results: ANSYS\cfd\runs\cfd_results.csv (one line per run), logs in each case folder and cfd_journal_log.txt.
+import os, csv, traceback
+SetScriptVersion(Version="24.2")
+Reset()
+
+BASE = r"C:\Users\Melika\Desktop\comp X\Final-4\WB37E"
+log = open(os.path.join(BASE, "cfd_journal_log.txt"), "a")
+def say(t):
+    log.write(str(t) + "\n"); log.flush()
+
+rows = list(csv.DictReader(open(os.path.join(BASE, "cases.csv"))))
+only = os.path.join(BASE, "only_cases.txt")          # optional: restrict to listed cases
+if os.path.exists(only):
+    keep = [l.strip() for l in open(only) if l.strip()]
+    rows = [r for r in rows if r["case"] in keep]
+cases = []
+for r in rows:
+    if r["case"] not in cases:
+        cases.append(r["case"])
+res_path = os.path.join(BASE, "cfd_results.csv").replace("\\", "/")
+if not os.path.exists(res_path):
+    open(res_path, "w").write("case,point,p_out_set_Pa,mdot_passage_in,mdot_passage_out,pt_in,tt_in,pt_out,tt_out,p_out,PR,TR,eta_is,mdot_total\n")
+say("cases: %s" % cases)
+
+POST = r'''!($m1,$u)=evaluate("massFlow()\@INLET");
+!($m2,$u)=evaluate("massFlow()\@OUTLET");
+!($p1,$u)=evaluate("massFlowAve(Total Pressure in Stn Frame)\@INLET");
+!($t1,$u)=evaluate("massFlowAve(Total Temperature in Stn Frame)\@INLET");
+!($p2,$u)=evaluate("massFlowAve(Total Pressure in Stn Frame)\@OUTLET");
+!($t2,$u)=evaluate("massFlowAve(Total Temperature in Stn Frame)\@OUTLET");
+!($ps,$u)=evaluate("areaAve(Pressure)\@OUTLET");
+!$pr=$p2/$p1; $tr=$t2/$t1; $g=1.4; $eta=($pr**(($g-1)/$g)-1)/($tr-1);
+!open(OUT, ">>@@RES@@"); print OUT "@@CASE@@,@@POINT@@,@@PSET@@,$m1,$m2,$p1,$t1,$p2,$t2,$ps,$pr,$tr,$eta,".(abs($m1)*@@NB@@)."\n"; close(OUT);
+'''
+
+for case in cases:
+    d = os.path.join(BASE, case)
+    try:
+        say("=== %s" % case)
+        t = GetTemplate(TemplateName="Fluid Flow", Solver="CFX")
+        s = t.CreateSystem(Name=case)
+        s.DisplayText = case
+        s.GetContainer(ComponentName="Geometry").SetFile(FilePath=os.path.join(d, "passage.stp"))
+        s.GetComponent(Name="Mesh").Refresh()
+        mesh = s.GetContainer(ComponentName="Mesh")
+        mesh.Edit(Interactive=False)
+        cmd = open(os.path.join(d, "mesh_script.py")).read()
+        cmd = cmd.replace("@@INFO@@", os.path.join(d, "passage.json")).replace("@@LOG@@", os.path.join(d, "mesh_log.txt"))
+        mesh.SendCommand(Language="Python", Command=cmd)
+        mesh.Exit()
+        if 'done' not in open(os.path.join(d,'mesh_log.txt')).read(): raise Exception('Mesh validation failed')
+        s.GetComponent(Name="Mesh").Update(AllDependencies=True)
+        say("mesh updated")
+        for r in [x for x in rows if x["case"] == case]:
+            pt = r["point"]
+            try:
+                s.GetComponent(Name="Setup").Refresh()
+                setup = s.GetContainer(ComponentName="Setup")
+                setup.Edit(Interactive=False)
+                setup.SendCommand(Command=open(os.path.join(d, "setup_%s.ccl" % pt)).read())
+                setup.Exit()
+                say("%s %s: setup sent" % (case, pt))
+                s.GetComponent(Name="Solution").Update(AllDependencies=True)
+                say("%s %s: solved" % (case, pt))
+                res = s.GetContainer(ComponentName="Results")
+                res.Edit(Interactive=False)
+                post = POST.replace("@@RES@@", res_path).replace("@@CASE@@", case).replace("@@POINT@@", pt)\
+                           .replace("@@PSET@@", r["p_out_Pa"]).replace("@@NB@@", r["blades"])
+                res.SendCommand(Command=post)
+                res.Exit()
+                say("%s %s: post done" % (case, pt))
+            except Exception:
+                say("%s %s FAILED\n%s" % (case, pt, traceback.format_exc()))
+            Save(FilePath=os.path.join(BASE, "M701JAC_CFD.wbpj"), Overwrite=True)
+    except Exception:
+        say("%s FAILED\n%s" % (case, traceback.format_exc()))
+say("journal end")
+log.close()
+
+
+
+
+
+

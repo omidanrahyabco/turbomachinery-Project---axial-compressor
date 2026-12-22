@@ -1,3 +1,9 @@
+# فاینال مرتب‌شده ۱
+
+[راهنمای کل پروژه](Final-Organized-1/README.md) · [گزارش مش Rotor 37](Final-Organized-1/ANSYS/Rotor37/01-Mesh/README.md) · [گزارش اجرای CFX](Final-Organized-1/ANSYS/Rotor37/02-CFX/README.md)
+
+---
+
 # فاینال ۲ | Final 2 · M701JAC
 
 [مدل جدید و فایل‌های هر مرحله](Final-2/README.md) · [دانلود اسمبلی SolidWorks](https://github.com/omidanrahyabco/turbomachinery-Project---axial-compressor/raw/refs/heads/final-2/Final-2/outputs/Gap633/SolidWorks633.zip) · [همه قطعات](Final-2/outputs/Gap633/Native) · [تک‌بدنه STEP](Final-2/outputs/Gap633/SingleBody)

@@ -1,0 +1,49 @@
+component,material_id,material,T_ISO_C,T_hot_upper_C,max_service_C,margin_C,status,rationale
+IGV,17-4PH,17-4PH (GTD-450-type surrogate),15.0,38.9,315,276.1,OK,variable inlet guide vane; wettest row: coat against pitting
+R1,Ti64,Ti-6Al-4V,46.0,72.5,350,277.5,OK,long front rotors: high specific strength (centrifugal load)
+S1,17-4PH,17-4PH (GTD-450-type surrogate),46.0,72.5,315,242.5,OK,variable stator (VSV) row; wet front stages: coat against pitting
+R2,Ti64,Ti-6Al-4V,81.1,110.5,350,239.5,OK,long front rotors: high specific strength (centrifugal load)
+S2,17-4PH,17-4PH (GTD-450-type surrogate),81.1,110.5,315,204.5,OK,variable stator (VSV) row; wet front stages: coat against pitting
+R3,Ti64,Ti-6Al-4V,117.3,149.7,350,200.3,OK,long front rotors: high specific strength (centrifugal load)
+S3,17-4PH,17-4PH (GTD-450-type surrogate),117.3,149.7,315,165.3,OK,variable stator (VSV) row; wet front stages: coat against pitting
+R4,17-4PH,17-4PH (GTD-450-type surrogate),154.1,189.5,315,125.5,OK,high strength while below ~315 C
+S4,17-4PH,17-4PH (GTD-450-type surrogate),154.1,189.5,315,125.5,OK,below ~315 C
+R5,17-4PH,17-4PH (GTD-450-type surrogate),191.3,229.8,315,85.2,OK,high strength while below ~315 C
+S5,17-4PH,17-4PH (GTD-450-type surrogate),191.3,229.8,315,85.2,OK,below ~315 C
+R6,17-4PH,17-4PH (GTD-450-type surrogate),228.7,270.3,315,44.7,OK,high strength while below ~315 C
+S6,17-4PH,17-4PH (GTD-450-type surrogate),228.7,270.3,315,44.7,OK,below ~315 C
+R7,AISI422,AISI 422 (12Cr-Mo-V-W),266.2,310.9,480,169.1,OK,12Cr-Mo-V: creep strength to ~480 C
+S7,AISI403,AISI 403 / 410 (12Cr),266.2,310.9,450,139.1,OK,lightly loaded stator: plain 12Cr is sufficient
+R8,AISI422,AISI 422 (12Cr-Mo-V-W),303.5,351.3,480,128.7,OK,12Cr-Mo-V: creep strength to ~480 C
+S8,AISI403,AISI 403 / 410 (12Cr),303.5,351.3,450,98.7,OK,lightly loaded stator: plain 12Cr is sufficient
+R9,AISI422,AISI 422 (12Cr-Mo-V-W),340.4,391.2,480,88.8,OK,12Cr-Mo-V: creep strength to ~480 C
+S9,AISI403,AISI 403 / 410 (12Cr),340.4,391.2,450,58.8,OK,lightly loaded stator: plain 12Cr is sufficient
+R10,AISI422,AISI 422 (12Cr-Mo-V-W),376.7,430.6,480,49.4,OK,12Cr-Mo-V: creep strength to ~480 C
+S10,AISI422,AISI 422 (12Cr-Mo-V-W),376.7,430.6,480,49.4,OK,stator above plain-12Cr limit on hot day: 12Cr-Mo-V
+R11,AISI422,AISI 422 (12Cr-Mo-V-W),412.3,469.1,480,10.9,CHECK,12Cr-Mo-V: creep strength to ~480 C
+S11,AISI422,AISI 422 (12Cr-Mo-V-W),412.3,469.1,480,10.9,CHECK,stator above plain-12Cr limit on hot day: 12Cr-Mo-V
+R12,A286,A-286,447.0,506.7,650,143.3,OK,rear rotors above 12Cr limit on hot day (IN718 is the higher-strength alternative)
+S12,A286,A-286,447.0,506.7,650,143.3,OK,rear stators above 12Cr limit on hot day
+R13,A286,A-286,480.8,543.3,650,106.7,OK,rear rotors above 12Cr limit on hot day (IN718 is the higher-strength alternative)
+S13,A286,A-286,480.8,543.3,650,106.7,OK,rear stators above 12Cr limit on hot day
+R14,A286,A-286,511.8,576.9,650,73.1,OK,rear rotors above 12Cr limit on hot day (IN718 is the higher-strength alternative)
+S14,A286,A-286,511.8,576.9,650,73.1,OK,rear stators above 12Cr limit on hot day
+R15,A286,A-286,538.5,605.8,650,44.2,OK,rear rotors above 12Cr limit on hot day (IN718 is the higher-strength alternative)
+S15,A286,A-286,538.5,605.8,650,44.2,OK,rear stators above 12Cr limit on hot day
+Disc1,NiCrMoV,3.5NiCrMoV rotor forging,46.0,72.5,380,307.5,OK,front discs: low-alloy rotor steel
+Disc2,NiCrMoV,3.5NiCrMoV rotor forging,81.1,110.5,380,269.5,OK,front discs: low-alloy rotor steel
+Disc3,NiCrMoV,3.5NiCrMoV rotor forging,117.3,149.7,380,230.3,OK,front discs: low-alloy rotor steel
+Disc4,NiCrMoV,3.5NiCrMoV rotor forging,154.1,189.5,380,190.5,OK,front discs: low-alloy rotor steel
+Disc5,NiCrMoV,3.5NiCrMoV rotor forging,191.3,229.8,380,150.2,OK,front discs: low-alloy rotor steel
+Disc6,NiCrMoV,3.5NiCrMoV rotor forging,228.7,270.3,380,109.7,OK,front discs: low-alloy rotor steel
+Disc7,NiCrMoV,3.5NiCrMoV rotor forging,266.2,310.9,380,69.1,OK,front discs: low-alloy rotor steel
+Disc8,NiCrMoV,3.5NiCrMoV rotor forging,303.5,351.3,380,28.7,OK,front discs: low-alloy rotor steel
+Disc9,12CrDisk,Modified 12Cr forging (disc),340.4,391.2,550,158.8,OK,middle-rear discs: 12Cr forging
+Disc10,12CrDisk,Modified 12Cr forging (disc),376.7,430.6,550,119.4,OK,middle-rear discs: 12Cr forging
+Disc11,12CrDisk,Modified 12Cr forging (disc),412.3,469.1,550,80.9,OK,middle-rear discs: 12Cr forging
+Disc12,12CrDisk,Modified 12Cr forging (disc),447.0,506.7,550,43.3,OK,middle-rear discs: 12Cr forging
+Disc13,IN718,Inconel 718,480.8,543.3,650,106.7,OK,last discs above 12Cr limit on hot day
+Disc14,IN718,Inconel 718,511.8,576.9,650,73.1,OK,last discs above 12Cr limit on hot day
+Disc15,IN718,Inconel 718,538.5,605.8,650,44.2,OK,last discs above 12Cr limit on hot day
+Inlet casing,GJS400,EN-GJS-400-18 ductile iron,15.0,38.9,350,311.1,OK,MHI family practice: nodular cast iron inlet casing
+Compressor casing (rear end),WC9,ASTM A217 WC9 (2.25Cr-1Mo cast steel),538.5,605.8,565,-40.8,EXCEEDED,MHI family practice: cast steel casing; Cr-Mo grade. Gas total T is an upper bound for the wall: confirm with the casing thermal model

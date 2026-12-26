@@ -1,0 +1,7 @@
+row,hub,tip,predicted_min_excess_pts,status
+R1,0.116,0.048,1.2715747442346979,candidate only - requires new solve
+R2,0.101,0.062,1.2554976748308453,candidate only - requires new solve
+R3,0.088,0.11,1.4674617582421987,candidate only - requires new solve
+R5,0.092,0.115,0.9580778980847791,candidate only - requires new solve
+R7,0.083,0.092,1.3666821090501187,candidate only - requires new solve
+R8,0.094,0.096,1.219929384054845,candidate only - requires new solve

@@ -1,0 +1,5 @@
+site,T_K,T_C,p_Pa,RH,w_kg_kg,x_vapour,wet_bulb_C,density_kg_m3,theta,delta,corrected_speed_pct,mass_flow_ratio_const_corrected_flow,density_ratio_vs_iso,role,source
+iso,288.15,15.0,101325.0,0.599749,0.006344,0.010096,10.815335,1.220315,1.0,1.0,100.0,1.0,1.0,design point; catalogue comparison,ISO 2314 reference conditions
+tehran_annual,291.45,18.3,87944.52233,0.4,0.006009,0.009569,10.597753,1.047383,1.011452,0.867945,99.432253,0.863017,0.858289,site rating point (annual mean),T: [JMA] mean of monthly normals; p: [NOAA]; RH 40 % is an ASSUMPTION (no verified annual-mean source found)
+tehran_hot,312.038889,38.888889,87944.52233,0.112201,0.005571,0.008878,17.44703,0.978532,1.082904,0.867945,96.09592,0.83406,0.801868,"hot day: lowest corrected speed, max metal temperature, min output",[NOAA] 0.4 % cooling design dry bulb with coincident humidity ratio
+tehran_cold,268.15,-5.0,87944.52233,0.701618,0.002,0.003205,-6.452739,1.141141,0.930592,0.867945,103.662198,0.899731,0.93512,"cold day: highest corrected speed, IGV closure, surge-margin check, icing check",[NOAA] 99.6 % heating design dry bulb with coincident humidity ratio

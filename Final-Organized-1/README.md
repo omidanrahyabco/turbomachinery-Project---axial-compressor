@@ -15,3 +15,9 @@
 | [۱. مش Rotor 37](ANSYS/Rotor37/01-Mesh/README.md) | ۴۲۴٬۶۴۶ گره و ۱٬۶۵۳٬۱۹۹ المان |
 | [۲. اجرای CFX](ANSYS/Rotor37/02-CFX/README.md) | سه توقف در Setup، بدون نتیجه حل جریان |
 | [مدل Workbench و داده‌های خام](ANSYS/Rotor37/Project) | نسخهٔ ثبت‌شدهٔ WB37E |
+
+## مدل‌ها و خروجی‌های بعد از Final-2
+
+- [Final-3](Final-3/README.md) کالیبراسیون، شرایط تهران، Rotor 37، ورودی‌های CFD و مقایسه با آزمایش را توضیح می‌دهد.
+- [Final-4](Final-4/README.md) محاسبات اصلاح لقی، هندسه، تصویر وضعیت تحقیقات و فایل‌های بازتولید را دارد.
+- [Mechanical](ANSYS/Mechanical/README.md) روش ANSYS و نتایج سه مجموعهٔ حل را در اختیار می‌گذارد. [Final-3](ANSYS/Mechanical/Final-3) · [Final-4 پایه](ANSYS/Mechanical/Final-4-Base) · [Final-4 آزمایشی](ANSYS/Mechanical/Final-4-Trial)

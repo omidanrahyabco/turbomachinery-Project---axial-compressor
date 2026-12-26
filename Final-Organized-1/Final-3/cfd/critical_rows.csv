@@ -1,0 +1,10 @@
+row,iso,tehran_annual,tehran_hot,tehran_cold
+R1,supersonic relative inflow (shock),supersonic relative inflow (shock),supersonic relative inflow (shock),supersonic relative inflow (shock)
+R2,supersonic relative inflow (shock),supersonic relative inflow (shock),supersonic relative inflow (shock),supersonic relative inflow (shock)
+R3,,,,supersonic relative inflow (shock)
+R13,hot gap < 0.2 mm (rub risk),hot gap < 0.2 mm (rub risk),hot gap < 0.2 mm (rub risk),hot gap < 0.2 mm (rub risk)
+S13,hot gap < 0.2 mm (rub risk),hot gap < 0.2 mm (rub risk),hot gap < 0.2 mm (rub risk),hot gap < 0.2 mm (rub risk)
+R14,hot gap < 0.2 mm (rub risk),hot gap < 0.2 mm (rub risk),hot gap < 0.2 mm (rub risk),hot gap < 0.2 mm (rub risk)
+S14,hot gap < 0.2 mm (rub risk),hot gap < 0.2 mm (rub risk),hot gap < 0.2 mm (rub risk),hot gap < 0.2 mm (rub risk)
+R15,hot gap < 0.2 mm (rub risk),hot gap < 0.2 mm (rub risk),hot gap < 0.2 mm (rub risk),hot gap < 0.2 mm (rub risk)
+S15,hot gap < 0.2 mm (rub risk),hot gap < 0.2 mm (rub risk),hot gap < 0.2 mm (rub risk),hot gap < 0.2 mm (rub risk)

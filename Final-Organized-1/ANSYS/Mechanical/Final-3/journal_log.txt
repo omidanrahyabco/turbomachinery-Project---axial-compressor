@@ -1,0 +1,202 @@
+rows: ['R1']
+R1 finished
+journal end
+rows: ['R1', 'S1', 'R2', 'S2', 'R3', 'S3', 'R4', 'S4', 'R5', 'S5', 'R6', 'S6', 'R7', 'S7', 'R8', 'S8', 'R9', 'S9', 'R10', 'S10', 'R11', 'S11', 'R12', 'S12', 'R13', 'S13', 'R14', 'S14', 'R15', 'S15']
+R1 finished
+S1 finished
+R2 finished
+S2 FAILED
+Traceback (most recent call last):
+  File "C:\Users\Melika\Desktop\Comp M701JAC\ANSYS\scripts\blades_journal.wbjn", line 49, in <module>
+    s1.GetComponent(Name="Model").Refresh()
+Exception: Unable to attach to geometry file C:\Users\Melika\Desktop\Comp M701JAC\ANSYS\geometry\Blades\S2.stp. Unable to attach geometry.
+
+R3 FAILED
+Traceback (most recent call last):
+  File "C:\Users\Melika\Desktop\Comp M701JAC\ANSYS\scripts\blades_journal.wbjn", line 49, in <module>
+    s1.GetComponent(Name="Model").Refresh()
+Exception: Unable to attach to geometry file C:\Users\Melika\Desktop\Comp M701JAC\ANSYS\geometry\Blades\R3.stp. Unable to attach geometry.
+
+S3 FAILED
+Traceback (most recent call last):
+  File "C:\Users\Melika\Desktop\Comp M701JAC\ANSYS\scripts\blades_journal.wbjn", line 49, in <module>
+    s1.GetComponent(Name="Model").Refresh()
+Exception: Unable to attach to geometry file C:\Users\Melika\Desktop\Comp M701JAC\ANSYS\geometry\Blades\S3.stp. Unable to attach geometry.
+
+R4 FAILED
+Traceback (most recent call last):
+  File "C:\Users\Melika\Desktop\Comp M701JAC\ANSYS\scripts\blades_journal.wbjn", line 49, in <module>
+    s1.GetComponent(Name="Model").Refresh()
+Exception: Unable to attach to geometry file C:\Users\Melika\Desktop\Comp M701JAC\ANSYS\geometry\Blades\R4.stp. Unable to attach geometry.
+
+S4 FAILED
+Traceback (most recent call last):
+  File "C:\Users\Melika\Desktop\Comp M701JAC\ANSYS\scripts\blades_journal.wbjn", line 49, in <module>
+    s1.GetComponent(Name="Model").Refresh()
+Exception: Unable to attach to geometry file C:\Users\Melika\Desktop\Comp M701JAC\ANSYS\geometry\Blades\S4.stp. Unable to attach geometry.
+
+R5 FAILED
+Traceback (most recent call last):
+  File "C:\Users\Melika\Desktop\Comp M701JAC\ANSYS\scripts\blades_journal.wbjn", line 49, in <module>
+    s1.GetComponent(Name="Model").Refresh()
+Exception: Unable to attach to geometry file C:\Users\Melika\Desktop\Comp M701JAC\ANSYS\geometry\Blades\R5.stp. Unable to attach geometry.
+
+S5 FAILED
+Traceback (most recent call last):
+  File "C:\Users\Melika\Desktop\Comp M701JAC\ANSYS\scripts\blades_journal.wbjn", line 49, in <module>
+    s1.GetComponent(Name="Model").Refresh()
+Exception: Unable to attach to geometry file C:\Users\Melika\Desktop\Comp M701JAC\ANSYS\geometry\Blades\S5.stp. Unable to attach geometry.
+
+R6 FAILED
+Traceback (most recent call last):
+  File "C:\Users\Melika\Desktop\Comp M701JAC\ANSYS\scripts\blades_journal.wbjn", line 49, in <module>
+    s1.GetComponent(Name="Model").Refresh()
+Exception: Unable to attach to geometry file C:\Users\Melika\Desktop\Comp M701JAC\ANSYS\geometry\Blades\R6.stp. Unable to attach geometry.
+
+S6 FAILED
+Traceback (most recent call last):
+  File "C:\Users\Melika\Desktop\Comp M701JAC\ANSYS\scripts\blades_journal.wbjn", line 49, in <module>
+    s1.GetComponent(Name="Model").Refresh()
+Exception: Unable to attach to geometry file C:\Users\Melika\Desktop\Comp M701JAC\ANSYS\geometry\Blades\S6.stp. Unable to attach geometry.
+
+R7 FAILED
+Traceback (most recent call last):
+  File "C:\Users\Melika\Desktop\Comp M701JAC\ANSYS\scripts\blades_journal.wbjn", line 49, in <module>
+    s1.GetComponent(Name="Model").Refresh()
+Exception: Unable to attach to geometry file C:\Users\Melika\Desktop\Comp M701JAC\ANSYS\geometry\Blades\R7.stp. Unable to attach geometry.
+
+S7 FAILED
+Traceback (most recent call last):
+  File "C:\Users\Melika\Desktop\Comp M701JAC\ANSYS\scripts\blades_journal.wbjn", line 49, in <module>
+    s1.GetComponent(Name="Model").Refresh()
+Exception: Unable to attach to geometry file C:\Users\Melika\Desktop\Comp M701JAC\ANSYS\geometry\Blades\S7.stp. Unable to attach geometry.
+
+R8 FAILED
+Traceback (most recent call last):
+  File "C:\Users\Melika\Desktop\Comp M701JAC\ANSYS\scripts\blades_journal.wbjn", line 49, in <module>
+    s1.GetComponent(Name="Model").Refresh()
+Exception: Unable to attach to geometry file C:\Users\Melika\Desktop\Comp M701JAC\ANSYS\geometry\Blades\R8.stp. Unable to attach geometry.
+
+S8 FAILED
+Traceback (most recent call last):
+  File "C:\Users\Melika\Desktop\Comp M701JAC\ANSYS\scripts\blades_journal.wbjn", line 49, in <module>
+    s1.GetComponent(Name="Model").Refresh()
+Exception: Unable to attach to geometry file C:\Users\Melika\Desktop\Comp M701JAC\ANSYS\geometry\Blades\S8.stp. Unable to attach geometry.
+
+R9 FAILED
+Traceback (most recent call last):
+  File "C:\Users\Melika\Desktop\Comp M701JAC\ANSYS\scripts\blades_journal.wbjn", line 49, in <module>
+    s1.GetComponent(Name="Model").Refresh()
+Exception: Unable to attach to geometry file C:\Users\Melika\Desktop\Comp M701JAC\ANSYS\geometry\Blades\R9.stp. Unable to attach geometry.
+
+S9 FAILED
+Traceback (most recent call last):
+  File "C:\Users\Melika\Desktop\Comp M701JAC\ANSYS\scripts\blades_journal.wbjn", line 49, in <module>
+    s1.GetComponent(Name="Model").Refresh()
+Exception: Unable to attach to geometry file C:\Users\Melika\Desktop\Comp M701JAC\ANSYS\geometry\Blades\S9.stp. Unable to attach geometry.
+
+R10 FAILED
+Traceback (most recent call last):
+  File "C:\Users\Melika\Desktop\Comp M701JAC\ANSYS\scripts\blades_journal.wbjn", line 49, in <module>
+    s1.GetComponent(Name="Model").Refresh()
+Exception: Unable to attach to geometry file C:\Users\Melika\Desktop\Comp M701JAC\ANSYS\geometry\Blades\R10.stp. Unable to attach geometry.
+
+S10 FAILED
+Traceback (most recent call last):
+  File "C:\Users\Melika\Desktop\Comp M701JAC\ANSYS\scripts\blades_journal.wbjn", line 49, in <module>
+    s1.GetComponent(Name="Model").Refresh()
+Exception: Unable to attach to geometry file C:\Users\Melika\Desktop\Comp M701JAC\ANSYS\geometry\Blades\S10.stp. Unable to attach geometry.
+
+R11 FAILED
+Traceback (most recent call last):
+  File "C:\Users\Melika\Desktop\Comp M701JAC\ANSYS\scripts\blades_journal.wbjn", line 49, in <module>
+    s1.GetComponent(Name="Model").Refresh()
+Exception: Unable to attach to geometry file C:\Users\Melika\Desktop\Comp M701JAC\ANSYS\geometry\Blades\R11.stp. Unable to attach geometry.
+
+S11 FAILED
+Traceback (most recent call last):
+  File "C:\Users\Melika\Desktop\Comp M701JAC\ANSYS\scripts\blades_journal.wbjn", line 49, in <module>
+    s1.GetComponent(Name="Model").Refresh()
+Exception: Unable to attach to geometry file C:\Users\Melika\Desktop\Comp M701JAC\ANSYS\geometry\Blades\S11.stp. Unable to attach geometry.
+
+R12 FAILED
+Traceback (most recent call last):
+  File "C:\Users\Melika\Desktop\Comp M701JAC\ANSYS\scripts\blades_journal.wbjn", line 49, in <module>
+    s1.GetComponent(Name="Model").Refresh()
+Exception: Unable to attach to geometry file C:\Users\Melika\Desktop\Comp M701JAC\ANSYS\geometry\Blades\R12.stp. Unable to attach geometry.
+
+S12 FAILED
+Traceback (most recent call last):
+  File "C:\Users\Melika\Desktop\Comp M701JAC\ANSYS\scripts\blades_journal.wbjn", line 49, in <module>
+    s1.GetComponent(Name="Model").Refresh()
+Exception: Unable to attach to geometry file C:\Users\Melika\Desktop\Comp M701JAC\ANSYS\geometry\Blades\S12.stp. Unable to attach geometry.
+
+R13 FAILED
+Traceback (most recent call last):
+  File "C:\Users\Melika\Desktop\Comp M701JAC\ANSYS\scripts\blades_journal.wbjn", line 49, in <module>
+    s1.GetComponent(Name="Model").Refresh()
+Exception: Unable to attach to geometry file C:\Users\Melika\Desktop\Comp M701JAC\ANSYS\geometry\Blades\R13.stp. Unable to attach geometry.
+
+S13 FAILED
+Traceback (most recent call last):
+  File "C:\Users\Melika\Desktop\Comp M701JAC\ANSYS\scripts\blades_journal.wbjn", line 49, in <module>
+    s1.GetComponent(Name="Model").Refresh()
+Exception: Unable to attach to geometry file C:\Users\Melika\Desktop\Comp M701JAC\ANSYS\geometry\Blades\S13.stp. Unable to attach geometry.
+
+R14 FAILED
+Traceback (most recent call last):
+  File "C:\Users\Melika\Desktop\Comp M701JAC\ANSYS\scripts\blades_journal.wbjn", line 49, in <module>
+    s1.GetComponent(Name="Model").Refresh()
+Exception: Unable to attach to geometry file C:\Users\Melika\Desktop\Comp M701JAC\ANSYS\geometry\Blades\R14.stp. Unable to attach geometry.
+
+S14 FAILED
+Traceback (most recent call last):
+  File "C:\Users\Melika\Desktop\Comp M701JAC\ANSYS\scripts\blades_journal.wbjn", line 49, in <module>
+    s1.GetComponent(Name="Model").Refresh()
+Exception: Unable to attach to geometry file C:\Users\Melika\Desktop\Comp M701JAC\ANSYS\geometry\Blades\S14.stp. Unable to attach geometry.
+
+R15 FAILED
+Traceback (most recent call last):
+  File "C:\Users\Melika\Desktop\Comp M701JAC\ANSYS\scripts\blades_journal.wbjn", line 49, in <module>
+    s1.GetComponent(Name="Model").Refresh()
+Exception: Unable to attach to geometry file C:\Users\Melika\Desktop\Comp M701JAC\ANSYS\geometry\Blades\R15.stp. Unable to attach geometry.
+
+S15 FAILED
+Traceback (most recent call last):
+  File "C:\Users\Melika\Desktop\Comp M701JAC\ANSYS\scripts\blades_journal.wbjn", line 49, in <module>
+    s1.GetComponent(Name="Model").Refresh()
+Exception: Unable to attach to geometry file C:\Users\Melika\Desktop\Comp M701JAC\ANSYS\geometry\Blades\S15.stp. Unable to attach geometry.
+
+journal end
+rows: ['R1', 'S1', 'R2', 'S2', 'R3', 'S3', 'R4', 'S4', 'R5', 'S5', 'R6', 'S6', 'R7', 'S7', 'R8', 'S8', 'R9', 'S9', 'R10', 'S10', 'R11', 'S11', 'R12', 'S12', 'R13', 'S13', 'R14', 'S14', 'R15', 'S15']
+R1 finished
+S1 finished
+R2 finished
+S2 finished
+R3 finished
+S3 finished
+R4 finished
+S4 finished
+R5 finished
+S5 finished
+R6 finished
+S6 finished
+R7 finished
+S7 finished
+R8 finished
+S8 finished
+R9 finished
+S9 finished
+R10 finished
+S10 finished
+R11 finished
+S11 finished
+R12 finished
+S12 finished
+R13 finished
+S13 finished
+R14 finished
+S14 finished
+R15 finished
+S15 finished
+journal end

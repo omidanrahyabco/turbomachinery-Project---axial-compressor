@@ -1,0 +1,47 @@
+{
+ "span_scale": 1.033861819818706,
+ "dev_offset": -0.24455986621948725,
+ "eta_t": 0.8873895625678621,
+ "eta_gm": 0.978206053868237,
+ "cooling_fraction": 0.2,
+ "T4_base_K": 1985.5304424240735,
+ "turbine_capacity": 0.01326340160759323,
+ "LHV_J_kg": 50027079.79193056,
+ "catalogue": {
+  "P": 448.0,
+  "HR": 8182.0,
+  "m_exh": 765.0,
+  "T_exh": 663.0,
+  "PR": 25.0
+ },
+ "levelA": {
+  "744.65": {
+   "choke": "R2 exit choke"
+  },
+  "737.2": {
+   "choke": "S2 exit choke"
+  },
+  "729.75": {
+   "choke": "S3 exit choke"
+  },
+  "722.31": {
+   "choke": "R5 exit choke"
+  },
+  "714.86": {
+   "PR": 31.848215443024145,
+   "eta_p": 0.8895333697363244
+  }
+ },
+ "log": [
+  "LHV CH4 = 50.027 MJ/kg, fuel = 20.3531 kg/s, air = 744.6469 kg/s",
+  "Level A (unscaled Final-4, correlations unmodified): {744.6: {'choke': 'R2 exit choke'}, 737.2: {'choke': 'S2 exit choke'}, 729.8: {'choke': 'S3 exit choke'}, 722.3: {'choke': 'R5 exit choke'}, 714.9: {'PR': np.float64(31.848215443024145), 'eta_p': np.float64(0.8895333697363244)}}",
+  "ISO outer 1: span_scale=1.033202 dev_offset=-0.27077 PR=22.31865 eta_p=0.90740 max gap change=0.22109 mm",
+  "ISO outer 2: span_scale=1.033881 dev_offset=-0.24357 PR=24.98291 eta_p=0.90943 max gap change=0.02671 mm",
+  "ISO outer 3: span_scale=1.033862 dev_offset=-0.24456 PR=25.00000 eta_p=0.90944 max gap change=0.00017 mm",
+  "cycle calibration: eta_t=0.88739 eta_gm=0.97821 T4=1712.4 C T4mix=1504.5 C -> P=448.0000 MW HR=8182.000 Texh=663.0000 C exh=765.0000 kg/s",
+  "cooling-fraction sensitivity: [{'cooling_fraction': 0.15, 'eta_t': 0.8873507020712051, 'eta_gm': np.float64(0.978302899769557), 'T4_C': np.float64(1652.6736032407175), 'T4mix_C': np.float64(1504.4411774148653)}, {'cooling_fraction': 0.2, 'eta_t': 0.8873895625678612, 'eta_gm': np.float64(0.9782060538682394), 'T4_C': np.float64(1712.3804424240734), 'T4mix_C': np.float64(1504.4853944603037)}, {'cooling_fraction': 0.25, 'eta_t': 0.8873413453915386, 'eta_gm': np.float64(0.9783276314112745), 'T4_C': np.float64(1778.6530060304394), 'T4mix_C': np.float64(1504.430440443935)}]",
+  "tehran_annual: capacity residual=-8.20e-09 air=638.643 kg/s PR=24.7053 eta_p=0.9097 P=380.837 MW HR=8218.98 Texh=665.57 C exh=656.02 kg/s T3=501.5 C (22 s)",
+  "tehran_hot: capacity residual=2.15e-10 air=591.686 kg/s PR=22.9028 eta_p=0.9107 P=334.295 MW HR=8463.25 Texh=682.72 C exh=607.40 kg/s T3=532.9 C (21 s)",
+  "tehran_cold: capacity residual=1.44e-09 air=696.584 kg/s PR=26.9238 eta_p=0.9071 P=438.813 MW HR=7957.61 Texh=645.03 C exh=715.97 kg/s T3=465.1 C (77 s)"
+ ]
+}

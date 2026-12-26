@@ -21,3 +21,5 @@
 - [Final-3](Final-3/README.md) کالیبراسیون، شرایط تهران، Rotor 37، ورودی‌های CFD و مقایسه با آزمایش را توضیح می‌دهد.
 - [Final-4](Final-4/README.md) محاسبات اصلاح لقی، هندسه، تصویر وضعیت تحقیقات و فایل‌های بازتولید را دارد.
 - [Mechanical](ANSYS/Mechanical/README.md) روش ANSYS و نتایج سه مجموعهٔ حل را در اختیار می‌گذارد. [Final-3](ANSYS/Mechanical/Final-3) · [Final-4 پایه](ANSYS/Mechanical/Final-4-Base) · [Final-4 آزمایشی](ANSYS/Mechanical/Final-4-Trial)
+
+- [دانلود مدل‌های Workbench و آرشیو ANSYS](ANSYS/Archives/) شامل فهرست فایل‌ها و روش بازیابی هر بسته است.

@@ -1,0 +1,13 @@
+{
+  "name": "m701jac-final-video",
+  "private": true,
+  "scripts": {
+    "cad": "node mesh.js && node cad.js && python prepare.py",
+    "preview": "node render.js --preview",
+    "render": "node render.js"
+  },
+  "dependencies": {
+    "occt-import-js": "0.0.23",
+    "playwright-core": "1.66.1"
+  }
+}

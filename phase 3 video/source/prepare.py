@@ -26,7 +26,8 @@ data={p.stem:list(csv.DictReader(p.open(encoding='utf-8-sig'))) for p in Path('d
 data['sections']=[section(m) for m in meshes[:2]]
 Path('model.json').write_text(json.dumps(data))
 for p in Path('frames').glob('*.rgba'):
-    im=Image.frombytes('RGBA',(2400,1600),p.read_bytes())
+    size=(1500,1000) if p.stem.startswith('flow') else (2400,1600)
+    im=Image.frombytes('RGBA',size,p.read_bytes())
     bg=Image.new('RGB',im.size,'#081421')
     bg.paste(im,mask=im.getchannel('A'))
     bg.resize((1500,1000),Image.Resampling.LANCZOS).save(p.with_suffix('.jpg'),quality=96,subsampling=0)

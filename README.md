@@ -25,11 +25,11 @@ The project pursues two goals at the same time: learning how an axial compressor
 * **Phase 2 target machine: Mitsubishi Power M701JAC** (15-stage axial compressor, PR 25, 3000 rpm). Everything for it is in [`m701jac/`](m701jac/): source index, team dossier, assumption audit, dossier review, and the real-gas analysis with uncertainty ranges.
 * The Phase 1 proposal and video below were built around the MAPNA MGT-70(3). They are kept as submitted. Their assumed starting numbers (efficiency, constant c_p, equal stage pressure ratio, inlet velocity and so on) are reviewed in [`m701jac/docs/ASSUMPTIONS_AUDIT.md`](m701jac/docs/ASSUMPTIONS_AUDIT.md).
 
-## Final version · Day 1405
+## How an Axial Compressor Works · 28 December 2026
 
-[Download the M701JAC video](phase%203%20video/M701JAC_Final.mp4) · [Chapters, CAD and rendering source](phase%203%20video/)
+[Watch the M701JAC video](phase%203%20video/M701JAC_Final.mp4) · [Chapters, CAD and rendering source](phase%203%20video/)
 
-The 2 min 58 s video follows the Final-4 compressor redesign through 15 stages, from blade geometry and pressure rise to rotating stall and surge. The [earlier Phase 3 edit](video/AI_Assisted_Redesign_Axial_Compressor_M701JAC.mp4) is archived alongside the Phase 1 video.
+Follow air through all 15 stages in this 2 min 58 s animation. See how rotors add energy, stators recover static pressure, and rotating stall differs from surge. An [earlier edit](video/AI_Assisted_Redesign_Axial_Compressor_M701JAC.mp4) is also available.
 
 ## Phase 1 deliverables (submitted 24 Mehr 1405, MGT-70(3) target)
 

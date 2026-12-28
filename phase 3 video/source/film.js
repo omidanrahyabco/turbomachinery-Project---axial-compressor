@@ -60,7 +60,7 @@ function ruler(x, y, w, low, high, progress) {
   text(high, x + w, y + 61, 29, orange, 500, "right");
 }
 const cache = new Map();
-async function cad(name, x, y, w) {
+async function loadFrame(name) {
   if (!cache.has(name)) {
     const img = new Image();
     img.src = "frames/" + name + ".jpg";
@@ -68,6 +68,9 @@ async function cad(name, x, y, w) {
     if (cache.size > 8) cache.delete(cache.keys().next().value);
     cache.set(name, img);
   }
+}
+async function cad(name, x, y, w) {
+  await loadFrame(name);
   c.drawImage(cache.get(name), x, y, w, (w * 2) / 3);
 }
 function notes(items, x = 1270) {
@@ -80,7 +83,7 @@ function notes(items, x = 1270) {
 }
 function heading(section, title, caption) {
   text(section.toUpperCase(), 92, 82, 26, cyan, 700);
-  text("M701JAC    /    FINAL VERSION", 1828, 82, 25, muted, 600, "right");
+  text("M701JAC    /    AXIAL COMPRESSOR", 1828, 82, 25, muted, 600, "right");
   text(title, 88, 175, 68, white, 650);
   line(92, 901, 1828, 901);
   text(caption, 92, 980, 38, white, 500, "left", 1720);
@@ -155,15 +158,29 @@ function cascade(t, pressure) {
     c.fillRect(x, y, w, h);
     c.globalAlpha = 1;
   }
-  for (let i = 0; i < 24; i++) {
-    const xx = x + ((i * 117 + t * 136) % w);
-    for (let j = 0; j < 4; j++) {
-      const yy = y + ((i * 63 + j * 135 + 50 * Math.sin(xx / 230)) % h);
-      line(xx, yy, xx + 15, yy - 5, "#97d6ee60", 2);
-    }
+  // Approximate absolute motion using row velocities, with 1.82 px per mm.
+  for (let i = 0; i < 95; i++) {
+    const dx = (i * 117 + t * 190 * 1.82) % w;
+    const xx = x + dx;
+    const turn = clamp((dx - 100) / 320) - clamp((dx - 630) / 345);
+    const lift =
+      0.54 * dx +
+      0.54 *
+        (160 * clamp((dx - 100) / 320) ** 2 +
+          Math.max(0, dx - 420) -
+          172.5 * clamp((dx - 630) / 345) ** 2 -
+          Math.max(0, dx - 975));
+    const yy = y + ((i * 73 - lift + 3 * h) % h);
+    line(xx, yy, xx + 16, yy - 16 * (0.54 + 0.54 * turn), "#c8ebffc0", 2);
   }
   for (let i = -3; i <= 3; i++) {
-    bladeSection(360, 510 + i * 318 - ((t * 105) % 318), 1.82, 0, cyan);
+    bladeSection(
+      360,
+      510 + i * 318 - ((t * 339.583531 * 1.82) % 318),
+      1.82,
+      0,
+      cyan,
+    );
     bladeSection(905, 510 + i * 302, 1.82, 1, orange);
   }
   c.restore();
@@ -245,7 +262,7 @@ function stall(t) {
     y = 541,
     r = 291;
   for (let i = 0; i < 39; i++) {
-    const a = (i * tau) / 39 + t * 1.55;
+    const a = (i * tau) / 39 + (t * tau) / 4;
     c.save();
     c.translate(x, y);
     c.rotate(a);
@@ -264,7 +281,7 @@ function stall(t) {
     c.strokeStyle = muted;
     c.stroke();
   }
-  const a = t * 0.775;
+  const a = (t * tau) / 8;
   c.beginPath();
   c.arc(x, y, 224, a - 0.52, a + 0.52);
   c.strokeStyle = "#ff5458ba";
@@ -331,11 +348,165 @@ function surge(t) {
   text("Reverse", 164, 842, 29, red);
   text("Forward", 1660, 842, 29, green);
 }
+// Integrate the tabulated axial velocities along the annulus in millimetres.
+// One screen second represents 2 ms at the design point.
+let passage;
+function buildPassage() {
+  const stations = [];
+  for (const [i, g] of model.geometry.entries()) {
+    const row = model.rows_iso[i + 1];
+    for (const [side, k] of [
+      ["in", 1],
+      ["out", 2],
+    ]) {
+      stations.push({
+        x: +g["x_" + side],
+        hub: +g["hub_" + side],
+        tip: +g["tip_" + side],
+        velocity: +row["cx" + k],
+        pressure: +row["pt" + k] / 1e5,
+        temp: +row["Tt" + k],
+      });
+    }
+  }
+  stations.unshift({ ...stations[0], x: -1400 });
+  stations.push({ ...stations.at(-1), x: 4600 });
+  let clock = 0;
+  for (let i = 0; i < stations.length; i++) {
+    const a = stations[i - 1],
+      b = stations[i];
+    if (i) clock += (b.x - a.x) / (a.velocity + b.velocity);
+    b.time = clock;
+  }
+  return stations;
+}
+function interpolateRow(key, value) {
+  const j = passage.findIndex((s) => s[key] >= value);
+  if (j < 1) return j === 0 ? passage[0] : passage.at(-1);
+  const a = passage[j - 1],
+    b = passage[j],
+    f = (value - a[key]) / (b[key] - a[key]);
+  const out = {};
+  for (const field in a) out[field] = a[field] + (b[field] - a[field]) * f;
+  return out;
+}
+async function airflow(t, close) {
+  passage ??= buildPassage();
+  const frame = Math.round(t * 24) % 240,
+    name = "flow" + frame;
+  const scale = close ? 0.418 : 0.24,
+    radiusScale = close ? 0.79 : scale;
+  const X = (x) => 960 + (x - 1600) * scale;
+  const Y = (r, side) =>
+    close ? 531 - (r - 1081) * radiusScale : 551 - side * r * scale;
+  const sides = close ? [1] : [1, -1];
+  const start = X(46),
+    end = X(3219);
+  c.save();
+  c.beginPath();
+  c.rect(80, 205, 1760, 672);
+  c.clip();
+  if (close) {
+    await cad(name, -3000, 0, 10);
+    c.globalAlpha = 0.56;
+    c.drawImage(
+      cache.get(name),
+      X(-600),
+      Y(4400 / 3, 1),
+      4400 * scale,
+      ((4400 * 2) / 3) * radiusScale,
+    );
+    c.globalAlpha = 1;
+  } else {
+    await cad(name, X(-600), 551 - (4400 * scale) / 3, 4400 * scale);
+  }
+  for (const side of sides) {
+    const path = (key, reverse) => {
+      for (const s of reverse ? [...passage].reverse() : passage)
+        c.lineTo(X(s.x), Y(s[key], side));
+    };
+    if (close) {
+      c.beginPath();
+      path("hub", false);
+      c.lineTo(1930, 900);
+      c.lineTo(0, 900);
+      c.closePath();
+      c.fillStyle = bg;
+      c.fill();
+    }
+    c.beginPath();
+    path("tip", false);
+    path("hub", true);
+    c.closePath();
+    c.fillStyle = "#04152285";
+    c.fill();
+    for (const key of ["hub", "tip"]) {
+      c.beginPath();
+      path(key, false);
+      c.strokeStyle = "#94b8d7";
+      c.lineWidth = 2;
+      c.stroke();
+    }
+
+    const count = close ? 630 : 420;
+    c.globalCompositeOperation = "source-over";
+    for (let i = 0; i < count; i++) {
+      const travel = passage.at(-1).time;
+      const age = (i * 0.618033989 * travel + t) % travel;
+      const s = interpolateRow("time", age),
+        prior = interpolateRow("time", Math.max(0, age - 0.105));
+      const span = 0.04 + 0.92 * ((i * 0.41421356) % 1);
+      const y = (a) => Y(a.hub + (a.tip - a.hub) * span, side);
+      const v = clamp((s.temp - 288) / 481);
+      const hue = 201 - 181 * v;
+      line(
+        X(prior.x),
+        y(prior),
+        X(s.x),
+        y(s),
+        "hsla(" + hue + ",95%,60%,.62)",
+        close ? 2.5 : 1.8,
+      );
+      dot(X(s.x), y(s), close ? 2.6 : 1.9, "hsla(" + hue + ",95%,72%,.95)");
+    }
+    c.globalCompositeOperation = "source-over";
+  }
+  c.restore();
+  if (close) {
+    text("Inlet", start, 250, 31, cyan, 650);
+    text("Discharge", end, 250, 31, orange, 650, "right");
+    for (let j = 0; j < 15; j++) {
+      const x = X(
+        (+model.geometry[2 * j].x_in + +model.geometry[2 * j + 1].x_out) / 2,
+      );
+      line(x, 793, x, 805, muted, 2);
+      text(j + 1, x, 840, 22, muted, 550, "center");
+    }
+    text("Stage", 104, 840, 25, muted);
+    text("Radial scale enlarged", 1790, 760, 26, muted, 500, "right");
+  } else {
+    text("INLET", 110, 483, 28, cyan, 700);
+    text("288 K", 110, 540, 44, white, 600);
+    arrow(110, 593, 430, 593, cyan, 6);
+    text("DISCHARGE", 1780, 483, 28, orange, 700, "right");
+    text("769 K", 1780, 540, 44, white, 600, "right");
+    arrow(1490, 593, 1780, 593, orange, 6);
+    c.fillStyle = "#061320e6";
+    c.fillRect(750, 501, 420, 111);
+    text("Total temperature", 960, 552, 26, white, 600, "center");
+    c.fillStyle = gradient(786, 1134);
+    c.fillRect(786, 575, 348, 9);
+  }
+}
+
 window.seek = async function (time) {
   const elapsed = time,
     speedScene = time >= 100 && time < 110;
   if (time >= 110) time -= 10;
-  const scene = speedScene ? 17 : Math.floor(time / 10),
+  const slot = Math.floor(time / 10);
+  const scene = speedScene
+      ? 17
+      : [0, 1, 8, 2, 3, 4, 5, 6, 7, 9, 10, 11, 12, 13, 14, 15, 16][slot],
     t = time % 10,
     p = ease(t / 7),
     frame = Math.round(t * 24);
@@ -351,46 +522,48 @@ window.seek = async function (time) {
   switch (scene) {
     case 0:
     case 16: {
-      const index = scene === 0 ? Math.min(frame, 191) : 191 - frame;
-      await cad("orbit" + index, 844, 174, 1080);
+      await cad(
+        scene === 0 ? "full" : "back",
+        844 - 22 * p,
+        174,
+        1080 + 35 * p,
+      );
       text("AMIRKABIR UNIVERSITY OF TECHNOLOGY", 85, 101, 33, cyan, 700);
       text("Tehran Polytechnic    /    Turbomachinery", 85, 155, 32, muted);
-      text("AI-Assisted Redesign", 80, 339, 73, white, 700);
-      text("of an Axial Compressor", 80, 429, 70, white, 700);
+      text("How an Axial", 80, 339, 73, white, 700);
+      text("Compressor Works", 80, 429, 70, white, 700);
       text("Mitsubishi Power M701JAC", 85, 518, 45, orange, 600);
       text("Alireza Bayati   ·   Melika Bali", 85, 725, 42, white, 600);
       text("Supervisor   /   Dr. Nader Montazerin", 85, 793, 33, muted);
-      text("FINAL VERSION     /     Day 1405", 85, 964, 31, cyan, 700);
-      text(
-        "Final-4 CAD    /    Slow motion",
-        1830,
-        959,
-        25,
-        muted,
-        500,
-        "right",
-      );
+      text("28 December 2026", 85, 964, 31, cyan, 700);
+      text("15 stages    /    3,000 rpm", 1830, 959, 27, muted, 500, "right");
       break;
     }
     case 1:
-      await cad("spin" + (frame % 48), 10, 188, 1090);
+      await cad("spin" + ((frame * 6) % 48), 55, 180, 980);
       heading(
-        "Final-4    /    CAD assembly",
+        "Inside the compressor",
         "A rotor and a stator form one stage",
-        "The rotor adds work to the air. The fixed stator turns the flow toward the next rotor.",
+        "The moving blades add energy to the air. The fixed vanes turn it toward the next rotor.",
       );
       notes([
         ["39 rotor blades", "R1 rotates at 3,000 rpm"],
         ["41 stator vanes", "S1 stays fixed", orange],
         ["15 stages", "4,214 blades and vanes in total"],
       ]);
-      text("Stage 1    /    Slow motion", 98, 875, 28, muted);
+      text(
+        "Rotor speed    /    3,000 rpm shown at 4.62 rpm    /    650× slower",
+        98,
+        866,
+        28,
+        muted,
+      );
       break;
     case 2: {
       heading(
-        "ISO design point    /    Mean-line model",
+        "Pressure rise    /    From inlet to outlet",
         "Pressure builds across 15 stages",
-        "Each point marks a stator exit. The full compressor multiplies inlet total pressure by 25.",
+        "After the inlet, each point marks a stator exit. The full compressor multiplies inlet total pressure by 25.",
       );
       const values = [1.01325, ...stators.map((r) => r.pt2 / 1e5)];
       chart(values, 0, 28, "Total pressure  /  bar", p, ["In", ...stages]);
@@ -403,9 +576,9 @@ window.seek = async function (time) {
     }
     case 3:
       heading(
-        "Final-4    /    Unwrapped midspan sections",
+        "Blade sections    /    1,000× slower",
         "Blade curvature guides the flow",
-        "The metal angles describe the blade. Incidence and deviation shift the actual flow angles.",
+        "Air meets the blade at a slight angle and leaves in a direction set largely by its curvature.",
       );
       cascade(t, false);
       notes([
@@ -419,8 +592,8 @@ window.seek = async function (time) {
     case 4:
       heading(
         "R1    /    Velocity triangles",
-        "The rotor increases absolute swirl",
-        "Euler work per kilogram equals blade speed times the increase in tangential velocity.",
+        "How the rotor adds energy",
+        "The blades turn the air in the direction of rotation. More swirl means more work at a fixed blade speed.",
       );
       triangle(rotors[0], 1, 159, 512, t);
       triangle(rotors[0], 2, 714, 540, t - 1.4);
@@ -432,9 +605,9 @@ window.seek = async function (time) {
       break;
     case 5:
       heading(
-        "Stage 1    /    Diffusion",
+        "Stage 1    /    Diffusion    /    1,000× slower",
         "Slower flow raises static pressure",
-        "The stator recovers static pressure even as losses reduce its total pressure slightly.",
+        "As the stator slows the air, static pressure rises. Friction causes a small drop in total pressure.",
       );
       cascade(t, true);
       ruler(99, 791, 1080, "0.743 bar", "1.126 bar", p);
@@ -446,7 +619,7 @@ window.seek = async function (time) {
       break;
     case 6:
       heading(
-        "ISO design point    /    Rotor inlet",
+        "Flow speed    /    Rotor inlet",
         "Where does the flow become transonic?",
         "Only R1 and R2 exceed Mach 1 at the tip inlet. Local speeds can vary along each blade.",
       );
@@ -467,9 +640,9 @@ window.seek = async function (time) {
       break;
     case 7:
       heading(
-        "Final-4    /    Heat and work",
+        "Heat and work",
         "Compression heats the air",
-        "The model uses enthalpy rise to calculate shaft power. The ISO air flow is 744.65 kg/s.",
+        "The shaft supplies energy to the air. As the air gains enthalpy, its total temperature rises.",
       );
       chart(
         [288.15, ...stators.map((r) => +r.Tt2)],
@@ -485,58 +658,26 @@ window.seek = async function (time) {
         ["374.62 MW", "Compressor power   ṁ Δh₀", orange],
       ]);
       break;
-    case 8: {
+    case 8:
+    case 9: {
+      const close = scene === 9;
       heading(
-        "Final-4    /    Running clearance",
-        "Thermal growth changes the gap",
-        "Across 120 steady cases, the smallest calculated clearance occurs at R7 in cold Tehran conditions.",
+        "Air and shaft    /    500× slower    /    3,000 rpm shown at 6 rpm",
+        close
+          ? "Why does the passage narrow?"
+          : "Follow the air through all 15 stages",
+        close
+          ? "As density rises, the same mass of air can pass through a smaller area at a similar axial speed."
+          : "Air enters on the left. Each rotor adds energy, so the air gets hotter as it travels downstream.",
       );
-      const gaps = model.all_clearances.filter(
-        (r) => r.point === "tehran_cold" && r.row.startsWith("R"),
-      );
-      chart(
-        gaps.map((r) => +r.hot_mm),
-        0,
-        Math.ceil(Math.max(...gaps.map((r) => +r.hot_mm))),
-        "Running tip clearance  /  mm     ·     Tehran cold",
-        p,
-        stages,
-      );
-      notes([
-        ["30 rows", "Rotor and stator clearances"],
-        ["4 conditions", "ISO and three Tehran cases"],
-        ["0.604 mm", "Minimum steady gap", orange],
-      ]);
+      await airflow(t, close);
       break;
     }
-    case 9:
-      await cad("rotor", 40, 193, 1060);
-      heading(
-        "ANSYS Mechanical    /    Final-4 baseline",
-        "A vibration check flags the first rotor",
-        "Mode 2 lies within the 5% screening band around six times shaft frequency. It needs further review.",
-      );
-      notes([
-        ["300.0 Hz", "6 × 50 Hz shaft frequency"],
-        ["305.1 Hz", "Second natural frequency", orange],
-        ["1.70%", "Frequency separation", red],
-      ]);
-      line(180, 538, 960, 538, grid, 9);
-      line(570, 488, 570, 588, cyan, 6);
-      line(570 + 99 * p, 488, 570 + 99 * p, 588, orange, 6);
-      text(
-        "R1    /    3,000 rpm    /    418.5 MPa peak von Mises stress",
-        114,
-        871,
-        29,
-        muted,
-      );
-      break;
     case 17: {
       heading(
-        "ISO    /    Estimated speed lines",
+        "Compressor performance    /    Estimated speed lines",
         "How speed changes the operating range",
-        "Each line joins Final-4 mean-line calculations at one shaft speed. The endpoints are model limits.",
+        "Follow one line to see how pressure ratio changes with air flow at a fixed shaft speed.",
       );
       const X = (m) => 160 + (m - 530) * 3.8,
         Y = (r) => 775 - r * 12.4;
@@ -595,7 +736,7 @@ window.seek = async function (time) {
       break;
     case 11:
       heading(
-        "Instability    /    Front view",
+        "Rotating stall    /    Front view    /    200× slower",
         "Rotating stall stays local",
         "A patch of stalled passages travels around the annulus while the compressor still delivers air.",
       );
@@ -610,7 +751,7 @@ window.seek = async function (time) {
     case 13: {
       const s = time - 120;
       heading(
-        "Instability    /    Deep surge",
+        "Deep surge    /    Schematic sequence",
         "Surge affects the entire compression system",
         s < 7
           ? "In this example, stages 13–15 stall first. The disturbance then travels toward the inlet."
@@ -623,9 +764,9 @@ window.seek = async function (time) {
     }
     case 14: {
       heading(
-        "Operating conditions    /    Final-4 model",
+        "Inlet conditions",
         "Hotter inlet air reduces turbine output",
-        "The hot Tehran case takes in less air. Predicted gas turbine output falls to 334.3 MW.",
+        "Warmer air is less dense. At the same volume flow, the compressor takes in less mass each second.",
       );
       const cases = model.performance_summary;
       const labels = ["ISO", "Tehran annual", "Tehran hot", "Tehran cold"];
@@ -649,9 +790,9 @@ window.seek = async function (time) {
     case 15:
       await cad("back", 10 - 40 * p, 190, 1060 + 45 * p);
       heading(
-        "M701JAC    /    ISO design point",
+        "The gas turbine    /    Shared shaft",
         "From compressor work to turbine output",
-        "The turbine drives the compressor and supplies useful shaft power. The plant model targets 448 MW.",
+        "The turbine turns the compressor shaft. The remaining power can drive a generator.",
       );
       notes([
         ["25 : 1", "Total pressure ratio"],

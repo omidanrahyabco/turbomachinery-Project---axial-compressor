@@ -1,25 +1,25 @@
-# AI-Assisted Redesign of an Axial Compressor
+# How an Axial Compressor Works
 
-**Mitsubishi Power M701JAC Â· Final Version Â· Day 1405**
+**Mitsubishi Power M701JAC · 28 December 2026**
 
-Alireza Bayati and Melika Bali Â· Supervisor Dr. Nader Montazerin
+Alireza Bayati and Melika Bali · Supervisor Dr. Nader Montazerin
 
-Turbomachinery Â· Amirkabir University of Technology (Tehran Polytechnic)
+Turbomachinery · Amirkabir University of Technology (Tehran Polytechnic)
 
-[Open the video](M701JAC_Final.mp4) Â· 2:58 Â· 1920 Ã— 1080 Â· 24 fps Â· H.264 Â· Silent
+[Open the video](M701JAC_Final.mp4) · 2:58 · 1920 × 1080 · 24 fps · H.264 · Silent
 
 | Time | Topic |
 |---|---|
-| 0:00 | Final-4 blade assembly and credits |
+| 0:00 | Compressor assembly and credits |
 | 0:10 | Rotor and stator motion |
-| 0:20 | Total pressure at successive stage exits |
-| 0:30 | Blade sections, incidence and deviation |
-| 0:40 | R1 velocity triangles and Euler work |
-| 0:50 | Static pressure recovery through Stage 1 |
-| 1:00 | Relative Mach number at each rotor tip |
-| 1:10 | Temperature and compressor power |
-| 1:20 | Running clearances |
-| 1:30 | ANSYS Mechanical vibration screening |
+| 0:20 | Follow the air through all 15 stages |
+| 0:30 | Total pressure at successive stage exits |
+| 0:40 | Blade curvature, incidence and deviation |
+| 0:50 | Velocity triangles and rotor work |
+| 1:00 | Static pressure recovery through Stage 1 |
+| 1:10 | Relative Mach number at each rotor tip |
+| 1:20 | Temperature and compressor power |
+| 1:30 | Why the air passage narrows |
 | 1:40 | Calculated ISO speed lines |
 | 1:50 | Schematic characteristic map |
 | 2:00 | Rotating stall in an inlet view |
@@ -33,7 +33,11 @@ The [Final-4 model](../Final-Organized-1/Final-4/) supplies the STEP blade shape
 
 The stage chart uses total pressure at the compressor inlet and each stator exit. The Stage 1 color field interpolates between local static pressure stations for teaching. The ISO model gives 769.31 K discharge total temperature and 374.62 MW compressor power. The project calibrated the gas turbine to 448 MW at ISO conditions.
 
-The [baseline Mechanical results](../Final-Organized-1/ANSYS/Mechanical/Final-4-Base/) give a second R1 frequency of 305.10 Hz at 3,000 rpm. The 1.70% separation from the sixth engine order falls within the projectâ€™s 5% screening band.
+## Reading the motion
+
+At 3,000 rpm the shaft turns 50 times each second. The stage close-up runs 650× slower (4.62 rpm). The full compressor and passage views run 500× slower (6 rpm). The unwrapped blade sections run 1,000× slower. In the rotating stall diagram the rotor runs 200× slower (15 rpm) and the illustrative stall cell travels at half that speed.
+
+The two air-path views use the local mean axial velocities and annulus radii from rows_iso.csv and geometry.csv. Tracers illustrate axial transport, with color indicating total temperature. The second view enlarges the radial dimension. These are educational projections of a mean-line calculation.
 
 The five speed lines use speedlines.csv. The following teaching diagram uses schematic efficiency contours clipped at an illustrative surge line. The rotating cell and rear-stage deep surge sequence illustrate possible behavior. The project has no measured surge boundary or converged transient flow field for these scenes.
 

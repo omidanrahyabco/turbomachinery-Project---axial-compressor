@@ -8,8 +8,8 @@ const rows = fs
   .map((s) => s.split(","));
 fs.mkdirSync("frames", { recursive: true });
 function render(name, angle, center, span, first, end, phase = 0) {
-  const w = 2400,
-    h = 1600,
+  const w = name.startsWith("flow") ? 1500 : 2400,
+    h = (w * 2) / 3,
     scale = w / span;
   const z = new Float32Array(w * h).fill(-Infinity),
     rgb = Buffer.alloc(w * h * 4);
@@ -95,13 +95,13 @@ function render(name, angle, center, span, first, end, phase = 0) {
   }
   fs.writeFileSync("frames/" + name + ".rgba", rgb);
 }
-render("full", 0.65, 1480, 4650, 0, 30);
-render("back", -0.46, 1630, 4500, 0, 30);
-render("detail", 0.35, 1000, 1700, 0, 8);
-render("stage", 0.76, 264, 4400, 0, 2);
-render("rotor", 1.38, 134, 4500, 0, 1);
-render("side", 0.04, 1600, 4400, 0, 30);
 
-for (let i = 0; i < 48; i++) render("spin" + i, 0.76, 264, 4400, 0, 2, i / 48);
-for (let i = 0; i < 192; i++)
-  render("orbit" + i, 0.88 - (0.99 * i) / 191, 1510, 4600, 0, 30, i / 48);
+if (!process.argv.includes("--flow-only")) {
+  render("full", 0.65, 1480, 4650, 0, 30);
+  render("back", -0.46, 1630, 4500, 0, 30);
+  for (let i = 0; i < 48; i++)
+    render("spin" + i, 0.76, 264, 4400, 0, 2, i / 48);
+}
+// 50 revolutions per second at 1/500 playback speed.
+for (let i = 0; i < 240; i++)
+  render("flow" + i, 0, 1600, 4400, 0, 30, (i * 39) / 240);

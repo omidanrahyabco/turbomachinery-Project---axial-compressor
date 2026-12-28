@@ -1,5 +1,7 @@
 # فاینال مرتب‌شده ۱ | کمپرسور محوری M701JAC
 
+[تحویل نهایی و روش دریافت ۱۶۲۸ فایل](Final-4-Update/Delivery/) · [گزارش نهایی](Final-4-Update/Results5/Report.pdf) · [نتایج R1 و R2](Final-4-Update/Results5/)
+
 **[از اینجا شروع کنید](Final-4-Update/)** · [جدول سه حل همگرا](Final-4-Update/Run37/comparison.csv) · [گزارش بازطراحی](Final-4-Update/Design7/)
 
 این مسیر از پیشنهاد اولیه تا آخرین مدل و خروجی ثبت‌شده ادامه دارد. پوشه‌های پیشین در ریشه مخزن حفظ شده‌اند.

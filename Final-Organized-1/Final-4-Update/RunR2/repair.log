@@ -1,0 +1,25 @@
+=== iso
+Traceback (most recent call last):
+  File "repair.wbjn", line 19, in <module>
+    SaveAs(FilePath=d+"/Rotor.wbpj",Overwrite=True)
+NameError: name 'SaveAs' is not defined
+
+Application error(s) occurred in CFX-Pre.  To view the full message please click 'Show Details' or review in the Messages window.
+There are 2D regions that are used in more than one boundary condition.
+
+Region "F68.81" appears in boundaries:
+"Periodic Side 1".
+"Periodic Side 2".
+=== tehran_hot
+Traceback (most recent call last):
+  File "repair.wbjn", line 19, in <module>
+    SaveAs(FilePath=d+"/Rotor.wbpj",Overwrite=True)
+NameError: name 'SaveAs' is not defined
+
+Application error(s) occurred in CFX-Pre.  To view the full message please click 'Show Details' or review in the Messages window.
+There are 2D regions that are used in more than one boundary condition.
+
+Region "F68.81" appears in boundaries:
+"Periodic Side 1".
+"Periodic Side 2".
+end

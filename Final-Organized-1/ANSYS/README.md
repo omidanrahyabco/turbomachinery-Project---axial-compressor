@@ -1,5 +1,7 @@
 # راهنمای ANSYS
 
+[پروژه‌های حل‌شدهٔ R1](../Final-4-Update/RunR1/) · [پروژه‌های اصلاح‌شدهٔ R2](../Final-4-Update/RunR2/) · [مقایسهٔ CFD با مدل یک‌بعدی](../Final-4-Update/Results5/)
+
 **[نتایج جدید Rotor 37](../Final-4-Update/Run37/)** · [بازیابی فایل‌های حل](../Final-4-Update/Archives/)
 
 [بازگشت به فاینال مرتب‌شده ۱](../README.md)

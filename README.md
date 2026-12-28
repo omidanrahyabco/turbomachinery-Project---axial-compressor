@@ -1,5 +1,11 @@
 # فاینال مرتب‌شده ۱
 
+## تحویل نهایی کمپرسور M701JAC
+
+[راهنمای مطالعه و دانلود](Final-Organized-1/Final-4-Update/Delivery/) · [گزارش فارسی ۱۴ صفحه‌ای](Final-Organized-1/Final-4-Update/Results5/Report.pdf) · [بستهٔ سبک گزارش و نمودارها](Final-Organized-1/Final-4-Update/Delivery/M701JAC-Report-Kit.zip) · [وضعیت و محدودیت‌ها](Final-Organized-1/Final-4-Update/Results5/Status.md)
+
+سه نقطهٔ Rotor 37 و چهار حل مستقل R1 و R2 همگرا شده‌اند. [داده‌های چهار حل](Final-Organized-1/Final-4-Update/Results5/comparison.csv) را در کنار [گزارش CFD](Final-Organized-1/Final-4-Update/Results5/CFX.pdf) بخوانید.
+
 **[نتایج جدید CFD، مدل هفت روتور و کاتالوگ](Final-Organized-1/Final-4-Update/)**
 
 [راهنمای کل پروژه](Final-Organized-1/README.md) · [آرشیو مدل‌های ANSYS](Final-Organized-1/ANSYS/Archives/) · [گزارش مش Rotor 37](Final-Organized-1/ANSYS/Rotor37/01-Mesh/README.md) · [گزارش اجرای CFX](Final-Organized-1/ANSYS/Rotor37/02-CFX/README.md)

@@ -1,0 +1,31 @@
+row,blades,rotation,rpm,units,axis,gap_location,hot_gap_mm,gap_for_cfd_mm,z_in_mm,z_out_mm
+R1,39,rotating,3000,mm,Z,shroud (tip),0.8217,0.8217,46.038,222.587
+S1,41,stationary,0,mm,Z,hub,1.105,1.105,334.394,526.201
+R2,50,rotating,3000,mm,Z,shroud (tip),0.7417,0.7417,610.798,747.531
+S2,52,stationary,0,mm,Z,hub,1.0493,1.0493,834.123,983.545
+R3,63,rotating,3000,mm,Z,shroud (tip),0.786,0.786,1049.974,1158.462
+S3,66,stationary,0,mm,Z,hub,1.0032,1.0032,1227.167,1346.368
+R4,78,rotating,3000,mm,Z,shroud (tip),0.8014,0.8014,1399.701,1487.521
+S4,80,stationary,0,mm,Z,hub,0.9684,0.9684,1543.137,1640.166
+R5,95,rotating,3000,mm,Z,shroud (tip),0.8118,0.8118,1683.793,1756.075
+S5,97,stationary,0,mm,Z,hub,0.9416,0.9416,1801.851,1882.227
+R6,113,rotating,3000,mm,Z,shroud (tip),0.7706,0.7706,1918.485,1978.804
+S6,116,stationary,0,mm,Z,hub,0.7248,0.7248,2017.003,2084.627
+R7,134,rotating,3000,mm,Z,shroud (tip),0.6085,0.6085,2115.177,2166.084
+S7,136,stationary,0,mm,Z,hub,0.6122,0.6122,2198.323,2256.03
+R8,157,rotating,3000,mm,Z,shroud (tip),0.618,0.618,2282.08,2325.438
+S8,158,stationary,0,mm,Z,hub,0.6146,0.6146,2352.896,2402.799
+R9,181,rotating,3000,mm,Z,shroud (tip),0.6806,0.6806,2425.249,2462.443
+S9,182,stationary,0,mm,Z,hub,0.6778,0.6778,2485.997,2529.706
+R10,191,rotating,3000,mm,Z,shroud (tip),0.6855,0.6855,2549.984,2584.893
+S10,205,stationary,0,mm,Z,hub,0.6781,0.6781,2607.0,2646.287
+R11,191,rotating,3000,mm,Z,shroud (tip),0.6785,0.6785,2665.303,2699.659
+S11,205,stationary,0,mm,Z,hub,0.6777,0.6777,2721.417,2761.397
+R12,191,rotating,3000,mm,Z,shroud (tip),0.6642,0.6642,2780.407,2814.033
+S12,205,stationary,0,mm,Z,hub,0.6588,0.6588,2835.328,2876.228
+R13,191,rotating,3000,mm,Z,shroud (tip),0.6756,0.6756,2895.235,2927.933
+S13,205,stationary,0,mm,Z,hub,0.6778,0.6778,2948.64,2990.712
+R14,191,rotating,3000,mm,Z,shroud (tip),0.68,0.68,3009.726,3041.286
+S14,205,stationary,0,mm,Z,hub,0.6744,0.6744,3061.272,3104.769
+R15,191,rotating,3000,mm,Z,shroud (tip),0.6763,0.6763,3123.797,3154.009
+S15,205,stationary,0,mm,Z,hub,0.6745,0.6745,3173.143,3218.858

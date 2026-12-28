@@ -1,0 +1,15 @@
+rows: ['R1', 'R2', 'R3', 'R5', 'R7', 'R8', 'R10', 'S11']
+R1 finished
+R2 finished
+R3 finished
+R5 finished
+R7 finished
+R8 finished
+R10 FAILED
+Traceback (most recent call last):
+  File "C:\Users\Melika\Desktop\comp X\Final-4\Mechanical\design.wbjn", line 51, in <module>
+    model.Edit(Interactive=False)
+Exception: Unable to start the Mechanical editor.
+
+S11 finished
+journal end

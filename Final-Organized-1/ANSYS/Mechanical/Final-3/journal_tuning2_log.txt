@@ -1,0 +1,14 @@
+rows: ['R2_t095_0625', 'R2_t100_045', 'R3_t0825_105', 'R3_t135_085', 'R5_t0825_115', 'R5_t120_0575', 'R7_t080_0925', 'R7_t080_0875', 'R8_t095_115', 'R8_t0875_090', 'R10_t0925_080', 'R10_t090_0675']
+R2_t095_0625 finished
+R2_t100_045 finished
+R3_t0825_105 finished
+R3_t135_085 finished
+R5_t0825_115 finished
+R5_t120_0575 finished
+R7_t080_0925 finished
+R7_t080_0875 finished
+R8_t095_115 finished
+R8_t0875_090 finished
+R10_t0925_080 finished
+R10_t090_0675 finished
+journal end

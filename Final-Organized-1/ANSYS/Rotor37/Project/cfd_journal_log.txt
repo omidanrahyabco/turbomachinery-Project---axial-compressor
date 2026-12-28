@@ -1,0 +1,22 @@
+cases: ['Rotor37']
+=== Rotor37
+mesh updated
+Rotor37 p125k FAILED
+Traceback (most recent call last):
+  File "C:\Users\Melika\Desktop\comp X\Final-4\WB37E\rotor37.wbjn", line 60, in <module>
+    s.GetComponent(Name="Setup").Refresh()
+Exception: There is no previously saved CFX Setup to refresh or update. Please edit this cell first.
+
+Rotor37 p138k FAILED
+Traceback (most recent call last):
+  File "C:\Users\Melika\Desktop\comp X\Final-4\WB37E\rotor37.wbjn", line 60, in <module>
+    s.GetComponent(Name="Setup").Refresh()
+Exception: There is no previously saved CFX Setup to refresh or update. Please edit this cell first.
+
+Rotor37 p146k FAILED
+Traceback (most recent call last):
+  File "C:\Users\Melika\Desktop\comp X\Final-4\WB37E\rotor37.wbjn", line 60, in <module>
+    s.GetComponent(Name="Setup").Refresh()
+Exception: There is no previously saved CFX Setup to refresh or update. Please edit this cell first.
+
+journal end

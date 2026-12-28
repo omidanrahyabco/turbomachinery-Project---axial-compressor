@@ -1,0 +1,7 @@
+iso R7 0.6085216683151795
+tehran_annual R7 0.6086400342090936
+tehran_hot R7 0.6064913407748136
+tehran_cold R7 0.6042844795594018
+minimum circumferential separation 17.617341546760944
+minimum axial envelope separation 18.12460629058114
+PASS 120 hot gaps, 30 geometry records, 4 mass/pressure balances

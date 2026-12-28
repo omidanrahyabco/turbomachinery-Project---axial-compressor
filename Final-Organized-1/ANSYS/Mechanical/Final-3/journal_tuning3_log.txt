@@ -1,0 +1,8 @@
+rows: ['R4_t0975_095', 'R9_t0975_085', 'R12_t1025_1025', 'S7_t1025_1025', 'S8_t1025_1075', 'S9_t085_095']
+R4_t0975_095 finished
+R9_t0975_085 finished
+R12_t1025_1025 finished
+S7_t1025_1025 finished
+S8_t1025_1075 finished
+S9_t085_095 finished
+journal end

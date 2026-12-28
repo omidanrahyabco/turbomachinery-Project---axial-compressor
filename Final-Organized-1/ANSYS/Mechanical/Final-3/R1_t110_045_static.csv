@@ -1,0 +1,2 @@
+row,rpm,max_von_mises,unit_stress,max_total_deformation,unit_deformation,root_reaction,unit_force,root_area_mm2,nodes,elements
+R1_t110_045,3000,458148115.367757,Pa,0.003983,m,769026.201763,N,4411.9647,35120,18781

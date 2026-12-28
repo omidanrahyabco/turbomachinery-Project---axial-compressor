@@ -29,7 +29,7 @@ The project pursues two goals at the same time: learning how an axial compressor
 
 [Watch the M701JAC video](phase%203%20video/M701JAC_Final.mp4) · [Chapters, CAD and rendering source](phase%203%20video/)
 
-Follow air through all 15 stages in this 2 min 58 s animation. See how rotors add energy, stators recover static pressure, and rotating stall differs from surge. An [earlier edit](video/AI_Assisted_Redesign_Axial_Compressor_M701JAC.mp4) is also available.
+Follow air through all 15 stages in this 2 min 58 s animation. See how rotors add energy, stators recover static pressure, and rotating stall differs from surge.
 
 ## Phase 1 deliverables (submitted 24 Mehr 1405, MGT-70(3) target)
 

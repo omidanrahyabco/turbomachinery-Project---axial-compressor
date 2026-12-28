@@ -1,0 +1,64 @@
+# encoding: utf-8
+# Ansys Workbench 2024 R2 journal - M701JAC blade structural analyses (Final-4 STEP blades)
+# Run from Workbench: File > Scripting > Run Script File...
+# Rows to run are read from inputs\rows_to_run.txt (one row name per line, e.g. R1).
+import os, csv, traceback
+SetScriptVersion(Version="24.2")
+Reset()   # start from an empty project; the saved project is overwritten after each row
+
+BASE = r"C:\Users\Melika\Desktop\comp X\Study37\Mechanical"
+OUT = os.path.join(BASE, "results")
+log = open(os.path.join(OUT, "journal_log.txt"), "a")
+def say(t):
+    log.write(str(t) + "\n"); log.flush()
+
+props = {}
+for r in csv.DictReader(open(os.path.join(BASE, "inputs", "blade_properties.csv"))):
+    props[r["row"]] = r
+rows = [l.strip() for l in open(os.path.join(BASE, "inputs", "rows_to_run.txt")) if l.strip()]
+template_script = open(os.path.join(BASE, "scripts", "mech_blade.py")).read()
+say("rows: %s" % rows)
+
+for name in rows:
+    try:
+        p = props[name]
+        t1 = GetTemplate(TemplateName="Static Structural", Solver="ANSYS")
+        s1 = t1.CreateSystem(Name=name)
+        s1.DisplayText = name + " static"
+        ed = s1.GetContainer(ComponentName="Engineering Data")
+        mat = ed.CreateMaterial(Name=p["material_name"])
+        d = mat.CreateProperty(Name="Density")
+        d.SetData(Variables=["Density"], Values=[[p["rho"] + " [kg m^-3]"]])
+        el = mat.CreateProperty(Name="Elasticity", Behavior="Isotropic",
+                                Qualifiers={"Definition": "", "Behavior": "Isotropic"})
+        el.SetData(Variables=["Young's Modulus"], Values=[[p["E_Pa"] + " [Pa]"]])
+        el.SetData(Variables=["Poisson's Ratio"], Values=[[p["nu"]]])
+        geo = s1.GetContainer(ComponentName="Geometry")
+        geo.SetFile(FilePath=os.path.join(BASE, "..", "CAD", name + ".stp"))
+
+        t2 = GetTemplate(TemplateName="Modal", Solver="ANSYS")
+        ct = GetComponentTemplate(Name="SimulationSetupCellTemplate_StructuralModalANSYS")
+        s2 = t2.CreateSystem(
+            ComponentsToShare=[s1.GetComponent(Name="Engineering Data"), s1.GetComponent(Name="Geometry"),
+                               s1.GetComponent(Name="Model")],
+            DataTransferFrom=[Set(FromComponent=s1.GetComponent(Name="Solution"), TransferName=None,
+                                  ToComponentTemplate=ct)],
+            Position="Right", RelativeTo=s1)
+        s2.DisplayText = name + " prestressed modal"
+
+        s1.GetComponent(Name="Model").Refresh()
+        model = s1.GetContainer(ComponentName="Model")
+        model.Edit(Interactive=False)
+        cmd = (template_script.replace("@@OUT@@", OUT).replace("@@ROW@@", name)
+               .replace("@@ROTOR@@", "True" if p["rotor"] == "1" else "False")
+               .replace("@@MAT@@", p["material_name"]).replace("@@SIZE@@", p["element_size_mm"]))
+        model.SendCommand(Language="Python", Command=cmd)
+        model.Exit()
+        Save(FilePath=os.path.join(BASE, "M701JAC_blades.wbpj"), Overwrite=True)
+        say("%s finished" % name)
+    except Exception:
+        say("%s FAILED\n%s" % (name, traceback.format_exc()))
+say("journal end")
+log.close()
+
+

@@ -1,0 +1,2804 @@
+ This run of the CFX 2024 R2 Solver started at 16:26:33 on 26 Dec 2026
+ by user Melika on MELIKA-PC (intel_xeon64.sse2_winnt) using the
+ command:
+ 
+  "C:\Program Files\ANSYS Inc\v242\CFX\bin\perllib\cfx5solve.pl" -def
+    r125.def -initial-file inlet_002.res -ccl stationary.ccl -par-local
+    -partition 4 -batch
+ 
+ 2024 R2
+ 
+  Point Releases and Patches installed:
+  Ansys, Inc. License Manager 2024 R2
+  Viewer 2024 R2
+  Discovery 2024 R2
+  Core WB Files 2024 R2
+  SpaceClaim 2024 R2
+  Icepak (includes CFD-Post) 2024 R2
+  Ansys Dynamic Reporting 2024 R2
+  CFD-Post only 2024 R2
+  CFX (includes CFD-Post) 2024 R2
+  Chemkin 2024 R2
+  EnSight 2024 R2
+  FENSAP-ICE 2024 R2
+  Fluent (includes CFD-Post) 2024 R2
+  Polyflow (includes CFD-Post) 2024 R2
+  Forte (includes EnSight) 2024 R2
+  ICEM CFD 2024 R2
+  TurboGrid 2024 R2
+  Speos 2024 R2
+  Speos HPC 2024 R2
+  Zemax OpticStudio 2024 R2
+  optiSLang 2024 R2
+  Remote Solve Manager Standalone Services 2024 R2
+  Additive 2024 R2
+  Aqwa 2024 R2
+  Autodyn 2024 R2
+  Customization Files for User Programmable Features 2024 R2
+  LS-DYNA 2024 R2
+  Material Calibration App 2024 R2
+  Mechanical Products 2024 R2
+  Motion 2024 R2
+  Sherlock 2024 R2
+  Sound - SAS 2024 R2
+  ACIS Geometry Interface 2024 R2
+  AutoCAD Geometry Interface 2024 R2
+  Catia, Version 4 Geometry Interface 2024 R2
+  Catia, Version 5 Geometry Interface 2024 R2
+  Catia, Version 6 Geometry Interface 2024 R2
+  Creo Elements/Direct Modeling Geometry Interface 2024 R2
+  Creo Parametric Geometry Interface 2024 R2
+  Inventor Geometry Interface 2024 R2
+  JTOpen Geometry Interface 2024 R2
+  NX Geometry Interface 2024 R2
+  Parasolid Geometry Interface  2024 R2
+  Solid Edge Geometry Interface 2024 R2
+  SOLIDWORKS Geometry Interface 2024 R2
+ 
+ Setting up CFX Solver run ...
+ 
+ 
+ +--------------------------------------------------------------------+
+ |                                                                    |
+ |                    CFX Command Language Upgrade                    |
+ |                                                                    |
+ +--------------------------------------------------------------------+
+ 
+ Added /SIMULATION CONTROL/EXECUTION CONTROL/EXECUTABLE SELECTION/Double
+ Precision = Off.
+ 
+ 
+ +--------------------------------------------------------------------+
+ |                                                                    |
+ |                    CFX Command Language for Run                    |
+ |                                                                    |
+ +--------------------------------------------------------------------+
+ 
+ LIBRARY:
+   MATERIAL: Air Ideal Gas
+     Material Description = Air Ideal Gas (constant Cp)
+     Material Group = Air Data, Calorically Perfect Ideal Gases
+     Option = Pure Substance
+     Thermodynamic State = Gas
+     PROPERTIES:
+       Option = General Material
+       EQUATION OF STATE:
+         Molar Mass = 28.96 [kg kmol^-1]
+         Option = Ideal Gas
+       END
+       SPECIFIC HEAT CAPACITY:
+         Option = Value
+         Specific Heat Capacity = 1.0044E+03 [J kg^-1 K^-1]
+         Specific Heat Type = Constant Pressure
+       END
+       REFERENCE STATE:
+         Option = Specified Point
+         Reference Pressure = 1 [atm]
+         Reference Specific Enthalpy = 0. [J/kg]
+         Reference Specific Entropy = 0. [J/kg/K]
+         Reference Temperature = 25 [C]
+       END
+       DYNAMIC VISCOSITY:
+         Dynamic Viscosity = 1.831E-05 [kg m^-1 s^-1]
+         Option = Value
+       END
+       THERMAL CONDUCTIVITY:
+         Option = Value
+         Thermal Conductivity = 2.61E-2 [W m^-1 K^-1]
+       END
+       ABSORPTION COEFFICIENT:
+         Absorption Coefficient = 0.01 [m^-1]
+         Option = Value
+       END
+       SCATTERING COEFFICIENT:
+         Option = Value
+         Scattering Coefficient = 0.0 [m^-1]
+       END
+       REFRACTIVE INDEX:
+         Option = Value
+         Refractive Index = 1.0 [m m^-1]
+       END
+     END
+   END
+ END
+ FLOW: Flow Analysis 1
+   SOLUTION UNITS:
+     Angle Units = [rad]
+     Length Units = [m]
+     Mass Units = [kg]
+     Solid Angle Units = [sr]
+     Temperature Units = [K]
+     Time Units = [s]
+   END
+   ANALYSIS TYPE:
+     Option = Steady State
+     EXTERNAL SOLVER COUPLING:
+       Option = None
+     END
+   END
+   DOMAIN: Rotor37
+     Coord Frame = Coord 0
+     Domain Type = Fluid
+     Location = FLUID
+     BOUNDARY: BLADE
+       Boundary Type = WALL
+       Frame Type = Rotating
+       Location = BLADE
+       BOUNDARY CONDITIONS:
+         HEAT TRANSFER:
+           Option = Adiabatic
+         END
+         MASS AND MOMENTUM:
+           Option = No Slip Wall
+         END
+         WALL ROUGHNESS:
+           Option = Smooth Wall
+         END
+       END
+     END
+     BOUNDARY: HUB
+       Boundary Type = WALL
+       Frame Type = Rotating
+       Location = HUB
+       BOUNDARY CONDITIONS:
+         HEAT TRANSFER:
+           Option = Adiabatic
+         END
+         MASS AND MOMENTUM:
+           Option = No Slip Wall
+         END
+         WALL ROUGHNESS:
+           Option = Smooth Wall
+         END
+       END
+     END
+     BOUNDARY: INLET
+       Boundary Type = INLET
+       Location = INLET
+       Frame Type = Stationary
+       BOUNDARY CONDITIONS:
+         FLOW DIRECTION:
+           Option = Cylindrical Components
+           Unit Vector Axial Component = 1.000000
+           Unit Vector Theta Component = -0.000000
+           Unit Vector r Component = 0
+           AXIS DEFINITION:
+             Option = Coordinate Axis
+             Rotation Axis = Coord 0.3
+           END
+         END
+         FLOW REGIME:
+           Option = Subsonic
+         END
+         HEAT TRANSFER:
+           Option = Stationary Frame Total Temperature
+           Stationary Frame Total Temperature = 288.150 [K]
+         END
+         MASS AND MOMENTUM:
+           Option = Stationary Frame Total Pressure
+           Relative Pressure = 101325.00 [Pa]
+         END
+         TURBULENCE:
+           Option = Medium Intensity and Eddy Viscosity Ratio
+         END
+       END
+     END
+     BOUNDARY: OUTLET
+       Boundary Type = OUTLET
+       Location = OUTLET
+       BOUNDARY CONDITIONS:
+         FLOW REGIME:
+           Option = Subsonic
+         END
+         MASS AND MOMENTUM:
+           Option = Average Static Pressure
+           Pressure Profile Blend = 0.05
+           Relative Pressure = 125000.00 [Pa]
+         END
+         PRESSURE AVERAGING:
+           Option = Average Over Whole Outlet
+         END
+       END
+     END
+     BOUNDARY: Periodic Side 1
+       Boundary Type = INTERFACE
+       Location = PER1
+       BOUNDARY CONDITIONS:
+         HEAT TRANSFER:
+           Option = Conservative Interface Flux
+         END
+         MASS AND MOMENTUM:
+           Option = Conservative Interface Flux
+         END
+         TURBULENCE:
+           Option = Conservative Interface Flux
+         END
+       END
+     END
+     BOUNDARY: Periodic Side 2
+       Boundary Type = INTERFACE
+       Location = PER2
+       BOUNDARY CONDITIONS:
+         HEAT TRANSFER:
+           Option = Conservative Interface Flux
+         END
+         MASS AND MOMENTUM:
+           Option = Conservative Interface Flux
+         END
+         TURBULENCE:
+           Option = Conservative Interface Flux
+         END
+       END
+     END
+     BOUNDARY: SHROUD
+       Boundary Type = WALL
+       Frame Type = Rotating
+       Location = SHROUD
+       BOUNDARY CONDITIONS:
+         HEAT TRANSFER:
+           Option = Adiabatic
+         END
+         MASS AND MOMENTUM:
+           Option = No Slip Wall
+           WALL VELOCITY:
+             Option = Counter Rotating Wall
+           END
+         END
+         WALL ROUGHNESS:
+           Option = Smooth Wall
+         END
+       END
+     END
+     DOMAIN MODELS:
+       BUOYANCY MODEL:
+         Option = Non Buoyant
+       END
+       DOMAIN MOTION:
+         Angular Velocity = -1799.9965 [radian s^-1]
+         Option = Rotating
+         AXIS DEFINITION:
+           Option = Coordinate Axis
+           Rotation Axis = Coord 0.3
+         END
+       END
+       MESH DEFORMATION:
+         Option = None
+       END
+       REFERENCE PRESSURE:
+         Reference Pressure = 0 [Pa]
+       END
+     END
+     FLUID DEFINITION: Fluid 1
+       Material = Air Ideal Gas
+       Option = Material Library
+       MORPHOLOGY:
+         Option = Continuous Fluid
+       END
+     END
+     FLUID MODELS:
+       COMBUSTION MODEL:
+         Option = None
+       END
+       HEAT TRANSFER MODEL:
+         Include Viscous Work Term = On
+         Option = Total Energy
+       END
+       THERMAL RADIATION MODEL:
+         Option = None
+       END
+       TURBULENCE MODEL:
+         Option = SST
+       END
+       TURBULENT WALL FUNCTIONS:
+         High Speed Model = On
+         Option = Automatic
+       END
+     END
+   END
+   DOMAIN INTERFACE: Periodic
+     Boundary List1 = Periodic Side 1
+     Boundary List2 = Periodic Side 2
+     Interface Type = Fluid Fluid
+     INTERFACE MODELS:
+       Option = Rotational Periodicity
+       AXIS DEFINITION:
+         Option = Coordinate Axis
+         Rotation Axis = Coord 0.3
+       END
+     END
+     MESH CONNECTION:
+       Option = GGI
+     END
+   END
+   INITIALISATION:
+     Frame Type = Stationary
+     Option = Automatic
+     INITIAL CONDITIONS:
+       Velocity Type = Cartesian
+       CARTESIAN VELOCITY COMPONENTS:
+         Option = Automatic
+       END
+       STATIC PRESSURE:
+         Option = Automatic
+       END
+       TEMPERATURE:
+         Option = Automatic
+       END
+       TURBULENCE INITIAL CONDITIONS:
+         Option = Medium Intensity and Eddy Viscosity Ratio
+       END
+     END
+   END
+   OUTPUT CONTROL:
+     RESULTS:
+       File Compression Level = Default
+       Option = Standard
+     END
+   END
+   SOLVER CONTROL:
+     Turbulence Numerics = High Resolution
+     ADVECTION SCHEME:
+       Option = High Resolution
+     END
+     CONVERGENCE CONTROL:
+       Length Scale Option = Conservative
+       Maximum Number of Iterations = 300
+       Minimum Number of Iterations = 1
+       Timescale Control = Auto Timescale
+       Timescale Factor = 0.6
+     END
+     CONVERGENCE CRITERIA:
+       Residual Target = 1.E-5
+       Residual Type = RMS
+     END
+     DYNAMIC MODEL CONTROL:
+       Global Dynamic Model Control = On
+     END
+     INTERRUPT CONTROL:
+       Option = Any Interrupt
+       CONVERGENCE CONDITIONS:
+         Option = Default Conditions
+       END
+     END
+   END
+ END
+ COMMAND FILE:
+   Version = 24.2
+   Results Version = 24.2
+ END
+ SIMULATION CONTROL:
+   EXECUTION CONTROL:
+     EXECUTABLE SELECTION:
+       Double Precision = No
+     END
+     PARALLEL HOST LIBRARY:
+       HOST DEFINITION: melikapc
+         Remote Host Name = MELIKA-PC
+         Host Architecture String = winnt-amd64
+         Installation Root = C:\Program Files\ANSYS Inc\v%v\CFX
+       END
+     END
+     PARTITIONER STEP CONTROL:
+       Option = Spatial Partitioning
+       PARTITIONING TYPE:
+         Option = MeTiS
+         MeTiS Type = k-way
+         Partition Size Rule = Automatic
+         Partition Weight Factors = 0.25000, 0.25000, 0.25000, 0.25000
+       END
+       SPATIAL PARTITIONING:
+         Option = Automatic
+       END
+     END
+     RUN DEFINITION:
+       Solver Input File = C:/Users/Melika/Desktop/comp X/Run37/r125.def
+       Run Mode = Full
+       Solver Results File = C:\Users\Melika\Desktop\comp X\Run37\r125_006.res
+       INITIAL VALUES SPECIFICATION:
+         INITIAL VALUES CONTROL:
+           Use Mesh From = Solver Input File
+         END
+         INITIAL VALUES: Initial Values 1
+           Option = Results File
+           File Name = C:/Users/Melika/Desktop/comp X/Run37/inlet_002.res
+         END
+       END
+     END
+     SOLVER STEP CONTROL:
+       PARALLEL ENVIRONMENT:
+         Start Method = Intel MPI Local Parallel
+         Maximum Number of Processes = 4
+         Parallel Host List = melikapc*4
+       END
+     END
+   END
+ END
+ 
+ 
+ +--------------------------------------------------------------------+
+ |                                                                    |
+ |                  Interpolation of Initial Values                   |
+ |                                                                    |
+ +--------------------------------------------------------------------+
+ 
+ 
+
+
+ +--------------------------------------------------------------------+
+ |                                                                    |
+ |                    ANSYS(R) CFX(R) Interpolator                    |
+ |                                                                    |
+ | 2024 R2                                                            |
+ | Build 24.2 2024-05-13T11:42:54.771873                              |
+ | Mon May 13 12:20:03 PDT 2024                                       |
+ |                                                                    |
+ |                        Executable Attributes                       |
+ |                                                                    |
+ |           single-64bit-int32-archfort-optimised-std-lcomp          |
+ |                                                                    |
+ | (C) 1996-2024 ANSYS, Inc.                                          |
+ |                                                                    |
+ | All rights reserved. Unauthorized use, distribution or duplication |
+ | is prohibited. This product is subject to U.S. laws governing      |
+ | export and re-export. For full Legal Notice, see documentation.    |
+ +--------------------------------------------------------------------+
+
+
+
+
+ +--------------------------------------------------------------------+
+ |                  Job Information at Start of Run                   |
+ +--------------------------------------------------------------------+
+
+ Run mode:       serial run
+
+ Host computer:  MELIKA-PC (PID:21072)
+
+ Job started:    Sat Dec 26 16:26:35 2026
+
+
+ +--------------------------------------------------------------------+
+ |         Initial Memory Allocation  (Actual usage may vary)         |
+ +--------------------------------------------------------------------+
+
+           | Real       | Integer    | Character | Logical  | Double
+ ----------+------------+------------+-----------+----------+----------
+ Mwords    |      26.36 |      31.78 |      0.20 |     0.01 |     0.30
+ Mbytes    |     100.56 |     121.22 |      0.19 |     0.04 |     2.29
+ ----------+------------+------------+-----------+----------+----------
+
+
+ +--------------------------------------------------------------------+
+ |            Host Memory Information (Mbytes): Interpolator          |
+ +--------------------------------------------------------------------+
+ |          Host           |     System     |   Allocated    |   %    |
+ +-------------------------+----------------+----------------+--------+
+ | MELIKA-PC               |     16125.42   |       224.30   |   1.39 |
+ +-------------------------+----------------+----------------+--------+
+
+ ======================================================================
+                  Interpolating Onto Domain "Rotor37"
+ ======================================================================
+
+ Total Number of Nodes in the Target Domain              =       424646
+ Bounding Box Volume of the Target Mesh                  =  1.02965E-03
+
+
+ Checking all source domains from the source file:
+   Target mesh is the same as domain "Rotor37".
+
+ Start direct copying of variables from domain "Rotor37".
+
+ +--------------------------------------------------------------------+
+ |                     Variable Range Information                     |
+ +--------------------------------------------------------------------+
+ +--------------------------------------------------------------------+
+ |      Variable Name                         |    min    |    max    |
+ +--------------------------------------------------------------------+
+ | Isothermal Compressibility                 |  3.76E-06 |  2.59E-05 |
+ | Thermal Conductivity                       |  2.61E-02 |  2.61E-02 |
+ | Courant Number                             |  3.87E-01 |  8.76E+02 |
+ | Density                                    |  4.06E-01 |  2.38E+00 |
+ | Density Derivative wrt Pressure at Constant|  8.93E-06 |  1.50E-05 |
+ | Static Enthalpy                            | -6.58E+04 |  9.24E+04 |
+ | Rothalpy                                   | -1.41E+04 | -1.70E+02 |
+ | Total Enthalpy                             |  3.74E+04 |  9.72E+04 |
+ | Static Entropy                             | -4.02E+01 |  3.93E+02 |
+ | Pressure                                   |  3.87E+04 |  2.66E+05 |
+ | Rotational Energy                          |  4.98E+04 |  1.07E+05 |
+ | Specific Heat Capacity at Constant Pressure|  1.00E+03 |  1.00E+03 |
+ | First Blending Function for BSL and SST mod|  1.05E-09 |  1.00E+00 |
+ | Second Blending Function for SST model     |  1.57E-04 |  1.00E+00 |
+ | Turbulence Eddy Dissipation                |  1.85E+04 |  4.90E+09 |
+ | Turbulence Eddy Frequency                  |  2.78E+04 |  6.41E+07 |
+ | Temperature                                |  2.33E+02 |  3.90E+02 |
+ | Turbulence Kinetic Energy                  |  6.40E+00 |  4.27E+03 |
+ | Velocity                                   |  1.04E+00 |  5.31E+02 |
+ | Dynamic Viscosity                          |  1.83E-05 |  1.83E-05 |
+ | Eddy Viscosity                             |  6.46E-07 |  1.64E-02 |
+ | Wall Scale                                 | -2.40E-06 |  5.06E-04 |
+ +--------------------------------------------------------------------+
+
+
+ +--------------------------------------------------------------------+
+ |            Host Memory Information (Mbytes): Interpolator          |
+ +--------------------------------------------------------------------+
+ |          Host           |     System     |      Peak      |   %    |
+ +-------------------------+----------------+----------------+--------+
+ | MELIKA-PC               |     16125.42   |        72.38   |   0.45 |
+ +-------------------------+----------------+----------------+--------+
+
+ +--------------------------------------------------------------------+
+ |               CPU Time Requirements of Interpolator                |
+ +--------------------------------------------------------------------+
+ 
+
+ Interpolation Step              Time    Percentage
+                                (secs.   %total)
+ ----------------------------------------------------------------------
+ Tree Setup                     2.28E-01   19.3 %
+ Interpolation                  1.77E-01   15.0 %
+ Miscellaneous                  7.78E-01   65.8 %
+                                --------
+ Total                          1.18E+00
+
+ +--------------------------------------------------------------------+
+ |                   Job Information at End of Run                    |
+ +--------------------------------------------------------------------+
+
+ Host computer:  MELIKA-PC (PID:21072)
+
+ Job finished:   Sat Dec 26 16:26:35 2026
+
+ Total wall clock time: 7.610E-01 seconds
+             or: (          0:         0:         0:     0.761 )
+                 (       Days:     Hours:   Minutes:   Seconds )
+
+ 
+ +--------------------------------------------------------------------+
+ |                                                                    |
+ |                            Partitioning                            |
+ |                                                                    |
+ +--------------------------------------------------------------------+
+ 
+
+
+
+ +--------------------------------------------------------------------+
+ |                                                                    |
+ |                     ANSYS(R) CFX(R) Partitioner                    |
+ |                                                                    |
+ | 2024 R2                                                            |
+ | Build 24.2 2024-05-13T11:42:54.771873                              |
+ | Mon May 13 12:20:03 PDT 2024                                       |
+ |                                                                    |
+ |                        Executable Attributes                       |
+ |                                                                    |
+ |           single-64bit-int32-archfort-optimised-std-lcomp          |
+ |                                                                    |
+ | (C) 1996-2024 ANSYS, Inc.                                          |
+ |                                                                    |
+ | All rights reserved. Unauthorized use, distribution or duplication |
+ | is prohibited. This product is subject to U.S. laws governing      |
+ | export and re-export. For full Legal Notice, see documentation.    |
+ +--------------------------------------------------------------------+
+
+
+
+
+ +--------------------------------------------------------------------+
+ |                  Job Information at Start of Run                   |
+ +--------------------------------------------------------------------+
+
+ Run mode:       partitioning run
+
+ Host computer:  MELIKA-PC (PID:34572)
+
+ Job started:    Sat Dec 26 16:26:37 2026
+
+ +--------------------------------------------------------------------+
+ |                        License Information                         |
+ +--------------------------------------------------------------------+
+ 
+ License Cap:    ANSYS CFD Solver
+ License ID:     Melika-PC_PESG_local-Melika-548-000004
+ 
+ License Cap:    ANSYS HPC Parallel
+ License ID:     Melika-PC_PESG_local-Melika-548-000012
+
+
+ +--------------------------------------------------------------------+
+ |         Initial Memory Allocation  (Actual usage may vary)         |
+ +--------------------------------------------------------------------+
+
+           | Real       | Integer    | Character | Logical  | Double
+ ----------+------------+------------+-----------+----------+----------
+ Mwords    |       3.88 |      38.65 |      9.00 |     0.12 |     0.90
+ Mbytes    |      14.82 |     147.42 |      8.58 |     0.46 |     6.87
+ ----------+------------+------------+-----------+----------+----------
+
+
+ +--------------------------------------------------------------------+
+ |            Host Memory Information (Mbytes): Partitioner           |
+ +--------------------------------------------------------------------+
+ |          Host           |     System     |   Allocated    |   %    |
+ +-------------------------+----------------+----------------+--------+
+ | MELIKA-PC               |     16125.42   |       178.15   |   1.10 |
+ +-------------------------+----------------+----------------+--------+
+
+ +--------------------------------------------------------------------+
+ | The MeTiS partitioning method allocates additional memory.         |
+ | Total memory usage will therefore exceed the values shown above.   |
+ +--------------------------------------------------------------------+
+
+ +--------------------------------------------------------------------+
+ |                      Topology Simplification                       |
+ +--------------------------------------------------------------------+
+
+ +--------------------------------------------------------------------+
+ |                       ****** Warning ******                        |
+ |                                                                    |
+ | Topology simplification is activated with the following            |
+ | restrictions:                                                      |
+ |                                                                    |
+ | - Mesh regions referenced only within User Fortran and NOT         |
+ |   in the command file will cause the solver to stop.               |
+ | - The solver will stop during any "Edit Run in Progress" step      |
+ |   if new 2D regions are referenced.                                |
+ +--------------------------------------------------------------------+
+
+ +--------------------------------------------------------------------+
+ |                          Mesh Statistics                           |
+ +--------------------------------------------------------------------+
+
+ Domain Name : Rotor37
+
+     Total Number of Nodes                                =      424646
+
+     Total Number of Elements                             =     1653199
+         Total Number of Tetrahedrons                     =     1283798
+         Total Number of Prisms                           =      368128
+         Total Number of Pyramids                         =        1273
+
+     Total Number of Faces                                =      101779
+
+ Domain Interface Name : Periodic
+
+     Discretization type                                  =         GGI
+     Intersection type                                    =      Direct
+     Non-overlap area fraction on side 1                  =    1.81E-05
+     Non-overlap area fraction on side 2                  =    2.46E-05
+
+ +--------------------------------------------------------------------+
+ |                     Vertex Based Partitioning                      |
+ +--------------------------------------------------------------------+
+
+ Partitioning of domain: Rotor37
+
+ - Partitioning tool:       MeTiS multilevel k-way algorithm
+ - Number of partitions:             4
+ - Number of graph-nodes:       424646
+ - Number of graph-edges:      4702818
+
+ +--------------------------------------------------------------------+
+ |                 Iso-Partition Connection Statistics                |
+ +--------------------------------------------------------------------+
+ | Domains in Group          |        |           Vertices            |
+ |                           | Smooth +---------+----------+----------+
+ |                           | Sweeps |  Moves  |   <25%   |   <50%   |
+ +---------------------------+--------+---------+----------+----------+
+ | Rotor37                   |     4  |      20 |       0  |      50  |
+ +---------------------------+--------+---------+----------+----------+
+
+ +--------------------------------------------------------------------+
+ |                      Partitioning Information                      |
+ +--------------------------------------------------------------------+
+
+ Partitioning information for domain: Rotor37
+
+        +------------------+------------------------+-----------------+
+        |     Elements     |        Vertices        |     Faces       |
+ +------+------------------+------------------------+-----------------+
+ | Part |   Number     %   |   Number     %   %Ovlp |  Number     %   |
+ +------+------------------+------------------------+-----------------+
+ | Full |   1653199        |    424646              |   101779        |
+ +------+------------------+------------------------+-----------------+
+ |    1 |    407674   24.3 |    106360   24.3   3.1 |    26199   25.2 |
+ |    2 |    402595   24.0 |    108253   24.7   4.9 |    26042   25.0 |
+ |    3 |    426803   25.4 |    111017   25.4   1.8 |    26373   25.3 |
+ |    4 |    440327   26.3 |    111772   25.6   2.0 |    25519   24.5 |
+ +------+------------------+------------------------+-----------------+
+ | Min  |    402595   24.0 |    106360   24.3   1.8 |    25519   24.5 |
+ |(part)|           (    2)|           (    1     3)|          (    4)|
+ +------+------------------+------------------------+-----------------+
+ | Max  |    440327   26.3 |    111772   25.6   4.9 |    26373   25.3 |
+ |(part)|           (    4)|           (    4     2)|          (    3)|
+ +------+------------------+------------------------+-----------------+
+ | Ave  |    419350   25.0 |    109351   25.0   2.9 |    26033   25.0 |
+ +------+------------------+------------------------+-----------------+
+ | Sum  |   1677399  100.0 |    437402  100.0       |   104133  100.0 |
+ +------+------------------+------------------------+-----------------+
+
+
+ +--------------------------------------------------------------------+
+ |            Host Memory Information (Mbytes): Partitioner           |
+ +--------------------------------------------------------------------+
+ |          Host           |     System     |      Peak      |   %    |
+ +-------------------------+----------------+----------------+--------+
+ | MELIKA-PC               |     16125.42   |       309.72   |   1.92 |
+ +-------------------------+----------------+----------------+--------+
+
+ +--------------------------------------------------------------------+
+ |                CPU Time Requirements of Partitioner                |
+ +--------------------------------------------------------------------+
+ 
+ GGI Intersection               5.60E-02    0.8 %
+ Preparations                   1.92E+00   25.9 %
+ Low-level Mesh Partitioning    4.35E-01    5.9 %
+ File Reading                   5.92E-01    8.0 %
+ Partition Smoothing            2.86E+00   38.6 %
+ Topology - Domain Interface    7.00E-03    0.1 %
+ Topology - Global              3.50E-02    0.5 %
+ Topology - Element/Face/Patch  7.40E-02    1.0 %
+ Topology - Vertex              1.30E-02    0.2 %
+ Data Compression               9.00E-03    0.1 %
+ Variable Updates               1.00E-03    0.0 %
+ File Writing                   3.04E-01    4.1 %
+ Miscellaneous                  1.11E+00   14.9 %
+                                --------
+ Total                          7.41E+00
+
+ +--------------------------------------------------------------------+
+ |                   Job Information at End of Run                    |
+ +--------------------------------------------------------------------+
+
+ Host computer:  MELIKA-PC (PID:34572)
+
+ Job finished:   Sat Dec 26 16:26:44 2026
+
+ Total wall clock time: 7.151E+00 seconds
+             or: (          0:         0:         0:     7.151 )
+                 (       Days:     Hours:   Minutes:   Seconds )
+
+ 
+ +--------------------------------------------------------------------+
+ |                                                                    |
+ |                               Solver                               |
+ |                                                                    |
+ +--------------------------------------------------------------------+
+ 
+
+
+
+ +--------------------------------------------------------------------+
+ |                                                                    |
+ |                       ANSYS(R) CFX(R) Solver                       |
+ |                                                                    |
+ | 2024 R2                                                            |
+ | Build 24.2 2024-05-13T11:42:54.771873                              |
+ | Mon May 13 12:20:03 PDT 2024                                       |
+ |                                                                    |
+ |                        Executable Attributes                       |
+ |                                                                    |
+ |           single-64bit-int32-archfort-optimised-std-lcomp          |
+ |                                                                    |
+ | (C) 1996-2024 ANSYS, Inc.                                          |
+ |                                                                    |
+ | All rights reserved. Unauthorized use, distribution or duplication |
+ | is prohibited. This product is subject to U.S. laws governing      |
+ | export and re-export. For full Legal Notice, see documentation.    |
+ +--------------------------------------------------------------------+
+
+
+
+
+ +--------------------------------------------------------------------+
+ |                  Job Information at Start of Run                   |
+ +--------------------------------------------------------------------+
+
+ Run mode:       parallel run (Intel(R) MPI Library 2021.8)
+
+ Job started:    Sat Dec 26 16:26:45 2026
+
+ +--------------------------------------------------------------------+
+ |                        License Information                         |
+ +--------------------------------------------------------------------+
+ 
+ License Cap:    ANSYS CFD Solver
+ License ID:     Melika-PC_PESG_local-Melika-548-000053
+ 
+ License Cap:    ANSYS HPC Parallel
+ License ID:     Melika-PC_PESG_local-Melika-548-000056
+
+
+ +--------------------------------------------------------------------+
+ |         Initial Memory Allocation  (Actual usage may vary)         |
+ +--------------------------------------------------------------------+
+
+ Allocated storage in:    Mwords
+                          Mbytes
+
+ Process   | Real       | Integer    | Character | Logical  | Double
+ ----------+------------+------------+-----------+----------+----------
+   Minimum |      47.29 |      16.41 |      9.45 |     0.12 |     0.91
+  (     1) |     180.39 |      62.59 |      9.01 |     0.46 |     6.93
+ ----------+------------+------------+-----------+----------+----------
+   Maximum |      50.27 |      17.32 |      9.45 |     0.12 |     0.91
+  (     3) |     191.76 |      66.07 |      9.01 |     0.46 |     6.93
+ ----------+------------+------------+-----------+----------+----------
+   Average |      48.83 |      16.89 |      9.45 |     0.12 |     0.91
+           |     186.25 |      64.45 |      9.01 |     0.46 |     6.93
+ ----------+------------+------------+-----------+----------+----------
+     Total |     195.30 |      67.58 |     37.79 |     0.48 |     3.63
+           |     745.01 |     257.78 |     36.04 |     1.83 |    27.71
+ ----------+------------+------------+-----------+----------+----------
+
+
+ +--------------------------------------------------------------------+
+ |            Host Memory Information (Mbytes): Solver                |
+ +--------------------------------------------------------------------+
+ |           Host         | Nproc |   System    |  Allocated  |   %   |
+ +------------------------+-------+-------------+-------------+-------+
+ | MELIKA-PC              |    4  |    16125.42 |     1068.37 |  6.63 |
+ +------------------------+-------+-------------+-------------+-------+
+
+
+ +--------------------------------------------------------------------+
+ |                     ****** Notice ******                           |
+ | The Wall Heat Transfer Coefficient written to the results file for |
+ | any turbulent phase with heat transfer is based on the turbulent   |
+ | wall function coefficient. It is consistent with the Wall Heat Flux|
+ | the wall temperature, and the Wall Adjacent Temperature            |
+ | (near-wall temperature).  If you would like it to be based on a    |
+ | user-specified bulk temperature instead, please set the expert     |
+ | parameter "tbulk for htc = <value>".                               |
+ +--------------------------------------------------------------------+
+
+ +--------------------------------------------------------------------+
+ |                      Topology Simplification                       |
+ +--------------------------------------------------------------------+
+
+ +--------------------------------------------------------------------+
+ |                       ****** Warning ******                        |
+ |                                                                    |
+ | Topology simplification is activated with the following            |
+ | restrictions:                                                      |
+ |                                                                    |
+ | - Mesh regions referenced only within User Fortran and NOT         |
+ |   in the command file will cause the solver to stop.               |
+ | - The solver will stop during any "Edit Run in Progress" step      |
+ |   if new 2D regions are referenced.                                |
+ +--------------------------------------------------------------------+
+
+ +--------------------------------------------------------------------+
+ |                          Mesh Statistics                           |
+ +--------------------------------------------------------------------+
+ | Domain Name          | Orthog. Angle | Exp. Factor  | Aspect Ratio |
+ +----------------------+---------------+--------------+--------------+
+ |                      | Minimum [deg] |   Maximum    |    Maximum   |
+ +----------------------+---------------+--------------+--------------+
+ | Rotor37              |       29.0 ok |        54  ! |        11 OK |
+ +----------------------+---------------+--------------+--------------+
+ |                      |  %!  %ok  %OK | %!  %ok  %OK | %!  %ok  %OK |
+ +----------------------+---------------+--------------+--------------+
+ | Rotor37              |   0    2   98 | <1    6   94 |  0    0  100 |
+ +----------------------+---------------+--------------+--------------+
+
+ Domain Name : Rotor37
+
+     Total Number of Nodes                                =      424646
+
+     Total Number of Elements                             =     1653199
+         Total Number of Tetrahedrons                     =     1283798
+         Total Number of Prisms                           =      368128
+         Total Number of Pyramids                         =        1273
+
+     Total Number of Faces                                =      101779
+
+ Domain Interface Name : Periodic
+
+     Discretization type                                  =         GGI
+     Intersection type                                    = Partitioner
+     Non-overlap area fraction on side 1                  =    1.81E-05
+     Non-overlap area fraction on side 2                  =    2.46E-05
+
+ +--------------------------------------------------------------------+
+ |      Initial Conditions Supplied by Fields in the Input Files      |
+ +--------------------------------------------------------------------+
+
+ Domain Name : Rotor37
+     Courant Number
+     Density
+     Density Derivative wrt Pressure at Constant Temperature
+     Eddy Viscosity
+     First Blending Function for BSL and SST model
+     Isothermal Compressibility
+     Pressure
+     Rotational Energy
+     Rothalpy
+     Second Blending Function for SST model
+     Static Enthalpy
+     Static Entropy
+     Temperature
+     Total Enthalpy
+     Turbulence Eddy Dissipation
+     Turbulence Eddy Frequency
+     Turbulence Kinetic Energy
+     Velocity
+     Wall Scale
+
+ +--------------------------------------------------------------------+
+ |                     Average Scale Information                      |
+ +--------------------------------------------------------------------+
+
+ Domain Name : Rotor37
+     Global Length                                         = 6.3523E-02
+     Minimum Extent                                        = 8.7157E-02
+     Maximum Extent                                        = 1.1251E-01
+     Density                                               = 1.2733E+00
+     Dynamic Viscosity                                     = 1.8310E-05
+     Velocity                                              = 2.9609E+02
+     Advection Time                                        = 2.1454E-04
+     Reynolds Number                                       = 1.3080E+06
+     Speed of Sound                                        = 3.5765E+02
+     Mach Number                                           = 8.2788E-01
+     Thermal Conductivity                                  = 2.6100E-02
+     Specific Heat Capacity at Constant Pressure           = 1.0044E+03
+     Specific Heat Capacity at Constant Volume             = 7.1730E+02
+     Specific Heat Ratio                                   = 1.4003E+00
+     Prandtl Number                                        = 7.0462E-01
+     Temperature Range                                     = 1.5754E+02
+
+ +--------------------------------------------------------------------+
+ |                Checking for Isolated Fluid Regions                 |
+ +--------------------------------------------------------------------+
+ 
+ No isolated fluid regions were found.
+
+ +--------------------------------------------------------------------+
+ |              The Equations Solved in This Calculation              |
+ +--------------------------------------------------------------------+
+
+ Subsystem : Wall Scale
+
+   Wallscale
+
+ Subsystem : Momentum and Mass
+
+   U-Mom
+   V-Mom
+   W-Mom
+   P-Mass
+
+ Subsystem : Heat Transfer
+
+   H-Energy
+
+ Subsystem : TurbKE and TurbFreq
+
+   K-TurbKE
+   O-TurbFreq
+                   
+ CFD Solver started: Sat Dec 26 16:26:51 2026
+
+
+ +--------------------------------------------------------------------+
+ |                       Convergence History                          |
+ +--------------------------------------------------------------------+
+
+ ======================================================================
+ |                        Timescale Information                       |
+ ----------------------------------------------------------------------
+ |       Equation       |         Type          |      Timescale      |
+ +----------------------+-----------------------+---------------------+
+ | U-Mom                | Auto Timescale        |     3.33334E-05     |
+ | V-Mom                | Auto Timescale        |     3.33334E-05     |
+ | W-Mom                | Auto Timescale        |     3.33334E-05     |
+ | P-Mass               | Auto Timescale        |     3.33334E-05     |
+ +----------------------+-----------------------+---------------------+
+ | H-Energy             | Auto Timescale        |     3.33334E-05     |
+ +----------------------+-----------------------+---------------------+
+ | K-TurbKE             | Auto Timescale        |     3.33334E-05     |
+ | O-TurbFreq           | Auto Timescale        |     3.33334E-05     |
+ +----------------------+-----------------------+---------------------+
+
+ ======================================================================
+ OUTER LOOP ITERATION =    1                    CPU SECONDS = 2.271E+01
+ ----------------------------------------------------------------------
+ |       Equation       | Rate | RMS Res | Max Res |  Linear Solution |
+ +----------------------+------+---------+---------+------------------+
+ | Wallscale            | 0.00 | 1.6E-05 | 1.7E-03 |  5.5  2.7E-02  OK|
+ +----------------------+------+---------+---------+------------------+
+ | U-Mom                | 0.00 | 1.0E-02 | 1.7E-01 |       6.5E-03  OK|
+ | V-Mom                | 0.00 | 1.8E-03 | 1.5E-01 |       7.3E-03  OK|
+ | W-Mom                | 0.00 | 8.1E-03 | 1.0E-01 |       6.4E-03  OK|
+ | P-Mass               | 0.00 | 8.7E-04 | 2.1E-02 |  9.5  2.3E-02  OK|
+ +----------------------+------+---------+---------+------------------+
+ | H-Energy             | 0.00 | 9.3E-04 | 3.0E-02 |  5.6  1.4E-02  OK|
+ +----------------------+------+---------+---------+------------------+
+ | K-TurbKE             | 0.00 | 6.3E-03 | 1.6E-01 |  5.6  1.2E-02  OK|
+ | O-TurbFreq           | 0.00 | 2.4E-03 | 5.8E-02 |  7.1  7.8E-03  OK|
+ +----------------------+------+---------+---------+------------------+
+
+ ======================================================================
+ OUTER LOOP ITERATION =    2                    CPU SECONDS = 8.295E+01
+ ----------------------------------------------------------------------
+ |       Equation       | Rate | RMS Res | Max Res |  Linear Solution |
+ +----------------------+------+---------+---------+------------------+
+ | Wallscale            | 0.67 | 1.1E-05 | 1.0E-03 |  5.5  2.8E-02  OK|
+ +----------------------+------+---------+---------+------------------+
+ | U-Mom                | 0.37 | 3.8E-03 | 8.1E-02 |       9.4E-02  OK|
+ | V-Mom                | 0.42 | 7.7E-04 | 3.3E-02 |       8.9E-02  OK|
+ | W-Mom                | 0.40 | 3.3E-03 | 4.0E-02 |       7.3E-02  OK|
+ | P-Mass               | 1.57 | 1.4E-03 | 2.5E-02 |  5.2  7.0E-02  OK|
+ +----------------------+------+---------+---------+------------------+
+ | H-Energy             | 0.93 | 8.6E-04 | 3.0E-02 |  5.6  2.1E-02  OK|
+ +----------------------+------+---------+---------+------------------+
+ | K-TurbKE             | 0.39 | 2.4E-03 | 8.7E-02 |  5.6  1.7E-02  OK|
+ | O-TurbFreq           | 1.00 | 2.4E-03 | 1.1E-01 |  7.1  4.0E-03  OK|
+ +----------------------+------+---------+---------+------------------+
+
+ ======================================================================
+ OUTER LOOP ITERATION =    3                    CPU SECONDS = 1.310E+02
+ ----------------------------------------------------------------------
+ |       Equation       | Rate | RMS Res | Max Res |  Linear Solution |
+ +----------------------+------+---------+---------+------------------+
+ | Wallscale            | 0.49 | 5.1E-06 | 6.7E-04 |  5.5  4.4E-02  OK|
+ +----------------------+------+---------+---------+------------------+
+ | U-Mom                | 0.46 | 1.7E-03 | 3.2E-02 |       8.1E-02  OK|
+ | V-Mom                | 0.52 | 4.0E-04 | 2.0E-02 |       6.6E-02  OK|
+ | W-Mom                | 0.46 | 1.5E-03 | 2.2E-02 |       5.1E-02  OK|
+ | P-Mass               | 0.46 | 6.2E-04 | 5.4E-03 |  5.2  6.5E-02  OK|
+ +----------------------+------+---------+---------+------------------+
+ | H-Energy             | 0.62 | 5.3E-04 | 2.0E-02 |  5.6  2.0E-02  OK|
+ +----------------------+------+---------+---------+------------------+
+ | K-TurbKE             | 0.74 | 1.8E-03 | 6.0E-02 |  5.6  1.3E-02  OK|
+ | O-TurbFreq           | 0.43 | 1.0E-03 | 4.6E-02 |  7.1  4.5E-03  OK|
+ +----------------------+------+---------+---------+------------------+
+
+ ======================================================================
+ OUTER LOOP ITERATION =    4                    CPU SECONDS = 1.813E+02
+ ----------------------------------------------------------------------
+ |       Equation       | Rate | RMS Res | Max Res |  Linear Solution |
+ +----------------------+------+---------+---------+------------------+
+ | U-Mom                | 0.89 | 1.5E-03 | 3.6E-02 |       6.8E-02  OK|
+ | V-Mom                | 0.84 | 3.3E-04 | 2.1E-02 |       6.3E-02  OK|
+ | W-Mom                | 0.83 | 1.2E-03 | 1.8E-02 |       5.3E-02  OK|
+ | P-Mass               | 0.66 | 4.1E-04 | 3.7E-03 |  5.2  9.5E-02  OK|
+ +----------------------+------+---------+---------+------------------+
+ | H-Energy             | 0.45 | 2.4E-04 | 8.4E-03 |  5.6  2.3E-02  OK|
+ +----------------------+------+---------+---------+------------------+
+ | K-TurbKE             | 0.86 | 1.5E-03 | 4.2E-02 |  5.6  1.0E-02  OK|
+ | O-TurbFreq           | 0.60 | 6.3E-04 | 3.4E-02 |  7.1  5.6E-03  OK|
+ +----------------------+------+---------+---------+------------------+
+
+ ======================================================================
+ OUTER LOOP ITERATION =    5                    CPU SECONDS = 2.264E+02
+ ----------------------------------------------------------------------
+ |       Equation       | Rate | RMS Res | Max Res |  Linear Solution |
+ +----------------------+------+---------+---------+------------------+
+ | U-Mom                | 0.92 | 1.4E-03 | 3.8E-02 |       1.7E-02  OK|
+ | V-Mom                | 0.92 | 3.1E-04 | 2.1E-02 |       1.7E-02  OK|
+ | W-Mom                | 0.78 | 9.7E-04 | 1.4E-02 |       1.8E-02  OK|
+ | P-Mass               | 0.94 | 3.9E-04 | 3.9E-03 |  9.5  4.0E-02  OK|
+ +----------------------+------+---------+---------+------------------+
+ | H-Energy             | 0.93 | 2.2E-04 | 7.8E-03 |  5.6  2.5E-02  OK|
+ +----------------------+------+---------+---------+------------------+
+ | K-TurbKE             | 1.01 | 1.6E-03 | 5.3E-02 |  5.6  1.0E-02  OK|
+ | O-TurbFreq           | 0.88 | 5.6E-04 | 1.6E-02 |  7.1  6.3E-03  OK|
+ +----------------------+------+---------+---------+------------------+
+
+ ======================================================================
+ |                        Timescale Information                       |
+ ----------------------------------------------------------------------
+ |       Equation       |         Type          |      Timescale      |
+ +----------------------+-----------------------+---------------------+
+ | U-Mom                | Auto Timescale        |     3.33334E-05     |
+ | V-Mom                | Auto Timescale        |     3.33334E-05     |
+ | W-Mom                | Auto Timescale        |     3.33334E-05     |
+ | P-Mass               | Auto Timescale        |     3.33334E-05     |
+ +----------------------+-----------------------+---------------------+
+ | H-Energy             | Auto Timescale        |     3.33334E-05     |
+ +----------------------+-----------------------+---------------------+
+ | K-TurbKE             | Auto Timescale        |     3.33334E-05     |
+ | O-TurbFreq           | Auto Timescale        |     3.33334E-05     |
+ +----------------------+-----------------------+---------------------+
+
+ ======================================================================
+ OUTER LOOP ITERATION =    6                    CPU SECONDS = 2.676E+02
+ ----------------------------------------------------------------------
+ |       Equation       | Rate | RMS Res | Max Res |  Linear Solution |
+ +----------------------+------+---------+---------+------------------+
+ | U-Mom                | 0.85 | 1.2E-03 | 2.9E-02 |       1.6E-02  OK|
+ | V-Mom                | 0.78 | 2.4E-04 | 1.8E-02 |       1.9E-02  OK|
+ | W-Mom                | 0.84 | 8.2E-04 | 1.6E-02 |       1.7E-02  OK|
+ | P-Mass               | 0.88 | 3.4E-04 | 3.4E-03 |  9.5  4.1E-02  OK|
+ +----------------------+------+---------+---------+------------------+
+ | H-Energy             | 0.79 | 1.8E-04 | 3.6E-03 |  5.6  2.6E-02  OK|
+ +----------------------+------+---------+---------+------------------+
+ | K-TurbKE             | 0.80 | 1.3E-03 | 3.5E-02 |  5.6  9.8E-03  OK|
+ | O-TurbFreq           | 0.88 | 4.9E-04 | 1.3E-02 |  7.1  6.5E-03  OK|
+ +----------------------+------+---------+---------+------------------+
+
+ ======================================================================
+ OUTER LOOP ITERATION =    7                    CPU SECONDS = 3.093E+02
+ ----------------------------------------------------------------------
+ |       Equation       | Rate | RMS Res | Max Res |  Linear Solution |
+ +----------------------+------+---------+---------+------------------+
+ | U-Mom                | 0.77 | 9.3E-04 | 2.7E-02 |       1.7E-02  OK|
+ | V-Mom                | 0.75 | 1.8E-04 | 1.5E-02 |       2.0E-02  OK|
+ | W-Mom                | 0.81 | 6.6E-04 | 1.8E-02 |       1.4E-02  OK|
+ | P-Mass               | 0.82 | 2.8E-04 | 2.7E-03 |  9.5  3.8E-02  OK|
+ +----------------------+------+---------+---------+------------------+
+ | H-Energy             | 0.84 | 1.5E-04 | 3.8E-03 |  5.6  2.6E-02  OK|
+ +----------------------+------+---------+---------+------------------+
+ | K-TurbKE             | 0.79 | 9.9E-04 | 2.6E-02 |  5.6  9.0E-03  OK|
+ | O-TurbFreq           | 0.82 | 4.0E-04 | 1.0E-02 |  7.1  6.6E-03  OK|
+ +----------------------+------+---------+---------+------------------+
+
+ ======================================================================
+ OUTER LOOP ITERATION =    8                    CPU SECONDS = 3.515E+02
+ ----------------------------------------------------------------------
+ |       Equation       | Rate | RMS Res | Max Res |  Linear Solution |
+ +----------------------+------+---------+---------+------------------+
+ | U-Mom                | 0.78 | 7.2E-04 | 2.8E-02 |       1.8E-02  OK|
+ | V-Mom                | 0.77 | 1.4E-04 | 1.2E-02 |       2.1E-02  OK|
+ | W-Mom                | 0.84 | 5.6E-04 | 2.0E-02 |       1.3E-02  OK|
+ | P-Mass               | 0.84 | 2.4E-04 | 2.0E-03 |  9.5  3.6E-02  OK|
+ +----------------------+------+---------+---------+------------------+
+ | H-Energy             | 0.73 | 1.1E-04 | 3.1E-03 |  5.6  2.3E-02  OK|
+ +----------------------+------+---------+---------+------------------+
+ | K-TurbKE             | 0.84 | 8.3E-04 | 2.1E-02 |  5.6  9.1E-03  OK|
+ | O-TurbFreq           | 0.85 | 3.4E-04 | 9.8E-03 |  7.1  6.9E-03  OK|
+ +----------------------+------+---------+---------+------------------+
+
+ ======================================================================
+ OUTER LOOP ITERATION =    9                    CPU SECONDS = 3.936E+02
+ ----------------------------------------------------------------------
+ |       Equation       | Rate | RMS Res | Max Res |  Linear Solution |
+ +----------------------+------+---------+---------+------------------+
+ | U-Mom                | 0.80 | 5.8E-04 | 2.0E-02 |       1.9E-02  OK|
+ | V-Mom                | 0.82 | 1.1E-04 | 9.2E-03 |       2.1E-02  OK|
+ | W-Mom                | 0.88 | 4.9E-04 | 2.1E-02 |       1.3E-02  OK|
+ | P-Mass               | 0.86 | 2.0E-04 | 1.9E-03 |  9.5  3.3E-02  OK|
+ +----------------------+------+---------+---------+------------------+
+ | H-Energy             | 0.76 | 8.2E-05 | 2.7E-03 |  5.6  2.1E-02  OK|
+ +----------------------+------+---------+---------+------------------+
+ | K-TurbKE             | 0.93 | 7.8E-04 | 2.5E-02 |  5.6  9.8E-03  OK|
+ | O-TurbFreq           | 0.88 | 3.0E-04 | 9.7E-03 |  7.1  7.3E-03  OK|
+ +----------------------+------+---------+---------+------------------+
+
+ ======================================================================
+ OUTER LOOP ITERATION =   10                    CPU SECONDS = 4.347E+02
+ ----------------------------------------------------------------------
+ |       Equation       | Rate | RMS Res | Max Res |  Linear Solution |
+ +----------------------+------+---------+---------+------------------+
+ | U-Mom                | 0.84 | 4.9E-04 | 1.9E-02 |       2.0E-02  OK|
+ | V-Mom                | 0.89 | 1.0E-04 | 6.5E-03 |       2.2E-02  OK|
+ | W-Mom                | 0.90 | 4.4E-04 | 2.2E-02 |       1.3E-02  OK|
+ | P-Mass               | 0.89 | 1.8E-04 | 1.9E-03 |  9.5  3.1E-02  OK|
+ +----------------------+------+---------+---------+------------------+
+ | H-Energy             | 0.84 | 6.9E-05 | 2.5E-03 |  5.6  1.9E-02  OK|
+ +----------------------+------+---------+---------+------------------+
+ | K-TurbKE             | 1.00 | 7.8E-04 | 2.7E-02 |  5.6  1.1E-02  OK|
+ | O-TurbFreq           | 0.92 | 2.8E-04 | 9.1E-03 |  7.1  7.7E-03  OK|
+ +----------------------+------+---------+---------+------------------+
+
+ ======================================================================
+ |                        Timescale Information                       |
+ ----------------------------------------------------------------------
+ |       Equation       |         Type          |      Timescale      |
+ +----------------------+-----------------------+---------------------+
+ | U-Mom                | Auto Timescale        |     3.33334E-05     |
+ | V-Mom                | Auto Timescale        |     3.33334E-05     |
+ | W-Mom                | Auto Timescale        |     3.33334E-05     |
+ | P-Mass               | Auto Timescale        |     3.33334E-05     |
+ +----------------------+-----------------------+---------------------+
+ | H-Energy             | Auto Timescale        |     3.33334E-05     |
+ +----------------------+-----------------------+---------------------+
+ | K-TurbKE             | Auto Timescale        |     3.33334E-05     |
+ | O-TurbFreq           | Auto Timescale        |     3.33334E-05     |
+ +----------------------+-----------------------+---------------------+
+
+ ======================================================================
+ OUTER LOOP ITERATION =   11                    CPU SECONDS = 4.741E+02
+ ----------------------------------------------------------------------
+ |       Equation       | Rate | RMS Res | Max Res |  Linear Solution |
+ +----------------------+------+---------+---------+------------------+
+ | U-Mom                | 0.88 | 4.3E-04 | 1.4E-02 |       2.0E-02  OK|
+ | V-Mom                | 0.94 | 9.4E-05 | 5.2E-03 |       2.2E-02  OK|
+ | W-Mom                | 0.92 | 4.1E-04 | 2.2E-02 |       1.3E-02  OK|
+ | P-Mass               | 0.90 | 1.6E-04 | 2.0E-03 |  9.5  2.9E-02  OK|
+ +----------------------+------+---------+---------+------------------+
+ | H-Energy             | 0.89 | 6.1E-05 | 2.6E-03 |  5.6  1.8E-02  OK|
+ +----------------------+------+---------+---------+------------------+
+ | K-TurbKE             | 1.00 | 7.7E-04 | 2.6E-02 |  5.6  1.2E-02  OK|
+ | O-TurbFreq           | 0.95 | 2.6E-04 | 8.4E-03 |  7.1  7.6E-03  OK|
+ +----------------------+------+---------+---------+------------------+
+
+ ======================================================================
+ OUTER LOOP ITERATION =   12                    CPU SECONDS = 5.200E+02
+ ----------------------------------------------------------------------
+ |       Equation       | Rate | RMS Res | Max Res |  Linear Solution |
+ +----------------------+------+---------+---------+------------------+
+ | U-Mom                | 0.89 | 3.8E-04 | 1.2E-02 |       2.0E-02  OK|
+ | V-Mom                | 0.96 | 9.1E-05 | 4.5E-03 |       2.3E-02  OK|
+ | W-Mom                | 0.91 | 3.7E-04 | 1.9E-02 |       1.4E-02  OK|
+ | P-Mass               | 0.91 | 1.5E-04 | 2.2E-03 |  9.5  2.7E-02  OK|
+ +----------------------+------+---------+---------+------------------+
+ | H-Energy             | 0.92 | 5.6E-05 | 2.6E-03 |  5.6  1.7E-02  OK|
+ +----------------------+------+---------+---------+------------------+
+ | K-TurbKE             | 0.97 | 7.5E-04 | 2.4E-02 |  5.6  1.3E-02  OK|
+ | O-TurbFreq           | 0.94 | 2.5E-04 | 7.5E-03 |  7.1  6.9E-03  OK|
+ +----------------------+------+---------+---------+------------------+
+
+ ======================================================================
+ OUTER LOOP ITERATION =   13                    CPU SECONDS = 5.687E+02
+ ----------------------------------------------------------------------
+ |       Equation       | Rate | RMS Res | Max Res |  Linear Solution |
+ +----------------------+------+---------+---------+------------------+
+ | U-Mom                | 0.89 | 3.4E-04 | 1.1E-02 |       1.9E-02  OK|
+ | V-Mom                | 0.97 | 8.8E-05 | 3.8E-03 |       2.3E-02  OK|
+ | W-Mom                | 0.91 | 3.4E-04 | 1.8E-02 |       1.4E-02  OK|
+ | P-Mass               | 0.92 | 1.4E-04 | 2.2E-03 |  9.5  2.5E-02  OK|
+ +----------------------+------+---------+---------+------------------+
+ | H-Energy             | 0.93 | 5.2E-05 | 3.0E-03 |  5.6  1.7E-02  OK|
+ +----------------------+------+---------+---------+------------------+
+ | K-TurbKE             | 0.97 | 7.3E-04 | 2.2E-02 |  5.6  1.4E-02  OK|
+ | O-TurbFreq           | 0.91 | 2.2E-04 | 6.3E-03 |  7.1  6.1E-03  OK|
+ +----------------------+------+---------+---------+------------------+
+
+ ======================================================================
+ OUTER LOOP ITERATION =   14                    CPU SECONDS = 6.133E+02
+ ----------------------------------------------------------------------
+ |       Equation       | Rate | RMS Res | Max Res |  Linear Solution |
+ +----------------------+------+---------+---------+------------------+
+ | U-Mom                | 0.90 | 3.1E-04 | 1.0E-02 |       1.9E-02  OK|
+ | V-Mom                | 0.97 | 8.6E-05 | 3.2E-03 |       2.4E-02  OK|
+ | W-Mom                | 0.91 | 3.1E-04 | 1.6E-02 |       1.3E-02  OK|
+ | P-Mass               | 0.92 | 1.3E-04 | 2.0E-03 |  9.5  2.3E-02  OK|
+ +----------------------+------+---------+---------+------------------+
+ | H-Energy             | 0.94 | 4.9E-05 | 3.6E-03 |  5.6  1.7E-02  OK|
+ +----------------------+------+---------+---------+------------------+
+ | K-TurbKE             | 0.96 | 6.9E-04 | 2.0E-02 |  5.6  1.6E-02  OK|
+ | O-TurbFreq           | 0.89 | 2.0E-04 | 5.4E-03 |  7.1  5.3E-03  OK|
+ +----------------------+------+---------+---------+------------------+
+
+ ======================================================================
+ OUTER LOOP ITERATION =   15                    CPU SECONDS = 6.579E+02
+ ----------------------------------------------------------------------
+ |       Equation       | Rate | RMS Res | Max Res |  Linear Solution |
+ +----------------------+------+---------+---------+------------------+
+ | U-Mom                | 0.91 | 2.8E-04 | 9.5E-03 |       8.3E-02  OK|
+ | V-Mom                | 0.97 | 8.3E-05 | 2.7E-03 |       1.1E-01  ok|
+ | W-Mom                | 0.92 | 2.8E-04 | 1.6E-02 |       7.0E-02  OK|
+ | P-Mass               | 0.92 | 1.2E-04 | 2.2E-03 |  5.2  9.8E-02  OK|
+ +----------------------+------+---------+---------+------------------+
+ | H-Energy             | 0.95 | 4.7E-05 | 3.2E-03 |  5.6  1.7E-02  OK|
+ +----------------------+------+---------+---------+------------------+
+ | K-TurbKE             | 0.88 | 6.1E-04 | 1.7E-02 |  5.6  1.5E-02  OK|
+ | O-TurbFreq           | 0.88 | 1.8E-04 | 6.0E-03 |  7.1  4.7E-03  OK|
+ +----------------------+------+---------+---------+------------------+
+
+ ======================================================================
+ |                        Timescale Information                       |
+ ----------------------------------------------------------------------
+ |       Equation       |         Type          |      Timescale      |
+ +----------------------+-----------------------+---------------------+
+ | U-Mom                | Auto Timescale        |     3.33334E-05     |
+ | V-Mom                | Auto Timescale        |     3.33334E-05     |
+ | W-Mom                | Auto Timescale        |     3.33334E-05     |
+ | P-Mass               | Auto Timescale        |     3.33334E-05     |
+ +----------------------+-----------------------+---------------------+
+ | H-Energy             | Auto Timescale        |     3.33334E-05     |
+ +----------------------+-----------------------+---------------------+
+ | K-TurbKE             | Auto Timescale        |     3.33334E-05     |
+ | O-TurbFreq           | Auto Timescale        |     3.33334E-05     |
+ +----------------------+-----------------------+---------------------+
+
+ ======================================================================
+ OUTER LOOP ITERATION =   16                    CPU SECONDS = 7.006E+02
+ ----------------------------------------------------------------------
+ |       Equation       | Rate | RMS Res | Max Res |  Linear Solution |
+ +----------------------+------+---------+---------+------------------+
+ | U-Mom                | 0.91 | 2.5E-04 | 8.8E-03 |       8.3E-02  OK|
+ | V-Mom                | 0.98 | 8.1E-05 | 3.0E-03 |       1.2E-01  ok|
+ | W-Mom                | 0.92 | 2.6E-04 | 1.6E-02 |       7.2E-02  OK|
+ | P-Mass               | 0.92 | 1.1E-04 | 2.2E-03 |  5.2  9.7E-02  OK|
+ +----------------------+------+---------+---------+------------------+
+ | H-Energy             | 0.90 | 4.2E-05 | 3.0E-03 |  5.6  1.6E-02  OK|
+ +----------------------+------+---------+---------+------------------+
+ | K-TurbKE             | 0.91 | 5.6E-04 | 1.6E-02 |  5.6  1.4E-02  OK|
+ | O-TurbFreq           | 0.88 | 1.6E-04 | 5.9E-03 |  7.1  4.3E-03  OK|
+ +----------------------+------+---------+---------+------------------+
+
+ ======================================================================
+ OUTER LOOP ITERATION =   17                    CPU SECONDS = 7.405E+02
+ ----------------------------------------------------------------------
+ |       Equation       | Rate | RMS Res | Max Res |  Linear Solution |
+ +----------------------+------+---------+---------+------------------+
+ | U-Mom                | 0.92 | 2.3E-04 | 8.6E-03 |       8.1E-02  OK|
+ | V-Mom                | 0.97 | 7.9E-05 | 3.2E-03 |       1.2E-01  ok|
+ | W-Mom                | 0.94 | 2.4E-04 | 1.6E-02 |       7.2E-02  OK|
+ | P-Mass               | 0.93 | 9.9E-05 | 2.4E-03 |  5.2  9.5E-02  OK|
+ +----------------------+------+---------+---------+------------------+
+ | H-Energy             | 0.91 | 3.8E-05 | 2.1E-03 |  5.6  1.6E-02  OK|
+ +----------------------+------+---------+---------+------------------+
+ | K-TurbKE             | 0.93 | 5.2E-04 | 1.7E-02 |  5.6  1.4E-02  OK|
+ | O-TurbFreq           | 0.88 | 1.4E-04 | 5.9E-03 |  7.1  4.1E-03  OK|
+ +----------------------+------+---------+---------+------------------+
+
+ ======================================================================
+ OUTER LOOP ITERATION =   18                    CPU SECONDS = 7.852E+02
+ ----------------------------------------------------------------------
+ |       Equation       | Rate | RMS Res | Max Res |  Linear Solution |
+ +----------------------+------+---------+---------+------------------+
+ | U-Mom                | 0.94 | 2.2E-04 | 8.9E-03 |       7.8E-02  OK|
+ | V-Mom                | 0.97 | 7.6E-05 | 3.1E-03 |       1.2E-01  ok|
+ | W-Mom                | 0.93 | 2.3E-04 | 1.5E-02 |       7.1E-02  OK|
+ | P-Mass               | 0.93 | 9.2E-05 | 2.5E-03 |  5.2  9.2E-02  OK|
+ +----------------------+------+---------+---------+------------------+
+ | H-Energy             | 0.94 | 3.6E-05 | 1.8E-03 |  5.6  1.6E-02  OK|
+ +----------------------+------+---------+---------+------------------+
+ | K-TurbKE             | 0.93 | 4.8E-04 | 1.6E-02 |  5.6  1.3E-02  OK|
+ | O-TurbFreq           | 0.89 | 1.2E-04 | 5.7E-03 |  7.1  3.9E-03  OK|
+ +----------------------+------+---------+---------+------------------+
+
+ ======================================================================
+ OUTER LOOP ITERATION =   19                    CPU SECONDS = 8.238E+02
+ ----------------------------------------------------------------------
+ |       Equation       | Rate | RMS Res | Max Res |  Linear Solution |
+ +----------------------+------+---------+---------+------------------+
+ | U-Mom                | 0.95 | 2.1E-04 | 9.2E-03 |       7.5E-02  OK|
+ | V-Mom                | 0.96 | 7.3E-05 | 3.0E-03 |       1.2E-01  ok|
+ | W-Mom                | 0.94 | 2.1E-04 | 1.4E-02 |       7.0E-02  OK|
+ | P-Mass               | 0.94 | 8.6E-05 | 2.6E-03 |  5.2  8.9E-02  OK|
+ +----------------------+------+---------+---------+------------------+
+ | H-Energy             | 0.95 | 3.4E-05 | 1.7E-03 |  5.6  1.5E-02  OK|
+ +----------------------+------+---------+---------+------------------+
+ | K-TurbKE             | 0.93 | 4.5E-04 | 1.6E-02 |  5.6  1.2E-02  OK|
+ | O-TurbFreq           | 0.94 | 1.1E-04 | 5.5E-03 |  7.1  3.8E-03  OK|
+ +----------------------+------+---------+---------+------------------+
+
+ ======================================================================
+ OUTER LOOP ITERATION =   20                    CPU SECONDS = 8.653E+02
+ ----------------------------------------------------------------------
+ |       Equation       | Rate | RMS Res | Max Res |  Linear Solution |
+ +----------------------+------+---------+---------+------------------+
+ | U-Mom                | 0.96 | 2.0E-04 | 9.5E-03 |       7.2E-02  OK|
+ | V-Mom                | 0.96 | 7.0E-05 | 2.9E-03 |       1.2E-01  ok|
+ | W-Mom                | 0.94 | 2.0E-04 | 1.3E-02 |       6.9E-02  OK|
+ | P-Mass               | 0.94 | 8.1E-05 | 2.7E-03 |  5.2  8.7E-02  OK|
+ +----------------------+------+---------+---------+------------------+
+ | H-Energy             | 0.94 | 3.2E-05 | 1.6E-03 |  5.6  1.5E-02  OK|
+ +----------------------+------+---------+---------+------------------+
+ | K-TurbKE             | 0.94 | 4.2E-04 | 1.6E-02 |  5.6  1.1E-02  OK|
+ | O-TurbFreq           | 0.97 | 1.1E-04 | 5.2E-03 |  7.1  3.8E-03  OK|
+ +----------------------+------+---------+---------+------------------+
+
+ ======================================================================
+ |                        Timescale Information                       |
+ ----------------------------------------------------------------------
+ |       Equation       |         Type          |      Timescale      |
+ +----------------------+-----------------------+---------------------+
+ | U-Mom                | Auto Timescale        |     3.33334E-05     |
+ | V-Mom                | Auto Timescale        |     3.33334E-05     |
+ | W-Mom                | Auto Timescale        |     3.33334E-05     |
+ | P-Mass               | Auto Timescale        |     3.33334E-05     |
+ +----------------------+-----------------------+---------------------+
+ | H-Energy             | Auto Timescale        |     3.33334E-05     |
+ +----------------------+-----------------------+---------------------+
+ | K-TurbKE             | Auto Timescale        |     3.33334E-05     |
+ | O-TurbFreq           | Auto Timescale        |     3.33334E-05     |
+ +----------------------+-----------------------+---------------------+
+
+ ======================================================================
+ OUTER LOOP ITERATION =   21                    CPU SECONDS = 9.040E+02
+ ----------------------------------------------------------------------
+ |       Equation       | Rate | RMS Res | Max Res |  Linear Solution |
+ +----------------------+------+---------+---------+------------------+
+ | U-Mom                | 0.96 | 1.9E-04 | 9.7E-03 |       6.9E-02  OK|
+ | V-Mom                | 0.96 | 6.7E-05 | 2.5E-03 |       1.2E-01  ok|
+ | W-Mom                | 0.94 | 1.9E-04 | 1.2E-02 |       6.8E-02  OK|
+ | P-Mass               | 0.94 | 7.6E-05 | 2.6E-03 |  5.2  8.4E-02  OK|
+ +----------------------+------+---------+---------+------------------+
+ | H-Energy             | 0.94 | 3.0E-05 | 1.5E-03 |  5.6  1.4E-02  OK|
+ +----------------------+------+---------+---------+------------------+
+ | K-TurbKE             | 0.95 | 4.0E-04 | 1.6E-02 |  5.6  9.8E-03  OK|
+ | O-TurbFreq           | 0.97 | 1.1E-04 | 4.9E-03 |  7.1  3.8E-03  OK|
+ +----------------------+------+---------+---------+------------------+
+
+ ======================================================================
+ OUTER LOOP ITERATION =   22                    CPU SECONDS = 9.450E+02
+ ----------------------------------------------------------------------
+ |       Equation       | Rate | RMS Res | Max Res |  Linear Solution |
+ +----------------------+------+---------+---------+------------------+
+ | U-Mom                | 0.96 | 1.9E-04 | 9.7E-03 |       6.6E-02  OK|
+ | V-Mom                | 0.96 | 6.4E-05 | 2.2E-03 |       1.1E-01  ok|
+ | W-Mom                | 0.93 | 1.7E-04 | 1.1E-02 |       6.7E-02  OK|
+ | P-Mass               | 0.94 | 7.1E-05 | 2.5E-03 |  5.2  8.2E-02  OK|
+ +----------------------+------+---------+---------+------------------+
+ | H-Energy             | 0.94 | 2.8E-05 | 1.4E-03 |  5.6  1.4E-02  OK|
+ +----------------------+------+---------+---------+------------------+
+ | K-TurbKE             | 0.95 | 3.9E-04 | 1.7E-02 |  5.6  8.7E-03  OK|
+ | O-TurbFreq           | 0.97 | 1.0E-04 | 4.2E-03 |  7.1  3.9E-03  OK|
+ +----------------------+------+---------+---------+------------------+
+
+ ======================================================================
+ OUTER LOOP ITERATION =   23                    CPU SECONDS = 9.835E+02
+ ----------------------------------------------------------------------
+ |       Equation       | Rate | RMS Res | Max Res |  Linear Solution |
+ +----------------------+------+---------+---------+------------------+
+ | U-Mom                | 0.95 | 1.8E-04 | 9.5E-03 |       6.3E-02  OK|
+ | V-Mom                | 0.97 | 6.2E-05 | 1.8E-03 |       1.1E-01  ok|
+ | W-Mom                | 0.93 | 1.6E-04 | 9.8E-03 |       6.5E-02  OK|
+ | P-Mass               | 0.94 | 6.7E-05 | 2.5E-03 |  5.2  7.9E-02  OK|
+ +----------------------+------+---------+---------+------------------+
+ | H-Energy             | 0.94 | 2.7E-05 | 1.1E-03 |  5.6  1.3E-02  OK|
+ +----------------------+------+---------+---------+------------------+
+ | K-TurbKE             | 0.95 | 3.7E-04 | 1.7E-02 |  5.6  8.0E-03  OK|
+ | O-TurbFreq           | 0.97 | 1.0E-04 | 3.5E-03 |  7.1  4.0E-03  OK|
+ +----------------------+------+---------+---------+------------------+
+
+ ======================================================================
+ OUTER LOOP ITERATION =   24                    CPU SECONDS = 1.024E+03
+ ----------------------------------------------------------------------
+ |       Equation       | Rate | RMS Res | Max Res |  Linear Solution |
+ +----------------------+------+---------+---------+------------------+
+ | U-Mom                | 0.95 | 1.7E-04 | 9.0E-03 |       6.1E-02  OK|
+ | V-Mom                | 0.98 | 6.1E-05 | 1.7E-03 |       1.0E-01  ok|
+ | W-Mom                | 0.93 | 1.5E-04 | 9.5E-03 |       6.3E-02  OK|
+ | P-Mass               | 0.94 | 6.3E-05 | 2.5E-03 |  5.2  7.7E-02  OK|
+ +----------------------+------+---------+---------+------------------+
+ | H-Energy             | 0.94 | 2.5E-05 | 1.1E-03 |  5.6  1.2E-02  OK|
+ +----------------------+------+---------+---------+------------------+
+ | K-TurbKE             | 0.95 | 3.5E-04 | 1.7E-02 |  5.6  7.2E-03  OK|
+ | O-TurbFreq           | 0.96 | 9.6E-05 | 2.9E-03 |  7.1  4.2E-03  OK|
+ +----------------------+------+---------+---------+------------------+
+
+ ======================================================================
+ OUTER LOOP ITERATION =   25                    CPU SECONDS = 1.062E+03
+ ----------------------------------------------------------------------
+ |       Equation       | Rate | RMS Res | Max Res |  Linear Solution |
+ +----------------------+------+---------+---------+------------------+
+ | U-Mom                | 0.94 | 1.6E-04 | 8.1E-03 |       5.8E-02  OK|
+ | V-Mom                | 0.98 | 5.9E-05 | 1.6E-03 |       9.7E-02  OK|
+ | W-Mom                | 0.92 | 1.4E-04 | 9.5E-03 |       6.1E-02  OK|
+ | P-Mass               | 0.94 | 5.9E-05 | 2.5E-03 |  5.2  7.5E-02  OK|
+ +----------------------+------+---------+---------+------------------+
+ | H-Energy             | 0.93 | 2.3E-05 | 1.3E-03 |  5.6  1.2E-02  OK|
+ +----------------------+------+---------+---------+------------------+
+ | K-TurbKE             | 0.94 | 3.3E-04 | 1.7E-02 |  5.6  6.6E-03  OK|
+ | O-TurbFreq           | 0.96 | 9.3E-05 | 2.9E-03 |  7.1  4.5E-03  OK|
+ +----------------------+------+---------+---------+------------------+
+
+ ======================================================================
+ |                        Timescale Information                       |
+ ----------------------------------------------------------------------
+ |       Equation       |         Type          |      Timescale      |
+ +----------------------+-----------------------+---------------------+
+ | U-Mom                | Auto Timescale        |     3.33334E-05     |
+ | V-Mom                | Auto Timescale        |     3.33334E-05     |
+ | W-Mom                | Auto Timescale        |     3.33334E-05     |
+ | P-Mass               | Auto Timescale        |     3.33334E-05     |
+ +----------------------+-----------------------+---------------------+
+ | H-Energy             | Auto Timescale        |     3.33334E-05     |
+ +----------------------+-----------------------+---------------------+
+ | K-TurbKE             | Auto Timescale        |     3.33334E-05     |
+ | O-TurbFreq           | Auto Timescale        |     3.33334E-05     |
+ +----------------------+-----------------------+---------------------+
+
+ ======================================================================
+ OUTER LOOP ITERATION =   26                    CPU SECONDS = 1.102E+03
+ ----------------------------------------------------------------------
+ |       Equation       | Rate | RMS Res | Max Res |  Linear Solution |
+ +----------------------+------+---------+---------+------------------+
+ | U-Mom                | 0.94 | 1.5E-04 | 7.5E-03 |       5.6E-02  OK|
+ | V-Mom                | 0.97 | 5.8E-05 | 1.5E-03 |       9.2E-02  OK|
+ | W-Mom                | 0.92 | 1.3E-04 | 8.4E-03 |       5.9E-02  OK|
+ | P-Mass               | 0.94 | 5.5E-05 | 2.3E-03 |  5.2  7.3E-02  OK|
+ +----------------------+------+---------+---------+------------------+
+ | H-Energy             | 0.93 | 2.2E-05 | 1.3E-03 |  5.6  1.1E-02  OK|
+ +----------------------+------+---------+---------+------------------+
+ | K-TurbKE             | 0.93 | 3.0E-04 | 1.6E-02 |  5.6  6.4E-03  OK|
+ | O-TurbFreq           | 0.96 | 8.9E-05 | 3.1E-03 |  7.1  5.1E-03  OK|
+ +----------------------+------+---------+---------+------------------+
+
+ ======================================================================
+ OUTER LOOP ITERATION =   27                    CPU SECONDS = 1.140E+03
+ ----------------------------------------------------------------------
+ |       Equation       | Rate | RMS Res | Max Res |  Linear Solution |
+ +----------------------+------+---------+---------+------------------+
+ | U-Mom                | 0.93 | 1.4E-04 | 6.9E-03 |       5.5E-02  OK|
+ | V-Mom                | 0.97 | 5.6E-05 | 1.5E-03 |       8.8E-02  OK|
+ | W-Mom                | 0.91 | 1.2E-04 | 7.4E-03 |       5.7E-02  OK|
+ | P-Mass               | 0.93 | 5.1E-05 | 2.4E-03 |  5.2  7.2E-02  OK|
+ +----------------------+------+---------+---------+------------------+
+ | H-Energy             | 0.93 | 2.0E-05 | 1.0E-03 |  5.6  1.1E-02  OK|
+ +----------------------+------+---------+---------+------------------+
+ | K-TurbKE             | 0.92 | 2.8E-04 | 1.4E-02 |  5.6  6.3E-03  OK|
+ | O-TurbFreq           | 0.95 | 8.4E-05 | 3.2E-03 |  7.1  6.0E-03  OK|
+ +----------------------+------+---------+---------+------------------+
+
+ ======================================================================
+ OUTER LOOP ITERATION =   28                    CPU SECONDS = 1.181E+03
+ ----------------------------------------------------------------------
+ |       Equation       | Rate | RMS Res | Max Res |  Linear Solution |
+ +----------------------+------+---------+---------+------------------+
+ | U-Mom                | 0.93 | 1.3E-04 | 6.3E-03 |       5.3E-02  OK|
+ | V-Mom                | 0.96 | 5.3E-05 | 1.5E-03 |       8.4E-02  OK|
+ | W-Mom                | 0.91 | 1.0E-04 | 6.4E-03 |       5.5E-02  OK|
+ | P-Mass               | 0.93 | 4.8E-05 | 2.3E-03 |  5.2  7.0E-02  OK|
+ +----------------------+------+---------+---------+------------------+
+ | H-Energy             | 0.93 | 1.9E-05 | 7.8E-04 |  5.6  1.0E-02  OK|
+ +----------------------+------+---------+---------+------------------+
+ | K-TurbKE             | 0.90 | 2.5E-04 | 1.2E-02 |  5.6  6.0E-03  OK|
+ | O-TurbFreq           | 0.94 | 8.0E-05 | 3.2E-03 |  7.1  7.5E-03  OK|
+ +----------------------+------+---------+---------+------------------+
+
+ ======================================================================
+ OUTER LOOP ITERATION =   29                    CPU SECONDS = 1.219E+03
+ ----------------------------------------------------------------------
+ |       Equation       | Rate | RMS Res | Max Res |  Linear Solution |
+ +----------------------+------+---------+---------+------------------+
+ | U-Mom                | 0.93 | 1.2E-04 | 5.9E-03 |       5.2E-02  OK|
+ | V-Mom                | 0.94 | 5.0E-05 | 1.4E-03 |       8.1E-02  OK|
+ | W-Mom                | 0.91 | 9.5E-05 | 5.4E-03 |       5.3E-02  OK|
+ | P-Mass               | 0.93 | 4.5E-05 | 2.2E-03 |  5.2  6.9E-02  OK|
+ +----------------------+------+---------+---------+------------------+
+ | H-Energy             | 0.93 | 1.7E-05 | 8.0E-04 |  5.6  9.9E-03  OK|
+ +----------------------+------+---------+---------+------------------+
+ | K-TurbKE             | 0.90 | 2.3E-04 | 1.1E-02 |  5.6  5.9E-03  OK|
+ | O-TurbFreq           | 0.94 | 7.5E-05 | 3.3E-03 |  7.1  9.3E-03  OK|
+ +----------------------+------+---------+---------+------------------+
+
+ ======================================================================
+ OUTER LOOP ITERATION =   30                    CPU SECONDS = 1.259E+03
+ ----------------------------------------------------------------------
+ |       Equation       | Rate | RMS Res | Max Res |  Linear Solution |
+ +----------------------+------+---------+---------+------------------+
+ | U-Mom                | 0.92 | 1.1E-04 | 5.8E-03 |       5.0E-02  OK|
+ | V-Mom                | 0.93 | 4.7E-05 | 1.3E-03 |       7.9E-02  OK|
+ | W-Mom                | 0.91 | 8.7E-05 | 4.8E-03 |       5.2E-02  OK|
+ | P-Mass               | 0.93 | 4.1E-05 | 2.0E-03 |  5.2  6.7E-02  OK|
+ +----------------------+------+---------+---------+------------------+
+ | H-Energy             | 0.93 | 1.6E-05 | 9.7E-04 |  5.6  9.6E-03  OK|
+ +----------------------+------+---------+---------+------------------+
+ | K-TurbKE             | 0.90 | 2.0E-04 | 1.0E-02 |  5.6  6.0E-03  OK|
+ | O-TurbFreq           | 0.94 | 7.0E-05 | 3.4E-03 |  7.1  9.3E-03  OK|
+ +----------------------+------+---------+---------+------------------+
+
+ ======================================================================
+ |                        Timescale Information                       |
+ ----------------------------------------------------------------------
+ |       Equation       |         Type          |      Timescale      |
+ +----------------------+-----------------------+---------------------+
+ | U-Mom                | Auto Timescale        |     3.33334E-05     |
+ | V-Mom                | Auto Timescale        |     3.33334E-05     |
+ | W-Mom                | Auto Timescale        |     3.33334E-05     |
+ | P-Mass               | Auto Timescale        |     3.33334E-05     |
+ +----------------------+-----------------------+---------------------+
+ | H-Energy             | Auto Timescale        |     3.33334E-05     |
+ +----------------------+-----------------------+---------------------+
+ | K-TurbKE             | Auto Timescale        |     3.33334E-05     |
+ | O-TurbFreq           | Auto Timescale        |     3.33334E-05     |
+ +----------------------+-----------------------+---------------------+
+
+ ======================================================================
+ OUTER LOOP ITERATION =   31                    CPU SECONDS = 1.297E+03
+ ----------------------------------------------------------------------
+ |       Equation       | Rate | RMS Res | Max Res |  Linear Solution |
+ +----------------------+------+---------+---------+------------------+
+ | U-Mom                | 0.92 | 1.0E-04 | 5.6E-03 |       5.0E-02  OK|
+ | V-Mom                | 0.92 | 4.3E-05 | 1.1E-03 |       7.6E-02  OK|
+ | W-Mom                | 0.91 | 7.9E-05 | 4.0E-03 |       5.1E-02  OK|
+ | P-Mass               | 0.93 | 3.9E-05 | 1.9E-03 |  5.2  6.6E-02  OK|
+ +----------------------+------+---------+---------+------------------+
+ | H-Energy             | 0.93 | 1.5E-05 | 9.1E-04 |  5.6  9.2E-03  OK|
+ +----------------------+------+---------+---------+------------------+
+ | K-TurbKE             | 0.91 | 1.9E-04 | 9.3E-03 |  5.6  6.2E-03  OK|
+ | O-TurbFreq           | 0.94 | 6.6E-05 | 3.5E-03 |  7.1  7.7E-03  OK|
+ +----------------------+------+---------+---------+------------------+
+
+ ======================================================================
+ OUTER LOOP ITERATION =   32                    CPU SECONDS = 1.337E+03
+ ----------------------------------------------------------------------
+ |       Equation       | Rate | RMS Res | Max Res |  Linear Solution |
+ +----------------------+------+---------+---------+------------------+
+ | U-Mom                | 0.92 | 9.4E-05 | 5.1E-03 |       4.9E-02  OK|
+ | V-Mom                | 0.91 | 3.9E-05 | 1.0E-03 |       7.5E-02  OK|
+ | W-Mom                | 0.92 | 7.3E-05 | 3.3E-03 |       5.0E-02  OK|
+ | P-Mass               | 0.93 | 3.6E-05 | 1.8E-03 |  5.2  6.5E-02  OK|
+ +----------------------+------+---------+---------+------------------+
+ | H-Energy             | 0.93 | 1.4E-05 | 7.3E-04 |  5.6  9.0E-03  OK|
+ +----------------------+------+---------+---------+------------------+
+ | K-TurbKE             | 0.92 | 1.7E-04 | 8.0E-03 |  5.6  6.3E-03  OK|
+ | O-TurbFreq           | 0.94 | 6.2E-05 | 3.4E-03 |  7.1  6.2E-03  OK|
+ +----------------------+------+---------+---------+------------------+
+
+ ======================================================================
+ OUTER LOOP ITERATION =   33                    CPU SECONDS = 1.375E+03
+ ----------------------------------------------------------------------
+ |       Equation       | Rate | RMS Res | Max Res |  Linear Solution |
+ +----------------------+------+---------+---------+------------------+
+ | U-Mom                | 0.92 | 8.6E-05 | 5.1E-03 |       4.8E-02  OK|
+ | V-Mom                | 0.90 | 3.5E-05 | 9.7E-04 |       7.3E-02  OK|
+ | W-Mom                | 0.93 | 6.8E-05 | 3.1E-03 |       4.9E-02  OK|
+ | P-Mass               | 0.93 | 3.3E-05 | 1.7E-03 |  5.2  6.3E-02  OK|
+ +----------------------+------+---------+---------+------------------+
+ | H-Energy             | 0.94 | 1.3E-05 | 5.3E-04 |  5.6  8.9E-03  OK|
+ +----------------------+------+---------+---------+------------------+
+ | K-TurbKE             | 0.94 | 1.6E-04 | 7.1E-03 |  5.6  6.4E-03  OK|
+ | O-TurbFreq           | 0.94 | 5.8E-05 | 3.3E-03 |  7.1  5.3E-03  OK|
+ +----------------------+------+---------+---------+------------------+
+
+ ======================================================================
+ OUTER LOOP ITERATION =   34                    CPU SECONDS = 1.416E+03
+ ----------------------------------------------------------------------
+ |       Equation       | Rate | RMS Res | Max Res |  Linear Solution |
+ +----------------------+------+---------+---------+------------------+
+ | U-Mom                | 0.92 | 7.9E-05 | 5.0E-03 |       4.8E-02  OK|
+ | V-Mom                | 0.91 | 3.2E-05 | 9.4E-04 |       7.2E-02  OK|
+ | W-Mom                | 0.93 | 6.3E-05 | 3.0E-03 |       4.9E-02  OK|
+ | P-Mass               | 0.93 | 3.1E-05 | 1.5E-03 |  5.2  6.2E-02  OK|
+ +----------------------+------+---------+---------+------------------+
+ | H-Energy             | 0.95 | 1.3E-05 | 4.3E-04 |  5.6  8.9E-03  OK|
+ +----------------------+------+---------+---------+------------------+
+ | K-TurbKE             | 0.95 | 1.5E-04 | 6.3E-03 |  5.6  6.7E-03  OK|
+ | O-TurbFreq           | 0.94 | 5.4E-05 | 3.1E-03 |  7.1  4.7E-03  OK|
+ +----------------------+------+---------+---------+------------------+
+
+ ======================================================================
+ OUTER LOOP ITERATION =   35                    CPU SECONDS = 1.454E+03
+ ----------------------------------------------------------------------
+ |       Equation       | Rate | RMS Res | Max Res |  Linear Solution |
+ +----------------------+------+---------+---------+------------------+
+ | U-Mom                | 0.92 | 7.3E-05 | 4.8E-03 |       4.8E-02  OK|
+ | V-Mom                | 0.91 | 2.9E-05 | 9.0E-04 |       7.1E-02  OK|
+ | W-Mom                | 0.94 | 5.9E-05 | 2.8E-03 |       5.0E-02  OK|
+ | P-Mass               | 0.93 | 2.8E-05 | 1.4E-03 |  5.2  6.2E-02  OK|
+ +----------------------+------+---------+---------+------------------+
+ | H-Energy             | 0.95 | 1.2E-05 | 4.1E-04 |  5.6  8.6E-03  OK|
+ +----------------------+------+---------+---------+------------------+
+ | K-TurbKE             | 0.96 | 1.5E-04 | 5.7E-03 |  5.6  7.1E-03  OK|
+ | O-TurbFreq           | 0.94 | 5.1E-05 | 2.9E-03 |  7.1  4.3E-03  OK|
+ +----------------------+------+---------+---------+------------------+
+
+ ======================================================================
+ |                        Timescale Information                       |
+ ----------------------------------------------------------------------
+ |       Equation       |         Type          |      Timescale      |
+ +----------------------+-----------------------+---------------------+
+ | U-Mom                | Auto Timescale        |     3.33334E-05     |
+ | V-Mom                | Auto Timescale        |     3.33334E-05     |
+ | W-Mom                | Auto Timescale        |     3.33334E-05     |
+ | P-Mass               | Auto Timescale        |     3.33334E-05     |
+ +----------------------+-----------------------+---------------------+
+ | H-Energy             | Auto Timescale        |     3.33334E-05     |
+ +----------------------+-----------------------+---------------------+
+ | K-TurbKE             | Auto Timescale        |     3.33334E-05     |
+ | O-TurbFreq           | Auto Timescale        |     3.33334E-05     |
+ +----------------------+-----------------------+---------------------+
+
+ ======================================================================
+ OUTER LOOP ITERATION =   36                    CPU SECONDS = 1.495E+03
+ ----------------------------------------------------------------------
+ |       Equation       | Rate | RMS Res | Max Res |  Linear Solution |
+ +----------------------+------+---------+---------+------------------+
+ | U-Mom                | 0.93 | 6.8E-05 | 4.6E-03 |       4.8E-02  OK|
+ | V-Mom                | 0.92 | 2.7E-05 | 8.6E-04 |       7.0E-02  OK|
+ | W-Mom                | 0.94 | 5.6E-05 | 2.5E-03 |       5.0E-02  OK|
+ | P-Mass               | 0.93 | 2.6E-05 | 1.3E-03 |  5.2  6.1E-02  OK|
+ +----------------------+------+---------+---------+------------------+
+ | H-Energy             | 0.95 | 1.1E-05 | 4.4E-04 |  5.6  8.5E-03  OK|
+ +----------------------+------+---------+---------+------------------+
+ | K-TurbKE             | 0.96 | 1.4E-04 | 5.4E-03 |  5.6  7.5E-03  OK|
+ | O-TurbFreq           | 0.93 | 4.8E-05 | 2.7E-03 |  7.1  4.1E-03  OK|
+ +----------------------+------+---------+---------+------------------+
+
+ ======================================================================
+ OUTER LOOP ITERATION =   37                    CPU SECONDS = 1.535E+03
+ ----------------------------------------------------------------------
+ |       Equation       | Rate | RMS Res | Max Res |  Linear Solution |
+ +----------------------+------+---------+---------+------------------+
+ | U-Mom                | 0.93 | 6.3E-05 | 4.4E-03 |       4.8E-02  OK|
+ | V-Mom                | 0.92 | 2.5E-05 | 8.2E-04 |       7.0E-02  OK|
+ | W-Mom                | 0.95 | 5.3E-05 | 2.4E-03 |       5.1E-02  OK|
+ | P-Mass               | 0.93 | 2.4E-05 | 1.1E-03 |  5.2  6.0E-02  OK|
+ +----------------------+------+---------+---------+------------------+
+ | H-Energy             | 0.95 | 1.1E-05 | 5.0E-04 |  5.6  8.4E-03  OK|
+ +----------------------+------+---------+---------+------------------+
+ | K-TurbKE             | 0.95 | 1.3E-04 | 5.4E-03 |  5.6  8.0E-03  OK|
+ | O-TurbFreq           | 0.93 | 4.4E-05 | 2.4E-03 |  7.1  3.9E-03  OK|
+ +----------------------+------+---------+---------+------------------+
+
+ ======================================================================
+ OUTER LOOP ITERATION =   38                    CPU SECONDS = 1.579E+03
+ ----------------------------------------------------------------------
+ |       Equation       | Rate | RMS Res | Max Res |  Linear Solution |
+ +----------------------+------+---------+---------+------------------+
+ | U-Mom                | 0.93 | 5.9E-05 | 4.1E-03 |       4.8E-02  OK|
+ | V-Mom                | 0.93 | 2.3E-05 | 7.9E-04 |       6.9E-02  OK|
+ | W-Mom                | 0.95 | 5.1E-05 | 2.5E-03 |       5.1E-02  OK|
+ | P-Mass               | 0.93 | 2.2E-05 | 1.0E-03 |  5.2  6.0E-02  OK|
+ +----------------------+------+---------+---------+------------------+
+ | H-Energy             | 0.95 | 1.0E-05 | 5.2E-04 |  5.6  8.3E-03  OK|
+ +----------------------+------+---------+---------+------------------+
+ | K-TurbKE             | 0.95 | 1.3E-04 | 5.4E-03 |  5.6  8.8E-03  OK|
+ | O-TurbFreq           | 0.93 | 4.1E-05 | 2.2E-03 |  7.1  3.8E-03  OK|
+ +----------------------+------+---------+---------+------------------+
+
+ ======================================================================
+ OUTER LOOP ITERATION =   39                    CPU SECONDS = 1.622E+03
+ ----------------------------------------------------------------------
+ |       Equation       | Rate | RMS Res | Max Res |  Linear Solution |
+ +----------------------+------+---------+---------+------------------+
+ | U-Mom                | 0.93 | 5.5E-05 | 3.7E-03 |       4.8E-02  OK|
+ | V-Mom                | 0.93 | 2.1E-05 | 7.5E-04 |       6.9E-02  OK|
+ | W-Mom                | 0.95 | 4.8E-05 | 2.6E-03 |       5.2E-02  OK|
+ | P-Mass               | 0.92 | 2.1E-05 | 8.9E-04 |  5.2  6.1E-02  OK|
+ +----------------------+------+---------+---------+------------------+
+ | H-Energy             | 0.95 | 9.8E-06 | 5.1E-04 |  5.6  8.3E-03  OK|
+ +----------------------+------+---------+---------+------------------+
+ | K-TurbKE             | 0.94 | 1.2E-04 | 4.9E-03 |  5.6  9.4E-03  OK|
+ | O-TurbFreq           | 0.92 | 3.8E-05 | 1.9E-03 |  7.1  3.8E-03  OK|
+ +----------------------+------+---------+---------+------------------+
+
+ ======================================================================
+ OUTER LOOP ITERATION =   40                    CPU SECONDS = 1.665E+03
+ ----------------------------------------------------------------------
+ |       Equation       | Rate | RMS Res | Max Res |  Linear Solution |
+ +----------------------+------+---------+---------+------------------+
+ | U-Mom                | 0.93 | 5.1E-05 | 3.2E-03 |       4.8E-02  OK|
+ | V-Mom                | 0.93 | 2.0E-05 | 7.0E-04 |       6.8E-02  OK|
+ | W-Mom                | 0.95 | 4.6E-05 | 2.7E-03 |       5.2E-02  OK|
+ | P-Mass               | 0.92 | 1.9E-05 | 7.9E-04 |  5.2  6.1E-02  OK|
+ +----------------------+------+---------+---------+------------------+
+ | H-Energy             | 0.95 | 9.3E-06 | 4.9E-04 |  5.6  8.2E-03  OK|
+ +----------------------+------+---------+---------+------------------+
+ | K-TurbKE             | 0.93 | 1.1E-04 | 4.0E-03 |  5.6  9.7E-03  OK|
+ | O-TurbFreq           | 0.92 | 3.5E-05 | 1.7E-03 |  7.1  3.8E-03  OK|
+ +----------------------+------+---------+---------+------------------+
+
+ ======================================================================
+ |                        Timescale Information                       |
+ ----------------------------------------------------------------------
+ |       Equation       |         Type          |      Timescale      |
+ +----------------------+-----------------------+---------------------+
+ | U-Mom                | Auto Timescale        |     3.33334E-05     |
+ | V-Mom                | Auto Timescale        |     3.33334E-05     |
+ | W-Mom                | Auto Timescale        |     3.33334E-05     |
+ | P-Mass               | Auto Timescale        |     3.33334E-05     |
+ +----------------------+-----------------------+---------------------+
+ | H-Energy             | Auto Timescale        |     3.33334E-05     |
+ +----------------------+-----------------------+---------------------+
+ | K-TurbKE             | Auto Timescale        |     3.33334E-05     |
+ | O-TurbFreq           | Auto Timescale        |     3.33334E-05     |
+ +----------------------+-----------------------+---------------------+
+
+ ======================================================================
+ OUTER LOOP ITERATION =   41                    CPU SECONDS = 1.707E+03
+ ----------------------------------------------------------------------
+ |       Equation       | Rate | RMS Res | Max Res |  Linear Solution |
+ +----------------------+------+---------+---------+------------------+
+ | U-Mom                | 0.93 | 4.7E-05 | 2.9E-03 |       4.8E-02  OK|
+ | V-Mom                | 0.93 | 1.8E-05 | 6.5E-04 |       6.7E-02  OK|
+ | W-Mom                | 0.95 | 4.4E-05 | 2.8E-03 |       5.3E-02  OK|
+ | P-Mass               | 0.92 | 1.8E-05 | 7.2E-04 |  5.2  6.3E-02  OK|
+ +----------------------+------+---------+---------+------------------+
+ | H-Energy             | 0.95 | 8.9E-06 | 4.7E-04 |  5.6  8.1E-03  OK|
+ +----------------------+------+---------+---------+------------------+
+ | K-TurbKE             | 0.93 | 1.0E-04 | 4.5E-03 |  5.6  1.0E-02  OK|
+ | O-TurbFreq           | 0.92 | 3.2E-05 | 1.5E-03 |  7.1  3.9E-03  OK|
+ +----------------------+------+---------+---------+------------------+
+
+ ======================================================================
+ OUTER LOOP ITERATION =   42                    CPU SECONDS = 1.751E+03
+ ----------------------------------------------------------------------
+ |       Equation       | Rate | RMS Res | Max Res |  Linear Solution |
+ +----------------------+------+---------+---------+------------------+
+ | U-Mom                | 0.93 | 4.4E-05 | 2.6E-03 |       4.9E-02  OK|
+ | V-Mom                | 0.93 | 1.7E-05 | 6.1E-04 |       6.7E-02  OK|
+ | W-Mom                | 0.95 | 4.2E-05 | 2.8E-03 |       5.4E-02  OK|
+ | P-Mass               | 0.92 | 1.6E-05 | 6.4E-04 |  5.2  6.5E-02  OK|
+ +----------------------+------+---------+---------+------------------+
+ | H-Energy             | 0.95 | 8.4E-06 | 4.3E-04 |  5.6  8.0E-03  OK|
+ +----------------------+------+---------+---------+------------------+
+ | K-TurbKE             | 0.93 | 9.7E-05 | 5.1E-03 |  5.6  1.0E-02  OK|
+ | O-TurbFreq           | 0.91 | 2.9E-05 | 1.2E-03 |  7.1  4.1E-03  OK|
+ +----------------------+------+---------+---------+------------------+
+
+ ======================================================================
+ OUTER LOOP ITERATION =   43                    CPU SECONDS = 1.791E+03
+ ----------------------------------------------------------------------
+ |       Equation       | Rate | RMS Res | Max Res |  Linear Solution |
+ +----------------------+------+---------+---------+------------------+
+ | U-Mom                | 0.93 | 4.1E-05 | 2.4E-03 |       4.9E-02  OK|
+ | V-Mom                | 0.93 | 1.6E-05 | 5.6E-04 |       6.6E-02  OK|
+ | W-Mom                | 0.95 | 3.9E-05 | 3.0E-03 |       5.4E-02  OK|
+ | P-Mass               | 0.92 | 1.5E-05 | 5.7E-04 |  5.2  6.8E-02  OK|
+ +----------------------+------+---------+---------+------------------+
+ | H-Energy             | 0.94 | 7.9E-06 | 3.9E-04 |  5.6  8.0E-03  OK|
+ +----------------------+------+---------+---------+------------------+
+ | K-TurbKE             | 0.93 | 9.0E-05 | 4.0E-03 |  5.6  1.0E-02  OK|
+ | O-TurbFreq           | 0.91 | 2.7E-05 | 1.1E-03 |  7.1  4.3E-03  OK|
+ +----------------------+------+---------+---------+------------------+
+
+ ======================================================================
+ OUTER LOOP ITERATION =   44                    CPU SECONDS = 1.830E+03
+ ----------------------------------------------------------------------
+ |       Equation       | Rate | RMS Res | Max Res |  Linear Solution |
+ +----------------------+------+---------+---------+------------------+
+ | U-Mom                | 0.94 | 3.8E-05 | 2.3E-03 |       5.0E-02  OK|
+ | V-Mom                | 0.93 | 1.5E-05 | 5.2E-04 |       6.6E-02  OK|
+ | W-Mom                | 0.95 | 3.7E-05 | 3.1E-03 |       5.5E-02  OK|
+ | P-Mass               | 0.92 | 1.4E-05 | 4.9E-04 |  5.2  7.1E-02  OK|
+ +----------------------+------+---------+---------+------------------+
+ | H-Energy             | 0.94 | 7.4E-06 | 3.8E-04 |  5.6  7.9E-03  OK|
+ +----------------------+------+---------+---------+------------------+
+ | K-TurbKE             | 0.92 | 8.3E-05 | 4.1E-03 |  5.6  1.0E-02  OK|
+ | O-TurbFreq           | 0.91 | 2.4E-05 | 1.0E-03 |  7.1  4.7E-03  OK|
+ +----------------------+------+---------+---------+------------------+
+
+ ======================================================================
+ OUTER LOOP ITERATION =   45                    CPU SECONDS = 1.871E+03
+ ----------------------------------------------------------------------
+ |       Equation       | Rate | RMS Res | Max Res |  Linear Solution |
+ +----------------------+------+---------+---------+------------------+
+ | U-Mom                | 0.94 | 3.6E-05 | 2.2E-03 |       5.1E-02  OK|
+ | V-Mom                | 0.93 | 1.4E-05 | 5.0E-04 |       6.5E-02  OK|
+ | W-Mom                | 0.95 | 3.5E-05 | 3.1E-03 |       5.5E-02  OK|
+ | P-Mass               | 0.92 | 1.3E-05 | 4.4E-04 |  5.2  7.5E-02  OK|
+ +----------------------+------+---------+---------+------------------+
+ | H-Energy             | 0.94 | 6.9E-06 | 3.6E-04 |  5.6  7.7E-03  OK|
+ +----------------------+------+---------+---------+------------------+
+ | K-TurbKE             | 0.93 | 7.7E-05 | 4.5E-03 |  5.6  1.0E-02  OK|
+ | O-TurbFreq           | 0.92 | 2.2E-05 | 9.0E-04 |  7.1  5.4E-03  OK|
+ +----------------------+------+---------+---------+------------------+
+
+ ======================================================================
+ |                        Timescale Information                       |
+ ----------------------------------------------------------------------
+ |       Equation       |         Type          |      Timescale      |
+ +----------------------+-----------------------+---------------------+
+ | U-Mom                | Auto Timescale        |     3.33334E-05     |
+ | V-Mom                | Auto Timescale        |     3.33334E-05     |
+ | W-Mom                | Auto Timescale        |     3.33334E-05     |
+ | P-Mass               | Auto Timescale        |     3.33334E-05     |
+ +----------------------+-----------------------+---------------------+
+ | H-Energy             | Auto Timescale        |     3.33334E-05     |
+ +----------------------+-----------------------+---------------------+
+ | K-TurbKE             | Auto Timescale        |     3.33334E-05     |
+ | O-TurbFreq           | Auto Timescale        |     3.33334E-05     |
+ +----------------------+-----------------------+---------------------+
+
+ ======================================================================
+ OUTER LOOP ITERATION =   46                    CPU SECONDS = 1.912E+03
+ ----------------------------------------------------------------------
+ |       Equation       | Rate | RMS Res | Max Res |  Linear Solution |
+ +----------------------+------+---------+---------+------------------+
+ | U-Mom                | 0.94 | 3.4E-05 | 1.9E-03 |       5.2E-02  OK|
+ | V-Mom                | 0.93 | 1.3E-05 | 4.8E-04 |       6.4E-02  OK|
+ | W-Mom                | 0.95 | 3.3E-05 | 3.1E-03 |       5.5E-02  OK|
+ | P-Mass               | 0.92 | 1.2E-05 | 3.9E-04 |  5.2  7.9E-02  OK|
+ +----------------------+------+---------+---------+------------------+
+ | H-Energy             | 0.94 | 6.5E-06 | 3.7E-04 |  5.6  7.6E-03  OK|
+ +----------------------+------+---------+---------+------------------+
+ | K-TurbKE             | 0.93 | 7.1E-05 | 4.4E-03 |  5.6  9.9E-03  OK|
+ | O-TurbFreq           | 0.92 | 2.1E-05 | 7.8E-04 |  7.1  6.4E-03  OK|
+ +----------------------+------+---------+---------+------------------+
+
+ ======================================================================
+ OUTER LOOP ITERATION =   47                    CPU SECONDS = 1.951E+03
+ ----------------------------------------------------------------------
+ |       Equation       | Rate | RMS Res | Max Res |  Linear Solution |
+ +----------------------+------+---------+---------+------------------+
+ | U-Mom                | 0.94 | 3.2E-05 | 1.7E-03 |       5.3E-02  OK|
+ | V-Mom                | 0.94 | 1.2E-05 | 4.5E-04 |       6.4E-02  OK|
+ | W-Mom                | 0.94 | 3.2E-05 | 3.1E-03 |       5.4E-02  OK|
+ | P-Mass               | 0.92 | 1.1E-05 | 3.4E-04 |  5.2  8.4E-02  OK|
+ +----------------------+------+---------+---------+------------------+
+ | H-Energy             | 0.94 | 6.1E-06 | 3.3E-04 |  5.6  7.4E-03  OK|
+ +----------------------+------+---------+---------+------------------+
+ | K-TurbKE             | 0.92 | 6.6E-05 | 2.5E-03 |  5.6  9.7E-03  OK|
+ | O-TurbFreq           | 0.93 | 1.9E-05 | 6.7E-04 |  7.1  7.9E-03  OK|
+ +----------------------+------+---------+---------+------------------+
+
+ ======================================================================
+ OUTER LOOP ITERATION =   48                    CPU SECONDS = 1.991E+03
+ ----------------------------------------------------------------------
+ |       Equation       | Rate | RMS Res | Max Res |  Linear Solution |
+ +----------------------+------+---------+---------+------------------+
+ | U-Mom                | 0.94 | 3.0E-05 | 1.6E-03 |       5.5E-02  OK|
+ | V-Mom                | 0.95 | 1.1E-05 | 4.3E-04 |       6.4E-02  OK|
+ | W-Mom                | 0.94 | 3.0E-05 | 2.9E-03 |       5.4E-02  OK|
+ | P-Mass               | 0.92 | 1.0E-05 | 2.9E-04 |  5.2  8.9E-02  OK|
+ +----------------------+------+---------+---------+------------------+
+ | H-Energy             | 0.94 | 5.7E-06 | 3.3E-04 |  5.6  7.3E-03  OK|
+ +----------------------+------+---------+---------+------------------+
+ | K-TurbKE             | 0.93 | 6.1E-05 | 2.2E-03 |  5.6  9.6E-03  OK|
+ | O-TurbFreq           | 0.94 | 1.8E-05 | 6.4E-04 |  7.1  9.5E-03  OK|
+ +----------------------+------+---------+---------+------------------+
+
+ ======================================================================
+ OUTER LOOP ITERATION =   49                    CPU SECONDS = 2.029E+03
+ ----------------------------------------------------------------------
+ |       Equation       | Rate | RMS Res | Max Res |  Linear Solution |
+ +----------------------+------+---------+---------+------------------+
+ | U-Mom                | 0.95 | 2.8E-05 | 1.5E-03 |       5.7E-02  OK|
+ | V-Mom                | 0.95 | 1.1E-05 | 4.4E-04 |       6.4E-02  OK|
+ | W-Mom                | 0.94 | 2.8E-05 | 2.7E-03 |       5.5E-02  OK|
+ | P-Mass               | 0.93 | 9.3E-06 | 2.7E-04 |  5.2  9.4E-02  OK|
+ +----------------------+------+---------+---------+------------------+
+ | H-Energy             | 0.95 | 5.4E-06 | 3.5E-04 |  5.6  7.2E-03  OK|
+ +----------------------+------+---------+---------+------------------+
+ | K-TurbKE             | 0.94 | 5.7E-05 | 2.3E-03 |  5.6  9.5E-03  OK|
+ | O-TurbFreq           | 0.94 | 1.7E-05 | 6.2E-04 |  7.1  9.6E-03  OK|
+ +----------------------+------+---------+---------+------------------+
+
+ ======================================================================
+ OUTER LOOP ITERATION =   50                    CPU SECONDS = 2.069E+03
+ ----------------------------------------------------------------------
+ |       Equation       | Rate | RMS Res | Max Res |  Linear Solution |
+ +----------------------+------+---------+---------+------------------+
+ | U-Mom                | 0.95 | 2.7E-05 | 1.4E-03 |       5.9E-02  OK|
+ | V-Mom                | 0.96 | 1.0E-05 | 4.4E-04 |       6.4E-02  OK|
+ | W-Mom                | 0.94 | 2.6E-05 | 2.4E-03 |       5.5E-02  OK|
+ | P-Mass               | 0.93 | 8.7E-06 | 2.6E-04 |  5.2  9.9E-02  OK|
+ +----------------------+------+---------+---------+------------------+
+ | H-Energy             | 0.95 | 5.2E-06 | 3.7E-04 |  5.6  7.0E-03  OK|
+ +----------------------+------+---------+---------+------------------+
+ | K-TurbKE             | 0.95 | 5.4E-05 | 2.2E-03 |  5.6  9.4E-03  OK|
+ | O-TurbFreq           | 0.95 | 1.6E-05 | 6.0E-04 |  7.1  8.0E-03  OK|
+ +----------------------+------+---------+---------+------------------+
+
+ ======================================================================
+ |                        Timescale Information                       |
+ ----------------------------------------------------------------------
+ |       Equation       |         Type          |      Timescale      |
+ +----------------------+-----------------------+---------------------+
+ | U-Mom                | Auto Timescale        |     3.33334E-05     |
+ | V-Mom                | Auto Timescale        |     3.33334E-05     |
+ | W-Mom                | Auto Timescale        |     3.33334E-05     |
+ | P-Mass               | Auto Timescale        |     3.33334E-05     |
+ +----------------------+-----------------------+---------------------+
+ | H-Energy             | Auto Timescale        |     3.33334E-05     |
+ +----------------------+-----------------------+---------------------+
+ | K-TurbKE             | Auto Timescale        |     3.33334E-05     |
+ | O-TurbFreq           | Auto Timescale        |     3.33334E-05     |
+ +----------------------+-----------------------+---------------------+
+
+ ======================================================================
+ OUTER LOOP ITERATION =   51                    CPU SECONDS = 2.107E+03
+ ----------------------------------------------------------------------
+ |       Equation       | Rate | RMS Res | Max Res |  Linear Solution |
+ +----------------------+------+---------+---------+------------------+
+ | U-Mom                | 0.95 | 2.5E-05 | 1.3E-03 |       1.2E-02  OK|
+ | V-Mom                | 0.97 | 1.0E-05 | 4.3E-04 |       1.2E-02  OK|
+ | W-Mom                | 0.95 | 2.5E-05 | 2.1E-03 |       9.7E-03  OK|
+ | P-Mass               | 0.93 | 8.1E-06 | 2.6E-04 |  9.5  2.4E-02  OK|
+ +----------------------+------+---------+---------+------------------+
+ | H-Energy             | 0.96 | 5.0E-06 | 3.7E-04 |  5.6  6.9E-03  OK|
+ +----------------------+------+---------+---------+------------------+
+ | K-TurbKE             | 1.02 | 5.5E-05 | 2.2E-03 |  5.6  9.5E-03  OK|
+ | O-TurbFreq           | 0.98 | 1.6E-05 | 5.9E-04 |  7.1  6.3E-03  OK|
+ +----------------------+------+---------+---------+------------------+
+
+ ======================================================================
+ OUTER LOOP ITERATION =   52                    CPU SECONDS = 2.148E+03
+ ----------------------------------------------------------------------
+ |       Equation       | Rate | RMS Res | Max Res |  Linear Solution |
+ +----------------------+------+---------+---------+------------------+
+ | U-Mom                | 0.97 | 2.5E-05 | 1.2E-03 |       1.2E-02  OK|
+ | V-Mom                | 1.00 | 1.0E-05 | 4.1E-04 |       1.2E-02  OK|
+ | W-Mom                | 0.97 | 2.4E-05 | 2.1E-03 |       9.5E-03  OK|
+ | P-Mass               | 0.95 | 7.7E-06 | 2.7E-04 |  9.5  2.4E-02  OK|
+ +----------------------+------+---------+---------+------------------+
+ | H-Energy             | 1.00 | 4.9E-06 | 3.7E-04 |  5.6  6.7E-03  OK|
+ +----------------------+------+---------+---------+------------------+
+ | K-TurbKE             | 0.96 | 5.3E-05 | 2.8E-03 |  5.6  9.4E-03  OK|
+ | O-TurbFreq           | 0.97 | 1.5E-05 | 5.6E-04 |  7.1  5.2E-03  OK|
+ +----------------------+------+---------+---------+------------------+
+
+ ======================================================================
+ OUTER LOOP ITERATION =   53                    CPU SECONDS = 2.188E+03
+ ----------------------------------------------------------------------
+ |       Equation       | Rate | RMS Res | Max Res |  Linear Solution |
+ +----------------------+------+---------+---------+------------------+
+ | U-Mom                | 0.95 | 2.4E-05 | 1.2E-03 |       1.1E-02  OK|
+ | V-Mom                | 0.99 | 9.9E-06 | 3.9E-04 |       1.2E-02  OK|
+ | W-Mom                | 0.94 | 2.3E-05 | 2.0E-03 |       9.5E-03  OK|
+ | P-Mass               | 0.94 | 7.2E-06 | 2.7E-04 |  9.5  2.4E-02  OK|
+ +----------------------+------+---------+---------+------------------+
+ | H-Energy             | 0.97 | 4.8E-06 | 3.7E-04 |  5.6  6.6E-03  OK|
+ +----------------------+------+---------+---------+------------------+
+ | K-TurbKE             | 0.96 | 5.1E-05 | 3.3E-03 |  5.6  9.3E-03  OK|
+ | O-TurbFreq           | 0.92 | 1.4E-05 | 5.3E-04 |  7.1  4.6E-03  OK|
+ +----------------------+------+---------+---------+------------------+
+
+ ======================================================================
+ OUTER LOOP ITERATION =   54                    CPU SECONDS = 2.228E+03
+ ----------------------------------------------------------------------
+ |       Equation       | Rate | RMS Res | Max Res |  Linear Solution |
+ +----------------------+------+---------+---------+------------------+
+ | U-Mom                | 0.95 | 2.2E-05 | 1.1E-03 |       1.1E-02  OK|
+ | V-Mom                | 0.99 | 9.8E-06 | 4.0E-04 |       1.1E-02  OK|
+ | W-Mom                | 0.95 | 2.2E-05 | 1.8E-03 |       9.5E-03  OK|
+ | P-Mass               | 0.93 | 6.7E-06 | 2.6E-04 |  9.5  2.4E-02  OK|
+ +----------------------+------+---------+---------+------------------+
+ | H-Energy             | 0.93 | 4.5E-06 | 3.6E-04 |  5.6  6.6E-03  OK|
+ +----------------------+------+---------+---------+------------------+
+ | K-TurbKE             | 0.98 | 5.0E-05 | 3.8E-03 |  5.6  9.1E-03  OK|
+ | O-TurbFreq           | 0.94 | 1.3E-05 | 5.0E-04 |  7.1  4.3E-03  OK|
+ +----------------------+------+---------+---------+------------------+
+
+ ======================================================================
+ OUTER LOOP ITERATION =   55                    CPU SECONDS = 2.268E+03
+ ----------------------------------------------------------------------
+ |       Equation       | Rate | RMS Res | Max Res |  Linear Solution |
+ +----------------------+------+---------+---------+------------------+
+ | U-Mom                | 0.96 | 2.2E-05 | 1.1E-03 |       1.1E-02  OK|
+ | V-Mom                | 1.00 | 9.8E-06 | 4.0E-04 |       1.1E-02  OK|
+ | W-Mom                | 0.95 | 2.1E-05 | 1.7E-03 |       9.5E-03  OK|
+ | P-Mass               | 0.93 | 6.2E-06 | 2.5E-04 |  9.5  2.4E-02  OK|
+ +----------------------+------+---------+---------+------------------+
+ | H-Energy             | 0.95 | 4.3E-06 | 3.5E-04 |  5.6  6.5E-03  OK|
+ +----------------------+------+---------+---------+------------------+
+ | K-TurbKE             | 0.98 | 4.9E-05 | 4.2E-03 |  5.6  8.9E-03  OK|
+ | O-TurbFreq           | 0.95 | 1.3E-05 | 4.7E-04 |  7.1  4.1E-03  OK|
+ +----------------------+------+---------+---------+------------------+
+
+ ======================================================================
+ |                        Timescale Information                       |
+ ----------------------------------------------------------------------
+ |       Equation       |         Type          |      Timescale      |
+ +----------------------+-----------------------+---------------------+
+ | U-Mom                | Auto Timescale        |     3.33334E-05     |
+ | V-Mom                | Auto Timescale        |     3.33334E-05     |
+ | W-Mom                | Auto Timescale        |     3.33334E-05     |
+ | P-Mass               | Auto Timescale        |     3.33334E-05     |
+ +----------------------+-----------------------+---------------------+
+ | H-Energy             | Auto Timescale        |     3.33334E-05     |
+ +----------------------+-----------------------+---------------------+
+ | K-TurbKE             | Auto Timescale        |     3.33334E-05     |
+ | O-TurbFreq           | Auto Timescale        |     3.33334E-05     |
+ +----------------------+-----------------------+---------------------+
+
+ ======================================================================
+ OUTER LOOP ITERATION =   56                    CPU SECONDS = 2.308E+03
+ ----------------------------------------------------------------------
+ |       Equation       | Rate | RMS Res | Max Res |  Linear Solution |
+ +----------------------+------+---------+---------+------------------+
+ | U-Mom                | 0.96 | 2.1E-05 | 1.1E-03 |       1.1E-02  OK|
+ | V-Mom                | 0.99 | 9.7E-06 | 4.1E-04 |       1.1E-02  OK|
+ | W-Mom                | 0.96 | 2.0E-05 | 1.6E-03 |       9.4E-03  OK|
+ | P-Mass               | 0.93 | 5.8E-06 | 2.4E-04 |  9.5  2.4E-02  OK|
+ +----------------------+------+---------+---------+------------------+
+ | H-Energy             | 0.96 | 4.1E-06 | 3.4E-04 |  5.6  6.5E-03  OK|
+ +----------------------+------+---------+---------+------------------+
+ | K-TurbKE             | 0.97 | 4.8E-05 | 2.6E-03 |  5.6  8.5E-03  OK|
+ | O-TurbFreq           | 0.95 | 1.2E-05 | 4.5E-04 |  7.1  3.9E-03  OK|
+ +----------------------+------+---------+---------+------------------+
+
+ ======================================================================
+ OUTER LOOP ITERATION =   57                    CPU SECONDS = 2.348E+03
+ ----------------------------------------------------------------------
+ |       Equation       | Rate | RMS Res | Max Res |  Linear Solution |
+ +----------------------+------+---------+---------+------------------+
+ | U-Mom                | 0.97 | 2.0E-05 | 1.1E-03 |       1.1E-02  OK|
+ | V-Mom                | 0.99 | 9.7E-06 | 4.2E-04 |       1.1E-02  OK|
+ | W-Mom                | 0.96 | 1.9E-05 | 1.5E-03 |       9.4E-03  OK|
+ | P-Mass               | 0.94 | 5.5E-06 | 2.2E-04 |  9.5  2.4E-02  OK|
+ +----------------------+------+---------+---------+------------------+
+ | H-Energy             | 0.96 | 3.9E-06 | 3.2E-04 |  5.6  6.6E-03  OK|
+ +----------------------+------+---------+---------+------------------+
+ | K-TurbKE             | 0.97 | 4.6E-05 | 2.3E-03 |  5.6  8.1E-03  OK|
+ | O-TurbFreq           | 0.96 | 1.2E-05 | 4.2E-04 |  7.1  3.9E-03  OK|
+ +----------------------+------+---------+---------+------------------+
+
+ ======================================================================
+ OUTER LOOP ITERATION =   58                    CPU SECONDS = 2.389E+03
+ ----------------------------------------------------------------------
+ |       Equation       | Rate | RMS Res | Max Res |  Linear Solution |
+ +----------------------+------+---------+---------+------------------+
+ | U-Mom                | 0.97 | 1.9E-05 | 1.1E-03 |       1.0E-02  OK|
+ | V-Mom                | 0.99 | 9.5E-06 | 4.3E-04 |       1.1E-02  OK|
+ | W-Mom                | 0.97 | 1.8E-05 | 1.3E-03 |       9.2E-03  OK|
+ | P-Mass               | 0.94 | 5.1E-06 | 2.1E-04 |  9.5  2.4E-02  OK|
+ +----------------------+------+---------+---------+------------------+
+ | H-Energy             | 0.97 | 3.8E-06 | 3.0E-04 |  5.6  6.5E-03  OK|
+ +----------------------+------+---------+---------+------------------+
+ | K-TurbKE             | 0.98 | 4.5E-05 | 2.3E-03 |  5.6  7.8E-03  OK|
+ | O-TurbFreq           | 0.97 | 1.1E-05 | 4.1E-04 |  7.1  3.9E-03  OK|
+ +----------------------+------+---------+---------+------------------+
+
+ ======================================================================
+ OUTER LOOP ITERATION =   59                    CPU SECONDS = 2.429E+03
+ ----------------------------------------------------------------------
+ |       Equation       | Rate | RMS Res | Max Res |  Linear Solution |
+ +----------------------+------+---------+---------+------------------+
+ | U-Mom                | 0.97 | 1.9E-05 | 1.2E-03 |       1.0E-02  OK|
+ | V-Mom                | 0.99 | 9.4E-06 | 4.2E-04 |       1.1E-02  OK|
+ | W-Mom                | 0.97 | 1.8E-05 | 1.2E-03 |       9.1E-03  OK|
+ | P-Mass               | 0.94 | 4.8E-06 | 2.0E-04 |  9.5  2.3E-02  OK|
+ +----------------------+------+---------+---------+------------------+
+ | H-Energy             | 0.97 | 3.7E-06 | 2.8E-04 |  5.6  6.6E-03  OK|
+ +----------------------+------+---------+---------+------------------+
+ | K-TurbKE             | 0.98 | 4.4E-05 | 2.3E-03 |  5.6  7.3E-03  OK|
+ | O-TurbFreq           | 0.97 | 1.1E-05 | 4.1E-04 |  7.1  4.0E-03  OK|
+ +----------------------+------+---------+---------+------------------+
+
+ ======================================================================
+ OUTER LOOP ITERATION =   60                    CPU SECONDS = 2.470E+03
+ ----------------------------------------------------------------------
+ |       Equation       | Rate | RMS Res | Max Res |  Linear Solution |
+ +----------------------+------+---------+---------+------------------+
+ | U-Mom                | 0.97 | 1.8E-05 | 1.2E-03 |       1.0E-02  OK|
+ | V-Mom                | 0.98 | 9.2E-06 | 4.1E-04 |       1.0E-02  OK|
+ | W-Mom                | 0.97 | 1.7E-05 | 1.1E-03 |       8.9E-03  OK|
+ | P-Mass               | 0.94 | 4.5E-06 | 1.8E-04 |  9.5  2.3E-02  OK|
+ +----------------------+------+---------+---------+------------------+
+ | H-Energy             | 0.97 | 3.6E-06 | 2.5E-04 |  5.6  6.6E-03  OK|
+ +----------------------+------+---------+---------+------------------+
+ | K-TurbKE             | 0.97 | 4.3E-05 | 2.4E-03 |  5.6  7.0E-03  OK|
+ | O-TurbFreq           | 0.97 | 1.0E-05 | 3.9E-04 |  7.1  4.2E-03  OK|
+ +----------------------+------+---------+---------+------------------+
+
+ ======================================================================
+ |                        Timescale Information                       |
+ ----------------------------------------------------------------------
+ |       Equation       |         Type          |      Timescale      |
+ +----------------------+-----------------------+---------------------+
+ | U-Mom                | Auto Timescale        |     3.33334E-05     |
+ | V-Mom                | Auto Timescale        |     3.33334E-05     |
+ | W-Mom                | Auto Timescale        |     3.33334E-05     |
+ | P-Mass               | Auto Timescale        |     3.33334E-05     |
+ +----------------------+-----------------------+---------------------+
+ | H-Energy             | Auto Timescale        |     3.33334E-05     |
+ +----------------------+-----------------------+---------------------+
+ | K-TurbKE             | Auto Timescale        |     3.33334E-05     |
+ | O-TurbFreq           | Auto Timescale        |     3.33334E-05     |
+ +----------------------+-----------------------+---------------------+
+
+ ======================================================================
+ OUTER LOOP ITERATION =   61                    CPU SECONDS = 2.510E+03
+ ----------------------------------------------------------------------
+ |       Equation       | Rate | RMS Res | Max Res |  Linear Solution |
+ +----------------------+------+---------+---------+------------------+
+ | U-Mom                | 0.97 | 1.8E-05 | 1.3E-03 |       9.8E-03  OK|
+ | V-Mom                | 0.98 | 9.0E-06 | 4.1E-04 |       1.0E-02  OK|
+ | W-Mom                | 0.97 | 1.7E-05 | 1.1E-03 |       8.6E-03  OK|
+ | P-Mass               | 0.94 | 4.3E-06 | 1.7E-04 |  9.5  2.3E-02  OK|
+ +----------------------+------+---------+---------+------------------+
+ | H-Energy             | 0.97 | 3.4E-06 | 2.2E-04 |  5.6  6.7E-03  OK|
+ +----------------------+------+---------+---------+------------------+
+ | K-TurbKE             | 0.97 | 4.2E-05 | 2.3E-03 |  5.6  6.8E-03  OK|
+ | O-TurbFreq           | 0.97 | 1.0E-05 | 3.8E-04 |  7.1  4.5E-03  OK|
+ +----------------------+------+---------+---------+------------------+
+
+ ======================================================================
+ OUTER LOOP ITERATION =   62                    CPU SECONDS = 2.550E+03
+ ----------------------------------------------------------------------
+ |       Equation       | Rate | RMS Res | Max Res |  Linear Solution |
+ +----------------------+------+---------+---------+------------------+
+ | U-Mom                | 0.97 | 1.7E-05 | 1.3E-03 |       9.6E-03  OK|
+ | V-Mom                | 0.97 | 8.8E-06 | 4.1E-04 |       1.0E-02  OK|
+ | W-Mom                | 0.96 | 1.6E-05 | 1.1E-03 |       8.4E-03  OK|
+ | P-Mass               | 0.94 | 4.0E-06 | 1.6E-04 |  9.5  2.2E-02  OK|
+ +----------------------+------+---------+---------+------------------+
+ | H-Energy             | 0.96 | 3.3E-06 | 2.4E-04 |  5.6  6.7E-03  OK|
+ +----------------------+------+---------+---------+------------------+
+ | K-TurbKE             | 0.97 | 4.0E-05 | 2.1E-03 |  5.6  6.4E-03  OK|
+ | O-TurbFreq           | 0.97 | 9.7E-06 | 3.6E-04 |  7.1  4.8E-03  OK|
+ +----------------------+------+---------+---------+------------------+
+
+ ======================================================================
+ OUTER LOOP ITERATION =   63                    CPU SECONDS = 2.590E+03
+ ----------------------------------------------------------------------
+ |       Equation       | Rate | RMS Res | Max Res |  Linear Solution |
+ +----------------------+------+---------+---------+------------------+
+ | U-Mom                | 0.96 | 1.6E-05 | 1.4E-03 |       9.4E-03  OK|
+ | V-Mom                | 0.97 | 8.5E-06 | 4.1E-04 |       9.8E-03  OK|
+ | W-Mom                | 0.96 | 1.5E-05 | 1.1E-03 |       8.2E-03  OK|
+ | P-Mass               | 0.94 | 3.8E-06 | 1.5E-04 |  9.5  2.2E-02  OK|
+ +----------------------+------+---------+---------+------------------+
+ | H-Energy             | 0.96 | 3.2E-06 | 2.6E-04 |  5.6  6.7E-03  OK|
+ +----------------------+------+---------+---------+------------------+
+ | K-TurbKE             | 0.97 | 3.9E-05 | 2.1E-03 |  5.6  6.1E-03  OK|
+ | O-TurbFreq           | 0.97 | 9.3E-06 | 3.5E-04 |  7.1  5.4E-03  OK|
+ +----------------------+------+---------+---------+------------------+
+
+ ======================================================================
+ OUTER LOOP ITERATION =   64                    CPU SECONDS = 2.631E+03
+ ----------------------------------------------------------------------
+ |       Equation       | Rate | RMS Res | Max Res |  Linear Solution |
+ +----------------------+------+---------+---------+------------------+
+ | U-Mom                | 0.96 | 1.6E-05 | 1.4E-03 |       9.3E-03  OK|
+ | V-Mom                | 0.97 | 8.2E-06 | 4.0E-04 |       9.7E-03  OK|
+ | W-Mom                | 0.95 | 1.5E-05 | 1.0E-03 |       8.0E-03  OK|
+ | P-Mass               | 0.94 | 3.6E-06 | 1.4E-04 |  9.5  2.1E-02  OK|
+ +----------------------+------+---------+---------+------------------+
+ | H-Energy             | 0.96 | 3.1E-06 | 2.6E-04 |  5.6  6.8E-03  OK|
+ +----------------------+------+---------+---------+------------------+
+ | K-TurbKE             | 0.97 | 3.8E-05 | 2.1E-03 |  5.6  5.9E-03  OK|
+ | O-TurbFreq           | 0.97 | 9.0E-06 | 3.3E-04 |  7.1  6.1E-03  OK|
+ +----------------------+------+---------+---------+------------------+
+
+ ======================================================================
+ OUTER LOOP ITERATION =   65                    CPU SECONDS = 2.671E+03
+ ----------------------------------------------------------------------
+ |       Equation       | Rate | RMS Res | Max Res |  Linear Solution |
+ +----------------------+------+---------+---------+------------------+
+ | U-Mom                | 0.96 | 1.5E-05 | 1.4E-03 |       9.2E-03  OK|
+ | V-Mom                | 0.96 | 7.9E-06 | 3.8E-04 |       9.5E-03  OK|
+ | W-Mom                | 0.95 | 1.4E-05 | 9.3E-04 |       7.8E-03  OK|
+ | P-Mass               | 0.94 | 3.4E-06 | 1.3E-04 |  9.5  2.1E-02  OK|
+ +----------------------+------+---------+---------+------------------+
+ | H-Energy             | 0.96 | 3.0E-06 | 2.2E-04 |  5.6  6.9E-03  OK|
+ +----------------------+------+---------+---------+------------------+
+ | K-TurbKE             | 0.96 | 3.6E-05 | 2.1E-03 |  5.6  5.8E-03  OK|
+ | O-TurbFreq           | 0.97 | 8.7E-06 | 3.1E-04 |  7.1  7.0E-03  OK|
+ +----------------------+------+---------+---------+------------------+
+
+ ======================================================================
+ |                        Timescale Information                       |
+ ----------------------------------------------------------------------
+ |       Equation       |         Type          |      Timescale      |
+ +----------------------+-----------------------+---------------------+
+ | U-Mom                | Auto Timescale        |     3.33334E-05     |
+ | V-Mom                | Auto Timescale        |     3.33334E-05     |
+ | W-Mom                | Auto Timescale        |     3.33334E-05     |
+ | P-Mass               | Auto Timescale        |     3.33334E-05     |
+ +----------------------+-----------------------+---------------------+
+ | H-Energy             | Auto Timescale        |     3.33334E-05     |
+ +----------------------+-----------------------+---------------------+
+ | K-TurbKE             | Auto Timescale        |     3.33334E-05     |
+ | O-TurbFreq           | Auto Timescale        |     3.33334E-05     |
+ +----------------------+-----------------------+---------------------+
+
+ ======================================================================
+ OUTER LOOP ITERATION =   66                    CPU SECONDS = 2.711E+03
+ ----------------------------------------------------------------------
+ |       Equation       | Rate | RMS Res | Max Res |  Linear Solution |
+ +----------------------+------+---------+---------+------------------+
+ | U-Mom                | 0.96 | 1.5E-05 | 1.5E-03 |       9.2E-03  OK|
+ | V-Mom                | 0.96 | 7.6E-06 | 3.6E-04 |       9.4E-03  OK|
+ | W-Mom                | 0.95 | 1.3E-05 | 8.3E-04 |       7.6E-03  OK|
+ | P-Mass               | 0.94 | 3.2E-06 | 1.2E-04 |  9.5  2.1E-02  OK|
+ +----------------------+------+---------+---------+------------------+
+ | H-Energy             | 0.96 | 2.8E-06 | 2.1E-04 |  5.6  7.0E-03  OK|
+ +----------------------+------+---------+---------+------------------+
+ | K-TurbKE             | 0.96 | 3.5E-05 | 2.0E-03 |  5.6  5.6E-03  OK|
+ | O-TurbFreq           | 0.96 | 8.4E-06 | 2.9E-04 |  7.1  7.8E-03  OK|
+ +----------------------+------+---------+---------+------------------+
+
+ ======================================================================
+ OUTER LOOP ITERATION =   67                    CPU SECONDS = 2.752E+03
+ ----------------------------------------------------------------------
+ |       Equation       | Rate | RMS Res | Max Res |  Linear Solution |
+ +----------------------+------+---------+---------+------------------+
+ | U-Mom                | 0.96 | 1.4E-05 | 1.5E-03 |       9.1E-03  OK|
+ | V-Mom                | 0.96 | 7.3E-06 | 3.5E-04 |       9.2E-03  OK|
+ | W-Mom                | 0.95 | 1.3E-05 | 7.8E-04 |       7.5E-03  OK|
+ | P-Mass               | 0.94 | 3.0E-06 | 1.1E-04 |  9.5  2.0E-02  OK|
+ +----------------------+------+---------+---------+------------------+
+ | H-Energy             | 0.97 | 2.7E-06 | 1.9E-04 |  5.6  7.2E-03  OK|
+ +----------------------+------+---------+---------+------------------+
+ | K-TurbKE             | 0.96 | 3.4E-05 | 2.1E-03 |  5.6  5.4E-03  OK|
+ | O-TurbFreq           | 0.96 | 8.1E-06 | 2.7E-04 |  7.1  8.0E-03  OK|
+ +----------------------+------+---------+---------+------------------+
+
+ ======================================================================
+ OUTER LOOP ITERATION =   68                    CPU SECONDS = 2.792E+03
+ ----------------------------------------------------------------------
+ |       Equation       | Rate | RMS Res | Max Res |  Linear Solution |
+ +----------------------+------+---------+---------+------------------+
+ | U-Mom                | 0.96 | 1.3E-05 | 1.6E-03 |       9.1E-03  OK|
+ | V-Mom                | 0.96 | 7.0E-06 | 3.3E-04 |       9.1E-03  OK|
+ | W-Mom                | 0.94 | 1.2E-05 | 7.2E-04 |       7.3E-03  OK|
+ | P-Mass               | 0.94 | 2.8E-06 | 1.0E-04 |  9.5  2.0E-02  OK|
+ +----------------------+------+---------+---------+------------------+
+ | H-Energy             | 0.96 | 2.6E-06 | 1.7E-04 |  5.6  7.3E-03  OK|
+ +----------------------+------+---------+---------+------------------+
+ | K-TurbKE             | 0.96 | 3.2E-05 | 2.1E-03 |  5.6  5.3E-03  OK|
+ | O-TurbFreq           | 0.96 | 7.8E-06 | 2.6E-04 |  7.1  7.6E-03  OK|
+ +----------------------+------+---------+---------+------------------+
+
+ ======================================================================
+ OUTER LOOP ITERATION =   69                    CPU SECONDS = 2.832E+03
+ ----------------------------------------------------------------------
+ |       Equation       | Rate | RMS Res | Max Res |  Linear Solution |
+ +----------------------+------+---------+---------+------------------+
+ | U-Mom                | 0.96 | 1.3E-05 | 1.6E-03 |       9.0E-03  OK|
+ | V-Mom                | 0.96 | 6.7E-06 | 3.2E-04 |       9.0E-03  OK|
+ | W-Mom                | 0.94 | 1.1E-05 | 6.6E-04 |       7.3E-03  OK|
+ | P-Mass               | 0.94 | 2.6E-06 | 9.8E-05 |  9.5  1.9E-02  OK|
+ +----------------------+------+---------+---------+------------------+
+ | H-Energy             | 0.97 | 2.6E-06 | 1.6E-04 |  5.6  7.4E-03  OK|
+ +----------------------+------+---------+---------+------------------+
+ | K-TurbKE             | 0.96 | 3.1E-05 | 2.1E-03 |  5.6  5.2E-03  OK|
+ | O-TurbFreq           | 0.97 | 7.5E-06 | 2.5E-04 |  7.1  7.0E-03  OK|
+ +----------------------+------+---------+---------+------------------+
+
+ ======================================================================
+ OUTER LOOP ITERATION =   70                    CPU SECONDS = 2.873E+03
+ ----------------------------------------------------------------------
+ |       Equation       | Rate | RMS Res | Max Res |  Linear Solution |
+ +----------------------+------+---------+---------+------------------+
+ | U-Mom                | 0.96 | 1.2E-05 | 1.7E-03 |       9.0E-03  OK|
+ | V-Mom                | 0.96 | 6.4E-06 | 3.3E-04 |       8.9E-03  OK|
+ | W-Mom                | 0.94 | 1.1E-05 | 5.8E-04 |       7.2E-03  OK|
+ | P-Mass               | 0.94 | 2.4E-06 | 9.1E-05 |  9.5  1.9E-02  OK|
+ +----------------------+------+---------+---------+------------------+
+ | H-Energy             | 0.97 | 2.5E-06 | 1.4E-04 |  5.6  7.6E-03  OK|
+ +----------------------+------+---------+---------+------------------+
+ | K-TurbKE             | 0.96 | 3.0E-05 | 2.0E-03 |  5.6  5.0E-03  OK|
+ | O-TurbFreq           | 0.97 | 7.3E-06 | 2.4E-04 |  7.1  6.4E-03  OK|
+ +----------------------+------+---------+---------+------------------+
+
+ ======================================================================
+ |                        Timescale Information                       |
+ ----------------------------------------------------------------------
+ |       Equation       |         Type          |      Timescale      |
+ +----------------------+-----------------------+---------------------+
+ | U-Mom                | Auto Timescale        |     3.33334E-05     |
+ | V-Mom                | Auto Timescale        |     3.33334E-05     |
+ | W-Mom                | Auto Timescale        |     3.33334E-05     |
+ | P-Mass               | Auto Timescale        |     3.33334E-05     |
+ +----------------------+-----------------------+---------------------+
+ | H-Energy             | Auto Timescale        |     3.33334E-05     |
+ +----------------------+-----------------------+---------------------+
+ | K-TurbKE             | Auto Timescale        |     3.33334E-05     |
+ | O-TurbFreq           | Auto Timescale        |     3.33334E-05     |
+ +----------------------+-----------------------+---------------------+
+
+ ======================================================================
+ OUTER LOOP ITERATION =   71                    CPU SECONDS = 2.913E+03
+ ----------------------------------------------------------------------
+ |       Equation       | Rate | RMS Res | Max Res |  Linear Solution |
+ +----------------------+------+---------+---------+------------------+
+ | U-Mom                | 0.96 | 1.2E-05 | 1.7E-03 |       5.3E-02  OK|
+ | V-Mom                | 0.96 | 6.1E-06 | 3.4E-04 |       5.5E-02  OK|
+ | W-Mom                | 0.94 | 1.0E-05 | 5.0E-04 |       4.4E-02  OK|
+ | P-Mass               | 0.94 | 2.3E-06 | 8.4E-05 |  5.2  1.0E-01  OK|
+ +----------------------+------+---------+---------+------------------+
+ | H-Energy             | 0.99 | 2.5E-06 | 1.2E-04 |  5.6  7.6E-03  OK|
+ +----------------------+------+---------+---------+------------------+
+ | K-TurbKE             | 0.94 | 2.8E-05 | 2.0E-03 |  5.6  4.8E-03  OK|
+ | O-TurbFreq           | 0.96 | 7.0E-06 | 2.5E-04 |  7.1  6.0E-03  OK|
+ +----------------------+------+---------+---------+------------------+
+
+ ======================================================================
+ OUTER LOOP ITERATION =   72                    CPU SECONDS = 2.952E+03
+ ----------------------------------------------------------------------
+ |       Equation       | Rate | RMS Res | Max Res |  Linear Solution |
+ +----------------------+------+---------+---------+------------------+
+ | U-Mom                | 0.96 | 1.1E-05 | 1.7E-03 |       9.1E-03  OK|
+ | V-Mom                | 0.95 | 5.8E-06 | 3.5E-04 |       9.2E-03  OK|
+ | W-Mom                | 0.94 | 9.4E-06 | 4.6E-04 |       7.4E-03  OK|
+ | P-Mass               | 0.93 | 2.1E-06 | 7.7E-05 |  9.5  1.9E-02  OK|
+ +----------------------+------+---------+---------+------------------+
+ | H-Energy             | 0.95 | 2.3E-06 | 1.0E-04 |  5.6  7.9E-03  OK|
+ +----------------------+------+---------+---------+------------------+
+ | K-TurbKE             | 0.98 | 2.7E-05 | 1.9E-03 |  5.6  4.8E-03  OK|
+ | O-TurbFreq           | 1.00 | 7.0E-06 | 2.6E-04 |  7.1  5.6E-03  OK|
+ +----------------------+------+---------+---------+------------------+
+
+ ======================================================================
+ OUTER LOOP ITERATION =   73                    CPU SECONDS = 2.992E+03
+ ----------------------------------------------------------------------
+ |       Equation       | Rate | RMS Res | Max Res |  Linear Solution |
+ +----------------------+------+---------+---------+------------------+
+ | U-Mom                | 0.97 | 1.1E-05 | 1.8E-03 |       5.3E-02  OK|
+ | V-Mom                | 0.98 | 5.7E-06 | 3.5E-04 |       5.5E-02  OK|
+ | W-Mom                | 0.95 | 8.9E-06 | 4.3E-04 |       4.5E-02  OK|
+ | P-Mass               | 0.95 | 2.0E-06 | 7.2E-05 |  5.2  9.8E-02  OK|
+ +----------------------+------+---------+---------+------------------+
+ | H-Energy             | 0.99 | 2.3E-06 | 8.7E-05 |  5.6  7.9E-03  OK|
+ +----------------------+------+---------+---------+------------------+
+ | K-TurbKE             | 0.95 | 2.6E-05 | 1.8E-03 |  5.6  4.7E-03  OK|
+ | O-TurbFreq           | 0.93 | 6.5E-06 | 2.7E-04 |  7.1  5.5E-03  OK|
+ +----------------------+------+---------+---------+------------------+
+
+ ======================================================================
+ OUTER LOOP ITERATION =   74                    CPU SECONDS = 3.031E+03
+ ----------------------------------------------------------------------
+ |       Equation       | Rate | RMS Res | Max Res |  Linear Solution |
+ +----------------------+------+---------+---------+------------------+
+ | U-Mom                | 0.96 | 1.1E-05 | 1.8E-03 |       5.5E-02  OK|
+ | V-Mom                | 0.96 | 5.5E-06 | 3.6E-04 |       5.6E-02  OK|
+ | W-Mom                | 0.95 | 8.4E-06 | 4.0E-04 |       4.7E-02  OK|
+ | P-Mass               | 0.94 | 1.9E-06 | 7.1E-05 |  5.2  9.8E-02  OK|
+ +----------------------+------+---------+---------+------------------+
+ | H-Energy             | 0.94 | 2.2E-06 | 8.7E-05 |  5.6  8.1E-03  OK|
+ +----------------------+------+---------+---------+------------------+
+ | K-TurbKE             | 0.97 | 2.5E-05 | 1.7E-03 |  5.6  4.7E-03  OK|
+ | O-TurbFreq           | 0.99 | 6.5E-06 | 2.8E-04 |  7.1  5.4E-03  OK|
+ +----------------------+------+---------+---------+------------------+
+
+ ======================================================================
+ OUTER LOOP ITERATION =   75                    CPU SECONDS = 3.070E+03
+ ----------------------------------------------------------------------
+ |       Equation       | Rate | RMS Res | Max Res |  Linear Solution |
+ +----------------------+------+---------+---------+------------------+
+ | U-Mom                | 0.97 | 1.0E-05 | 1.8E-03 |       5.5E-02  OK|
+ | V-Mom                | 0.98 | 5.3E-06 | 3.6E-04 |       5.6E-02  OK|
+ | W-Mom                | 0.95 | 8.0E-06 | 3.9E-04 |       4.7E-02  OK|
+ | P-Mass               | 0.94 | 1.8E-06 | 6.9E-05 |  5.2  9.8E-02  OK|
+ +----------------------+------+---------+---------+------------------+
+ | H-Energy             | 0.96 | 2.1E-06 | 9.9E-05 |  5.6  8.3E-03  OK|
+ +----------------------+------+---------+---------+------------------+
+ | K-TurbKE             | 0.98 | 2.4E-05 | 2.1E-03 |  5.6  4.7E-03  OK|
+ | O-TurbFreq           | 1.00 | 6.5E-06 | 2.9E-04 |  7.1  5.4E-03  OK|
+ +----------------------+------+---------+---------+------------------+
+
+ ======================================================================
+ |                        Timescale Information                       |
+ ----------------------------------------------------------------------
+ |       Equation       |         Type          |      Timescale      |
+ +----------------------+-----------------------+---------------------+
+ | U-Mom                | Auto Timescale        |     3.33334E-05     |
+ | V-Mom                | Auto Timescale        |     3.33334E-05     |
+ | W-Mom                | Auto Timescale        |     3.33334E-05     |
+ | P-Mass               | Auto Timescale        |     3.33334E-05     |
+ +----------------------+-----------------------+---------------------+
+ | H-Energy             | Auto Timescale        |     3.33334E-05     |
+ +----------------------+-----------------------+---------------------+
+ | K-TurbKE             | Auto Timescale        |     3.33334E-05     |
+ | O-TurbFreq           | Auto Timescale        |     3.33334E-05     |
+ +----------------------+-----------------------+---------------------+
+
+ ======================================================================
+ OUTER LOOP ITERATION =   76                    CPU SECONDS = 3.109E+03
+ ----------------------------------------------------------------------
+ |       Equation       | Rate | RMS Res | Max Res |  Linear Solution |
+ +----------------------+------+---------+---------+------------------+
+ | U-Mom                | 0.97 | 1.0E-05 | 1.8E-03 |       5.4E-02  OK|
+ | V-Mom                | 0.98 | 5.3E-06 | 3.6E-04 |       5.7E-02  OK|
+ | W-Mom                | 0.96 | 7.7E-06 | 3.9E-04 |       4.8E-02  OK|
+ | P-Mass               | 0.95 | 1.7E-06 | 6.8E-05 |  5.2  9.7E-02  OK|
+ +----------------------+------+---------+---------+------------------+
+ | H-Energy             | 0.97 | 2.0E-06 | 1.1E-04 |  5.6  8.4E-03  OK|
+ +----------------------+------+---------+---------+------------------+
+ | K-TurbKE             | 0.99 | 2.4E-05 | 2.6E-03 |  5.6  4.8E-03  OK|
+ | O-TurbFreq           | 0.97 | 6.2E-06 | 3.0E-04 |  7.1  5.4E-03  OK|
+ +----------------------+------+---------+---------+------------------+
+
+ ======================================================================
+ OUTER LOOP ITERATION =   77                    CPU SECONDS = 3.148E+03
+ ----------------------------------------------------------------------
+ |       Equation       | Rate | RMS Res | Max Res |  Linear Solution |
+ +----------------------+------+---------+---------+------------------+
+ | U-Mom                | 0.97 | 9.8E-06 | 1.9E-03 |       5.4E-02  OK|
+ | V-Mom                | 0.99 | 5.2E-06 | 3.6E-04 |       5.7E-02  OK|
+ | W-Mom                | 0.96 | 7.4E-06 | 3.9E-04 |       4.8E-02  OK|
+ | P-Mass               | 0.95 | 1.6E-06 | 8.2E-05 |  5.2  9.6E-02  OK|
+ +----------------------+------+---------+---------+------------------+
+ | H-Energy             | 0.97 | 2.0E-06 | 1.2E-04 |  5.6  8.5E-03  OK|
+ +----------------------+------+---------+---------+------------------+
+ | K-TurbKE             | 0.99 | 2.4E-05 | 2.9E-03 |  5.6  4.8E-03  OK|
+ | O-TurbFreq           | 0.97 | 6.1E-06 | 3.1E-04 |  7.1  5.6E-03  OK|
+ +----------------------+------+---------+---------+------------------+
+                   
+ CFD Solver finished: Sat Dec 26 16:40:02 2026
+ CFD Solver wall clock seconds: 7.9125E+02
+
+ ======================================================================
+              Termination and Interrupt Condition Summary
+ ======================================================================
+    
+ CFD Solver: All target criteria reached
+   (Equation residuals)
+
+ ======================================================================
+              Boundary Flow and Total Source Term Summary
+ ======================================================================
+
+ +--------------------------------------------------------------------+
+ |                               U-Mom                                |
+ +--------------------------------------------------------------------+
+ Boundary         : BLADE                                  -1.0344E+02
+ Boundary         : HUB                                    -4.5021E+00
+ Boundary         : INLET                                   2.2442E+02
+ Boundary         : OUTLET                                 -1.2162E+02
+ Boundary         : SHROUD                                 -1.3820E+00
+ Domain Src (Neg) : Rotor37                                -8.6435E+00
+ Domain Src (Pos) : Rotor37                                 1.8038E+01
+ Domain Interface : Periodic (Side 1)                       1.1700E+03
+ Domain Interface : Periodic (Side 2)                      -1.1729E+03
+                                                           -----------
+ Domain Imbalance :                                         4.1504E-03
+
+ +--------------------------------------------------------------------+
+ |                               V-Mom                                |
+ +--------------------------------------------------------------------+
+ Boundary         : BLADE                                  -2.0219E+01
+ Boundary         : HUB                                    -3.0989E+02
+ Boundary         : INLET                                  -3.5823E+01
+ Boundary         : OUTLET                                 -8.5096E+00
+ Boundary         : SHROUD                                  4.5860E+02
+ Domain Src (Neg) : Rotor37                                -3.4417E+00
+ Domain Src (Pos) : Rotor37                                 1.2424E+02
+ Domain Interface : Periodic (Side 1)                      -1.1850E+02
+ Domain Interface : Periodic (Side 2)                      -8.6471E+01
+                                                           -----------
+ Domain Imbalance :                                        -1.1681E-02
+
+ +--------------------------------------------------------------------+
+ |                               W-Mom                                |
+ +--------------------------------------------------------------------+
+ Boundary         : BLADE                                   1.2057E+02
+ Boundary         : HUB                                    -4.5668E+01
+ Boundary         : INLET                                   3.5830E+02
+ Boundary         : OUTLET                                 -3.6679E+02
+ Boundary         : SHROUD                                 -6.6219E+01
+ Domain Interface : Periodic (Side 1)                      -7.6805E+01
+ Domain Interface : Periodic (Side 2)                       7.6642E+01
+                                                           -----------
+ Domain Imbalance :                                         2.5917E-02
+
+ +--------------------------------------------------------------------+
+ |                               P-Mass                               |
+ +--------------------------------------------------------------------+
+ Boundary         : INLET                                   5.7926E-01
+ Boundary         : OUTLET                                 -5.7919E-01
+ Domain Interface : Periodic (Side 1)                       1.4834E+00
+ Domain Interface : Periodic (Side 2)                      -1.4834E+00
+                                                           -----------
+ Domain Imbalance :                                         6.6400E-05
+
+ +--------------------------------------------------------------------+
+ |                              H-Energy                              |
+ +--------------------------------------------------------------------+
+ Boundary         : INLET                                  -5.8214E+03
+ Bnd Src/Visc Work: INLET                                  -1.4206E-03
+ Boundary         : OUTLET                                  5.7579E+03
+ Bnd Src/Visc Work: OUTLET                                  1.8290E-02
+ Bnd Src/Visc Work: Periodic Side 1                        -8.0002E-01
+ Bnd Src/Visc Work: Periodic Side 2                        -5.7082E-02
+ Bnd Src/Visc Work: SHROUD                                  6.3543E+01
+ Domain Src (Neg) : Rotor37                                -1.2460E+03
+ Domain Src (Pos) : Rotor37                                 1.2460E+03
+ Domain Interface : Periodic (Side 1)                      -1.4828E+04
+ Domain Interface : Periodic (Side 2)                       1.4828E+04
+                                                           -----------
+ Domain Imbalance :                                        -4.5313E-01
+
+
+ +--------------------------------------------------------------------+
+ |                     Normalised Imbalance Summary                   |
+ +--------------------------------------------------------------------+
+ |       Equation       |      Maximum Flow     |     Imbalance (%)   |
+ +--------------------------------------------------------------------+
+ | U-Mom                |       1.1729E+03      |        0.0004       |
+ | V-Mom                |       1.1729E+03      |       -0.0010       |
+ | W-Mom                |       1.1729E+03      |        0.0022       |
+ | P-Mass               |       1.4834E+00      |        0.0045       |
+ +----------------------+-----------------------+---------------------+
+ | H-Energy             |       1.4828E+04      |       -0.0031       |
+ +----------------------+-----------------------+---------------------+
+
+ ======================================================================
+                     Wall Force and Moment Summary
+ ======================================================================
+                                                                          
+ Notes:
+ 1. Pressure integrals exclude the reference pressure.  To include
+    it, set the expert parameter 'include pref in forces = t'.
+ 2. These quantities are evaluated in a reference frame fixed to
+    the initial domain orientation and are not rotated if the orientation
+    changes (e.g. transient run or specified rotational offset).
+
+
+ +--------------------------------------------------------------------+
+ |                      Pressure Force On Walls                       |
+ +--------------------------------------------------------------------+
+                                    X-Comp.      Y-Comp.      Z-Comp.
+
+ Domain Group: Rotor37
+
+ BLADE                            1.0217E+02   2.0230E+01  -1.2154E+02
+ HUB                              4.1713E+00   3.0997E+02   4.5329E+01
+ SHROUD                           1.5253E+00  -4.5863E+02   6.5958E+01
+                                  -----------  -----------  -----------
+ Domain Group Totals :            1.0787E+02  -1.2843E+02  -1.0249E+01
+
+
+ +--------------------------------------------------------------------+
+ |                       Viscous Force On Walls                       |
+ +--------------------------------------------------------------------+
+                                    X-Comp.      Y-Comp.      Z-Comp.
+
+ Domain Group: Rotor37
+
+ BLADE                            1.2686E+00  -1.1034E-02   9.6598E-01
+ HUB                              3.3077E-01  -7.9522E-02   3.3826E-01
+ SHROUD                          -1.4320E-01   2.8323E-02   2.6060E-01
+                                  -----------  -----------  -----------
+ Domain Group Totals :            1.4561E+00  -6.2233E-02   1.5648E+00
+
+
+ +--------------------------------------------------------------------+
+ |                      Pressure Moment On Walls                      |
+ +--------------------------------------------------------------------+
+                                    X-Comp.      Y-Comp.      Z-Comp.
+
+ Domain Group: Rotor37
+
+ BLADE                            2.5999E+01   2.5374E+00   2.2067E+01
+ HUB                             -1.5628E+01  -1.0025E+00   5.2258E-04
+ SHROUD                          -6.1051E+00   1.6052E+00  -1.9298E-03
+                                  -----------  -----------  -----------
+ Domain Group Totals :            4.2659E+00   3.1400E+00   2.2066E+01
+
+
+ +--------------------------------------------------------------------+
+ |                       Viscous Moment On Walls                      |
+ +--------------------------------------------------------------------+
+                                    X-Comp.      Y-Comp.      Z-Comp.
+
+ Domain Group: Rotor37
+
+ BLADE                           -2.0887E-01   2.3532E-02   2.7952E-01
+ HUB                             -6.0862E-02   3.1799E-03   6.0132E-02
+ SHROUD                          -6.4536E-02  -5.0553E-03  -3.5299E-02
+                                  -----------  -----------  -----------
+ Domain Group Totals :           -3.3427E-01   2.1657E-02   3.0436E-01
+
+
+ +--------------------------------------------------------------------+
+ |                   Locations of Maximum Residuals                   |
+ +--------------------------------------------------------------------+
+ |       Equation       |      Domain Name      |     Node Number     |
+ +--------------------------------------------------------------------+
+ | U-Mom                | Rotor37               |         404410      |
+ | V-Mom                | Rotor37               |         404410      |
+ | W-Mom                | Rotor37               |         404410      |
+ | P-Mass               | Rotor37               |         376832      |
+ +----------------------+-----------------------+---------------------+
+ | H-Energy             | Rotor37               |         413249      |
+ +----------------------+-----------------------+---------------------+
+ | K-TurbKE             | Rotor37               |         292593      |
+ | O-TurbFreq           | Rotor37               |         287875      |
+ +----------------------+-----------------------+---------------------+
+
+ ======================================================================
+ |                     False Transient Information                    |
+ +--------------------------------------------------------------------+
+ |       Equation       |         Type          | Elapsed Pseudo-Time |
+ +--------------------------------------------------------------------+
+ | U-Mom                | Auto Timescale        |     2.56667E-03     |
+ | V-Mom                | Auto Timescale        |     2.56667E-03     |
+ | W-Mom                | Auto Timescale        |     2.56667E-03     |
+ | P-Mass               | Auto Timescale        |     2.56667E-03     |
+ +----------------------+-----------------------+---------------------+
+ | H-Energy             | Auto Timescale        |     2.56667E-03     |
+ +----------------------+-----------------------+---------------------+
+ | K-TurbKE             | Auto Timescale        |     2.56667E-03     |
+ | O-TurbFreq           | Auto Timescale        |     2.56667E-03     |
+ +----------------------+-----------------------+---------------------+
+
+ +--------------------------------------------------------------------+
+ |                     Average Scale Information                      |
+ +--------------------------------------------------------------------+
+
+ Domain Name : Rotor37
+     Global Length                                         = 6.3523E-02
+     Minimum Extent                                        = 8.7157E-02
+     Maximum Extent                                        = 1.1251E-01
+     Density                                               = 1.3006E+00
+     Dynamic Viscosity                                     = 1.8310E-05
+     Velocity                                              = 2.9970E+02
+     Advection Time                                        = 2.1196E-04
+     Reynolds Number                                       = 1.3523E+06
+     Speed of Sound                                        = 3.5703E+02
+     Mach Number                                           = 8.3942E-01
+     Thermal Conductivity                                  = 2.6100E-02
+     Specific Heat Capacity at Constant Pressure           = 1.0044E+03
+     Specific Heat Capacity at Constant Volume             = 7.1730E+02
+     Specific Heat Ratio                                   = 1.4003E+00
+     Prandtl Number                                        = 7.0462E-01
+     Temperature Range                                     = 1.6018E+02
+
+ +--------------------------------------------------------------------+
+ |                     Variable Range Information                     |
+ +--------------------------------------------------------------------+
+
+ Domain Name : Rotor37
+ +--------------------------------------------------------------------+
+ |      Variable Name                         |    min    |    max    |
+ +--------------------------------------------------------------------+
+ | Density                                    |  3.92E-01 |  2.43E+00 |
+ | Specific Heat Capacity at Constant Pressure|  1.00E+03 |  1.00E+03 |
+ | Dynamic Viscosity                          |  1.83E-05 |  1.83E-05 |
+ | Thermal Conductivity                       |  2.61E-02 |  2.61E-02 |
+ | Isothermal Compressibility                 |  3.69E-06 |  2.68E-05 |
+ | Static Entropy                             | -4.72E+01 |  4.09E+02 |
+ | Velocity u                                 | -1.37E+02 |  5.40E+02 |
+ | Velocity v                                 | -2.56E+02 |  1.75E+02 |
+ | Velocity w                                 | -1.60E+02 |  3.92E+02 |
+ | Pressure                                   |  3.73E+04 |  2.71E+05 |
+ | Turbulence Kinetic Energy                  |  6.16E+00 |  5.02E+03 |
+ | Turbulence Eddy Frequency                  |  2.87E+04 |  6.84E+07 |
+ | Eddy Viscosity                             |  6.27E-07 |  1.88E-02 |
+ | Temperature                                |  2.30E+02 |  3.90E+02 |
+ | Static Enthalpy                            | -6.85E+04 |  9.23E+04 |
+ | Total Enthalpy                             |  3.74E+04 |  9.69E+04 |
+ | Wall Scale                                 | -2.40E-06 |  5.06E-04 |
+ | Wall Distance                              |  0.00E+00 |  3.11E-02 |
+ +--------------------------------------------------------------------+
+
+
+ +--------------------------------------------------------------------+
+ |            Host Memory Information (Mbytes): Solver                |
+ +--------------------------------------------------------------------+
+ |           Host         | Nproc |   System    |    Peak     |   %   |
+ +------------------------+-------+-------------+-------------+-------+
+ | MELIKA-PC              |    4  |    16125.42 |     1279.52 |  7.93 |
+ +------------------------+-------+-------------+-------------+-------+
+
+ +--------------------------------------------------------------------+
+ |              CPU Time Requirements of Solver - Total               |
+ +--------------------------------------------------------------------+
+ 
+ Subsystem Name                  Discretization       Linear Solution
+                                (secs.   %total)     (secs.   %total) 
+ ----------------------------------------------------------------------
+ Wall Scale                     1.04E+01   0.3 %     3.30E+00   0.1 %
+ Momentum and Mass              1.25E+03  39.2 %     3.08E+02   9.6 %
+ Heat Transfer                  3.92E+02  12.2 %     1.71E+02   5.3 %
+ TurbKE and TurbFreq            4.25E+02  13.3 %     2.76E+02   8.6 %
+                                -------- -------     --------  ------
+ Subsystem Summary              2.08E+03  65.0 %     7.57E+02  23.6 %
+
+ GGI Intersection               4.40E-02    0.0 %
+ File Reading                   7.71E+00    0.2 %
+ Search Calculations            6.04E-03    0.0 %
+ Variable Updates               3.14E+02    9.8 %
+ File Writing                   1.74E+01    0.5 %
+ Miscellaneous                  2.54E+01    0.8 %
+                                --------
+ Total                          3.20E+03
+
+ +--------------------------------------------------------------------+
+ |                   Job Information at End of Run                    |
+ +--------------------------------------------------------------------+
+
+ Job finished:   Sat Dec 26 16:40:06 2026
+
+ Total wall clock time: 8.009E+02 seconds
+             or: (          0:         0:        13:    20.894 )
+                 (       Days:     Hours:   Minutes:   Seconds )
+
+
+
+ --> Final synchronization point reached by all processes.
+End of solution stage.
+
+ +--------------------------------------------------------------------+
+ | The results from this run of the ANSYS CFX Solver have been        |
+ | written to C:\Users\Melika\Desktop\comp X\Run37\r125_006.res       |
+ +--------------------------------------------------------------------+
+
+
+This run of the ANSYS CFX Solver has finished.

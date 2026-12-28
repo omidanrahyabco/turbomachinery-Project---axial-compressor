@@ -1,0 +1,40 @@
+FLOW: Flow Analysis 1
+  INITIALISATION:
+    Option = Automatic
+    Frame Type = Stationary
+    INITIAL CONDITIONS:
+      Velocity Type = Cartesian
+      CARTESIAN VELOCITY COMPONENTS:
+        Option = Automatic with Value
+        U = 0 [m s^-1]
+        V = 0 [m s^-1]
+        W = 180 [m s^-1]
+      END
+      STATIC PRESSURE:
+        Option = Automatic with Value
+        Relative Pressure = 83000 [Pa] + 42000 [Pa]*(z+0.035 [m])/0.105 [m]
+      END
+      TEMPERATURE:
+        Option = Automatic with Value
+        Temperature = 272 [K] + 48 [K]*(z+0.035 [m])/0.105 [m]
+      END
+    END
+  END
+  DOMAIN: Rotor37
+    BOUNDARY: OUTLET
+      BOUNDARY CONDITIONS:
+        MASS AND MOMENTUM:
+          Option = Mass Flow Rate
+          Mass Flow Rate = 0.559291992 [kg s^-1]
+          Mass Flow Rate Area = As Specified
+        END
+      END
+    END
+  END
+  SOLVER CONTROL:
+    CONVERGENCE CONTROL:
+      Timescale Factor = 0.35
+    END
+  END
+END
+

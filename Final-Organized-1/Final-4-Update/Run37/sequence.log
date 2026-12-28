@@ -1,0 +1,9 @@
+{'case': 'r125_006', 'inlet_kg_s': 0.579257488250732, 'outlet_kg_s': -0.579191029071808, 'mass_imbalance_pct': 0.011473166989122898, 'inlet_total_kg_s': 20.853269577026353, 'Pt_in': 101319.015625, 'Tt_in': 288.153778076172, 'Pt_out': 193418.03125, 'Tt_out': 357.564636230469, 'Ps_out': 125041.46875, 'PR': 1.9090003002582963, 'TR': 1.2408813051756988, 'eta': 0.8427508167175124, 'alpha_out_deg_approx': -38.528365403048554, 'corrected_flow': 20.85463798502851}
+perl: warning: Setting locale failed.
+perl: warning: Please check that your locale settings:
+	LC_ALL = "C.UTF-8",
+	(possibly more locale environment variables)
+	LANG = "C.UTF-8"
+    are supported and installed on your system.
+perl: warning: Falling back to the system default locale ("English_United States.1252").
+starting r138 Sat Dec 26 16:40:38 2026

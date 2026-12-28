@@ -1,0 +1,13 @@
+!($m1,$u)=evaluate("massFlow()\@INLET");
+!($m2,$u)=evaluate("massFlow()\@OUTLET");
+!($p1,$u)=evaluate("massFlowAve(Total Pressure in Stn Frame)\@INLET");
+!($t1,$u)=evaluate("massFlowAve(Total Temperature in Stn Frame)\@INLET");
+!($p2,$u)=evaluate("massFlowAve(Total Pressure in Stn Frame)\@OUTLET");
+!($t2,$u)=evaluate("massFlowAve(Total Temperature in Stn Frame)\@OUTLET");
+!($ps,$u)=evaluate("areaAve(Pressure)\@OUTLET");
+!($u2,$u)=evaluate("massFlowAve(Velocity in Stn Frame u)\@OUTLET");
+!($v2,$u)=evaluate("massFlowAve(Velocity in Stn Frame v)\@OUTLET");
+!($w2,$u)=evaluate("massFlowAve(Velocity in Stn Frame w)\@OUTLET");
+!($x2,$u)=evaluate("massFlowAve(X)\@OUTLET");
+!($y2,$u)=evaluate("massFlowAve(Y)\@OUTLET");
+!open(OUT, ">C:/Users/Melika/Desktop/comp X/Run37/inlet_002.raw"); print OUT "$m1,$m2,$p1,$t1,$p2,$t2,$ps,$u2,$v2,$w2,$x2,$y2\n"; close(OUT);

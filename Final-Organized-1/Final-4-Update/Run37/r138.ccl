@@ -1,0 +1,20 @@
+FLOW: Flow Analysis 1
+  DOMAIN: Rotor37
+    BOUNDARY: OUTLET
+      BOUNDARY CONDITIONS:
+        MASS AND MOMENTUM:
+          Relative Pressure = 138000 [Pa]
+        END
+      END
+    END
+    BOUNDARY: INLET
+      Frame Type = Stationary
+    END
+  END
+  SOLVER CONTROL:
+    CONVERGENCE CONTROL:
+      Timescale Factor = 0.6
+      Maximum Number of Iterations = 300
+    END
+  END
+END

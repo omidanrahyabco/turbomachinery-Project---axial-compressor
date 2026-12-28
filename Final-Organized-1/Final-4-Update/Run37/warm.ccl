@@ -1,0 +1,32 @@
+FLOW: Flow Analysis 1
+  INITIALISATION:
+    Option = Automatic
+    Frame Type = Stationary
+    INITIAL CONDITIONS:
+      Velocity Type = Cartesian
+      CARTESIAN VELOCITY COMPONENTS:
+        Option = Automatic with Value
+        U = 850 [s^-1]*y*(0.5+0.5*tanh((z-0.018 [m])/0.018 [m]))
+        V = -850 [s^-1]*x*(0.5+0.5*tanh((z-0.018 [m])/0.018 [m]))
+        W = 187 [m s^-1]
+      END
+      STATIC PRESSURE:
+        Option = Automatic with Value
+        Relative Pressure = 83000 [Pa] + 42000 [Pa]*(0.5+0.5*tanh((z-0.018 [m])/0.018 [m]))
+      END
+      TEMPERATURE:
+        Option = Automatic with Value
+        Temperature = 272 [K] + 48 [K]*(0.5+0.5*tanh((z-0.018 [m])/0.018 [m]))
+      END
+    END
+  END
+  SOLVER CONTROL:
+    ADVECTION SCHEME:
+      Option = Upwind
+    END
+    CONVERGENCE CONTROL:
+      Timescale Factor = 0.20
+      Maximum Number of Iterations = 80
+    END
+  END
+END

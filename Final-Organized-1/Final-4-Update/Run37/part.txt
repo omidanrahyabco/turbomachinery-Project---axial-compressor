@@ -1,0 +1,17 @@
+  DOMAIN: Rotor37
+    BOUNDARY: OUTLET
+      BOUNDARY CONDITIONS:
+        MASS AND MOMENTUM:
+          Option = Mass Flow Rate
+          Mass Flow Rate = 0.559291992 [kg s^-1]
+          Mass Flow Rate Area = As Specified
+        END
+      END
+    END
+  END
+  SOLVER CONTROL:
+    CONVERGENCE CONTROL:
+      Timescale Factor = 0.35
+    END
+  END
+END

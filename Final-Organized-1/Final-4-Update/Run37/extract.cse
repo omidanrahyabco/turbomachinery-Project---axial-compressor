@@ -1,0 +1,9 @@
+!($m1,$u)=evaluate("massFlow()\@INLET");
+!($m2,$u)=evaluate("massFlow()\@OUTLET");
+!($p1,$u)=evaluate("massFlowAve(Total Pressure in Stn Frame)\@INLET");
+!($t1,$u)=evaluate("massFlowAve(Total Temperature in Stn Frame)\@INLET");
+!($p2,$u)=evaluate("massFlowAve(Total Pressure in Stn Frame)\@OUTLET");
+!($t2,$u)=evaluate("massFlowAve(Total Temperature in Stn Frame)\@OUTLET");
+!($ps,$u)=evaluate("areaAve(Pressure)\@OUTLET");
+!$pr=$p2/$p1; $tr=$t2/$t1; $g=1.4; $eta=($pr**(($g-1)/$g)-1)/($tr-1);
+!open(OUT, ">>C:/Users/Melika/Desktop/comp X/Run37/metrics.csv"); print OUT "Rotor37,initial_aborted,125000,$m1,$m2,$p1,$t1,$p2,$t2,$ps,$pr,$tr,$eta,".(abs($m1)*36)."\n"; close(OUT);

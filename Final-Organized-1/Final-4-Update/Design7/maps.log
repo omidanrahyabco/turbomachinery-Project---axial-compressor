@@ -1,0 +1,19 @@
+iso 3000 744.93 model choke 0.10220137376402122
+iso 2850 698.29 model choke 
+iso 2700 639.09 model choke 
+iso 2550 554.56 model choke 
+iso 3150 780.93 model choke 
+tehran_annual 3000 638.94 model choke 0.1242455825986913
+tehran_annual 2850 597.87 model choke 
+tehran_annual 2700 545.79 model choke 
+tehran_annual 2550 473.2 model choke 
+tehran_annual 3150 670.89 model choke 
+tehran_hot 3000 592.33 model choke 0.42026929690009596
+tehran_hot 2850 547.81 model choke 
+tehran_hot 2700 486.04 model choke 
+tehran_hot 3150 627.8 model choke 
+tehran_cold 3000 696.63 model choke 0.026400807646572752
+tehran_cold 2850 660.15 model choke 
+tehran_cold 2700 613.02 model choke 
+tehran_cold 2550 551.85 model choke 
+tehran_cold 3150 722.4 model choke 

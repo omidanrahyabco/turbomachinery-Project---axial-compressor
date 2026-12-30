@@ -1,0 +1,14 @@
+EXPORT:
+  Export Type = Generic
+  Export File = C:/Users/Melika/Desktop/comp X/Run37/flow20.csv
+  Location List = Rotor37
+  Variable List = Pressure, Mach Number, Velocity u, Velocity v, Velocity w
+  Export Geometry = On
+  Export Connectivity = Off
+  Export Node Numbers = Off
+  Export Variable Type = Current
+  Overwrite = On
+  Separator = ","
+  Precision = 8
+END
+>export

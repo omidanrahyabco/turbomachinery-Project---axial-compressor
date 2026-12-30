@@ -1,0 +1,1587 @@
+ This run of the CFX 2024 R2 Solver started at 14:09:05 on 26 Dec 2026
+ by user Melika on MELIKA-PC (intel_xeon64.sse2_winnt) using the
+ command:
+ 
+  "C:\Program Files\ANSYS Inc\v242\CFX\bin\perllib\cfx5solve.pl" -def
+    r125.def -double -par-local -partition 4 -batch
+ 
+ 2024 R2
+ 
+  Point Releases and Patches installed:
+  Ansys, Inc. License Manager 2024 R2
+  Viewer 2024 R2
+  Discovery 2024 R2
+  Core WB Files 2024 R2
+  SpaceClaim 2024 R2
+  Icepak (includes CFD-Post) 2024 R2
+  Ansys Dynamic Reporting 2024 R2
+  CFD-Post only 2024 R2
+  CFX (includes CFD-Post) 2024 R2
+  Chemkin 2024 R2
+  EnSight 2024 R2
+  FENSAP-ICE 2024 R2
+  Fluent (includes CFD-Post) 2024 R2
+  Polyflow (includes CFD-Post) 2024 R2
+  Forte (includes EnSight) 2024 R2
+  ICEM CFD 2024 R2
+  TurboGrid 2024 R2
+  Speos 2024 R2
+  Speos HPC 2024 R2
+  Zemax OpticStudio 2024 R2
+  optiSLang 2024 R2
+  Remote Solve Manager Standalone Services 2024 R2
+  Additive 2024 R2
+  Aqwa 2024 R2
+  Autodyn 2024 R2
+  Customization Files for User Programmable Features 2024 R2
+  LS-DYNA 2024 R2
+  Material Calibration App 2024 R2
+  Mechanical Products 2024 R2
+  Motion 2024 R2
+  Sherlock 2024 R2
+  Sound - SAS 2024 R2
+  ACIS Geometry Interface 2024 R2
+  AutoCAD Geometry Interface 2024 R2
+  Catia, Version 4 Geometry Interface 2024 R2
+  Catia, Version 5 Geometry Interface 2024 R2
+  Catia, Version 6 Geometry Interface 2024 R2
+  Creo Elements/Direct Modeling Geometry Interface 2024 R2
+  Creo Parametric Geometry Interface 2024 R2
+  Inventor Geometry Interface 2024 R2
+  JTOpen Geometry Interface 2024 R2
+  NX Geometry Interface 2024 R2
+  Parasolid Geometry Interface  2024 R2
+  Solid Edge Geometry Interface 2024 R2
+  SOLIDWORKS Geometry Interface 2024 R2
+ 
+ Setting up CFX Solver run ...
+ 
+ 
+ +--------------------------------------------------------------------+
+ |                                                                    |
+ |                    CFX Command Language Upgrade                    |
+ |                                                                    |
+ +--------------------------------------------------------------------+
+ 
+ Added /SIMULATION CONTROL/EXECUTION CONTROL/EXECUTABLE SELECTION/Double
+ Precision = Off.
+ 
+ 
+ +--------------------------------------------------------------------+
+ |                                                                    |
+ |                    CFX Command Language for Run                    |
+ |                                                                    |
+ +--------------------------------------------------------------------+
+ 
+ LIBRARY:
+   MATERIAL: Air Ideal Gas
+     Material Description = Air Ideal Gas (constant Cp)
+     Material Group = Air Data, Calorically Perfect Ideal Gases
+     Option = Pure Substance
+     Thermodynamic State = Gas
+     PROPERTIES:
+       Option = General Material
+       EQUATION OF STATE:
+         Molar Mass = 28.96 [kg kmol^-1]
+         Option = Ideal Gas
+       END
+       SPECIFIC HEAT CAPACITY:
+         Option = Value
+         Specific Heat Capacity = 1.0044E+03 [J kg^-1 K^-1]
+         Specific Heat Type = Constant Pressure
+       END
+       REFERENCE STATE:
+         Option = Specified Point
+         Reference Pressure = 1 [atm]
+         Reference Specific Enthalpy = 0. [J/kg]
+         Reference Specific Entropy = 0. [J/kg/K]
+         Reference Temperature = 25 [C]
+       END
+       DYNAMIC VISCOSITY:
+         Dynamic Viscosity = 1.831E-05 [kg m^-1 s^-1]
+         Option = Value
+       END
+       THERMAL CONDUCTIVITY:
+         Option = Value
+         Thermal Conductivity = 2.61E-2 [W m^-1 K^-1]
+       END
+       ABSORPTION COEFFICIENT:
+         Absorption Coefficient = 0.01 [m^-1]
+         Option = Value
+       END
+       SCATTERING COEFFICIENT:
+         Option = Value
+         Scattering Coefficient = 0.0 [m^-1]
+       END
+       REFRACTIVE INDEX:
+         Option = Value
+         Refractive Index = 1.0 [m m^-1]
+       END
+     END
+   END
+ END
+ FLOW: Flow Analysis 1
+   SOLUTION UNITS:
+     Angle Units = [rad]
+     Length Units = [m]
+     Mass Units = [kg]
+     Solid Angle Units = [sr]
+     Temperature Units = [K]
+     Time Units = [s]
+   END
+   ANALYSIS TYPE:
+     Option = Steady State
+     EXTERNAL SOLVER COUPLING:
+       Option = None
+     END
+   END
+   DOMAIN: Rotor37
+     Coord Frame = Coord 0
+     Domain Type = Fluid
+     Location = FLUID
+     BOUNDARY: BLADE
+       Boundary Type = WALL
+       Frame Type = Rotating
+       Location = BLADE
+       BOUNDARY CONDITIONS:
+         HEAT TRANSFER:
+           Option = Adiabatic
+         END
+         MASS AND MOMENTUM:
+           Option = No Slip Wall
+         END
+         WALL ROUGHNESS:
+           Option = Smooth Wall
+         END
+       END
+     END
+     BOUNDARY: HUB
+       Boundary Type = WALL
+       Frame Type = Rotating
+       Location = HUB
+       BOUNDARY CONDITIONS:
+         HEAT TRANSFER:
+           Option = Adiabatic
+         END
+         MASS AND MOMENTUM:
+           Option = No Slip Wall
+         END
+         WALL ROUGHNESS:
+           Option = Smooth Wall
+         END
+       END
+     END
+     BOUNDARY: INLET
+       Boundary Type = INLET
+       Location = INLET
+       BOUNDARY CONDITIONS:
+         FLOW DIRECTION:
+           Option = Cylindrical Components
+           Unit Vector Axial Component = 1.000000
+           Unit Vector Theta Component = -0.000000
+           Unit Vector r Component = 0
+           AXIS DEFINITION:
+             Option = Coordinate Axis
+             Rotation Axis = Coord 0.3
+           END
+         END
+         FLOW REGIME:
+           Option = Subsonic
+         END
+         HEAT TRANSFER:
+           Option = Stationary Frame Total Temperature
+           Stationary Frame Total Temperature = 288.150 [K]
+         END
+         MASS AND MOMENTUM:
+           Option = Stationary Frame Total Pressure
+           Relative Pressure = 101325.00 [Pa]
+         END
+         TURBULENCE:
+           Option = Medium Intensity and Eddy Viscosity Ratio
+         END
+       END
+     END
+     BOUNDARY: OUTLET
+       Boundary Type = OUTLET
+       Location = OUTLET
+       BOUNDARY CONDITIONS:
+         FLOW REGIME:
+           Option = Subsonic
+         END
+         MASS AND MOMENTUM:
+           Option = Average Static Pressure
+           Pressure Profile Blend = 0.05
+           Relative Pressure = 125000.00 [Pa]
+         END
+         PRESSURE AVERAGING:
+           Option = Average Over Whole Outlet
+         END
+       END
+     END
+     BOUNDARY: Periodic Side 1
+       Boundary Type = INTERFACE
+       Location = PER1
+       BOUNDARY CONDITIONS:
+         HEAT TRANSFER:
+           Option = Conservative Interface Flux
+         END
+         MASS AND MOMENTUM:
+           Option = Conservative Interface Flux
+         END
+         TURBULENCE:
+           Option = Conservative Interface Flux
+         END
+       END
+     END
+     BOUNDARY: Periodic Side 2
+       Boundary Type = INTERFACE
+       Location = PER2
+       BOUNDARY CONDITIONS:
+         HEAT TRANSFER:
+           Option = Conservative Interface Flux
+         END
+         MASS AND MOMENTUM:
+           Option = Conservative Interface Flux
+         END
+         TURBULENCE:
+           Option = Conservative Interface Flux
+         END
+       END
+     END
+     BOUNDARY: SHROUD
+       Boundary Type = WALL
+       Frame Type = Rotating
+       Location = SHROUD
+       BOUNDARY CONDITIONS:
+         HEAT TRANSFER:
+           Option = Adiabatic
+         END
+         MASS AND MOMENTUM:
+           Option = No Slip Wall
+           WALL VELOCITY:
+             Option = Counter Rotating Wall
+           END
+         END
+         WALL ROUGHNESS:
+           Option = Smooth Wall
+         END
+       END
+     END
+     DOMAIN MODELS:
+       BUOYANCY MODEL:
+         Option = Non Buoyant
+       END
+       DOMAIN MOTION:
+         Angular Velocity = -1799.9965 [radian s^-1]
+         Option = Rotating
+         AXIS DEFINITION:
+           Option = Coordinate Axis
+           Rotation Axis = Coord 0.3
+         END
+       END
+       MESH DEFORMATION:
+         Option = None
+       END
+       REFERENCE PRESSURE:
+         Reference Pressure = 0 [Pa]
+       END
+     END
+     FLUID DEFINITION: Fluid 1
+       Material = Air Ideal Gas
+       Option = Material Library
+       MORPHOLOGY:
+         Option = Continuous Fluid
+       END
+     END
+     FLUID MODELS:
+       COMBUSTION MODEL:
+         Option = None
+       END
+       HEAT TRANSFER MODEL:
+         Include Viscous Work Term = On
+         Option = Total Energy
+       END
+       THERMAL RADIATION MODEL:
+         Option = None
+       END
+       TURBULENCE MODEL:
+         Option = SST
+       END
+       TURBULENT WALL FUNCTIONS:
+         High Speed Model = On
+         Option = Automatic
+       END
+     END
+   END
+   DOMAIN INTERFACE: Periodic
+     Boundary List1 = Periodic Side 1
+     Boundary List2 = Periodic Side 2
+     Interface Type = Fluid Fluid
+     INTERFACE MODELS:
+       Option = Rotational Periodicity
+       AXIS DEFINITION:
+         Option = Coordinate Axis
+         Rotation Axis = Coord 0.3
+       END
+     END
+     MESH CONNECTION:
+       Option = GGI
+     END
+   END
+   INITIALISATION:
+     Frame Type = Stationary
+     Option = Automatic
+     INITIAL CONDITIONS:
+       Velocity Type = Cartesian
+       CARTESIAN VELOCITY COMPONENTS:
+         Option = Automatic
+       END
+       STATIC PRESSURE:
+         Option = Automatic
+       END
+       TEMPERATURE:
+         Option = Automatic
+       END
+       TURBULENCE INITIAL CONDITIONS:
+         Option = Medium Intensity and Eddy Viscosity Ratio
+       END
+     END
+   END
+   OUTPUT CONTROL:
+     RESULTS:
+       File Compression Level = Default
+       Option = Standard
+     END
+   END
+   SOLVER CONTROL:
+     Turbulence Numerics = High Resolution
+     ADVECTION SCHEME:
+       Option = High Resolution
+     END
+     CONVERGENCE CONTROL:
+       Length Scale Option = Conservative
+       Maximum Number of Iterations = 300
+       Minimum Number of Iterations = 1
+       Timescale Control = Auto Timescale
+       Timescale Factor = 1.0
+     END
+     CONVERGENCE CRITERIA:
+       Residual Target = 1.E-5
+       Residual Type = RMS
+     END
+     DYNAMIC MODEL CONTROL:
+       Global Dynamic Model Control = On
+     END
+     INTERRUPT CONTROL:
+       Option = Any Interrupt
+       CONVERGENCE CONDITIONS:
+         Option = Default Conditions
+       END
+     END
+   END
+ END
+ COMMAND FILE:
+   Version = 24.2
+   Results Version = 24.2
+ END
+ SIMULATION CONTROL:
+   EXECUTION CONTROL:
+     EXECUTABLE SELECTION:
+       Double Precision = Yes
+     END
+     PARALLEL HOST LIBRARY:
+       HOST DEFINITION: melikapc
+         Remote Host Name = MELIKA-PC
+         Host Architecture String = winnt-amd64
+         Installation Root = C:\Program Files\ANSYS Inc\v%v\CFX
+       END
+     END
+     PARTITIONER STEP CONTROL:
+       Option = Spatial Partitioning
+       PARTITIONING TYPE:
+         Option = MeTiS
+         MeTiS Type = k-way
+         Partition Size Rule = Automatic
+         Partition Weight Factors = 0.25000, 0.25000, 0.25000, 0.25000
+       END
+       SPATIAL PARTITIONING:
+         Option = Automatic
+       END
+     END
+     RUN DEFINITION:
+       Solver Input File = C:/Users/Melika/Desktop/comp X/Run37/r125.def
+       Run Mode = Full
+       Solver Results File = C:\Users\Melika\Desktop\comp X\Run37\r125_001.res
+     END
+     SOLVER STEP CONTROL:
+       PARALLEL ENVIRONMENT:
+         Start Method = Intel MPI Local Parallel
+         Maximum Number of Processes = 4
+         Parallel Host List = melikapc*4
+       END
+     END
+   END
+ END
+ 
+ 
+ +--------------------------------------------------------------------+
+ |                                                                    |
+ |                            Partitioning                            |
+ |                                                                    |
+ +--------------------------------------------------------------------+
+ 
+
+
+
+ +--------------------------------------------------------------------+
+ |                                                                    |
+ |                     ANSYS(R) CFX(R) Partitioner                    |
+ |                                                                    |
+ | 2024 R2                                                            |
+ | Build 24.2 2024-05-13T11:42:54.771873                              |
+ | Mon May 13 12:23:24 PDT 2024                                       |
+ |                                                                    |
+ |                        Executable Attributes                       |
+ |                                                                    |
+ |           double-64bit-int32-archfort-optimised-std-lcomp          |
+ |                                                                    |
+ | (C) 1996-2024 ANSYS, Inc.                                          |
+ |                                                                    |
+ | All rights reserved. Unauthorized use, distribution or duplication |
+ | is prohibited. This product is subject to U.S. laws governing      |
+ | export and re-export. For full Legal Notice, see documentation.    |
+ +--------------------------------------------------------------------+
+
+
+
+
+ +--------------------------------------------------------------------+
+ |                  Job Information at Start of Run                   |
+ +--------------------------------------------------------------------+
+
+ Run mode:       partitioning run
+
+ Host computer:  MELIKA-PC (PID:14000)
+
+ Job started:    Sat Dec 26 14:09:08 2026
+
+ +--------------------------------------------------------------------+
+ |                        License Information                         |
+ +--------------------------------------------------------------------+
+ 
+ License Cap:    ANSYS CFD Solver
+ License ID:     Melika-PC_PESG_local-Melika-30452-000004
+ 
+ License Cap:    ANSYS HPC Parallel
+ License ID:     Melika-PC_PESG_local-Melika-30452-000012
+
+
+ +--------------------------------------------------------------------+
+ |         Initial Memory Allocation  (Actual usage may vary)         |
+ +--------------------------------------------------------------------+
+
+           | Real       | Integer    | Character | Logical  | Double
+ ----------+------------+------------+-----------+----------+----------
+ Mwords    |       3.88 |      38.65 |      9.00 |     0.12 |     0.00
+ Mbytes    |      29.63 |     147.42 |      8.58 |     0.46 |     0.00
+ ----------+------------+------------+-----------+----------+----------
+
+
+ +--------------------------------------------------------------------+
+ |            Host Memory Information (Mbytes): Partitioner           |
+ +--------------------------------------------------------------------+
+ |          Host           |     System     |   Allocated    |   %    |
+ +-------------------------+----------------+----------------+--------+
+ | MELIKA-PC               |     16125.42   |       186.10   |   1.15 |
+ +-------------------------+----------------+----------------+--------+
+
+ +--------------------------------------------------------------------+
+ | The MeTiS partitioning method allocates additional memory.         |
+ | Total memory usage will therefore exceed the values shown above.   |
+ +--------------------------------------------------------------------+
+
+ +--------------------------------------------------------------------+
+ |                      Topology Simplification                       |
+ +--------------------------------------------------------------------+
+
+ +--------------------------------------------------------------------+
+ |                       ****** Warning ******                        |
+ |                                                                    |
+ | Topology simplification is activated with the following            |
+ | restrictions:                                                      |
+ |                                                                    |
+ | - Mesh regions referenced only within User Fortran and NOT         |
+ |   in the command file will cause the solver to stop.               |
+ | - The solver will stop during any "Edit Run in Progress" step      |
+ |   if new 2D regions are referenced.                                |
+ +--------------------------------------------------------------------+
+
+ +--------------------------------------------------------------------+
+ |                          Mesh Statistics                           |
+ +--------------------------------------------------------------------+
+
+ Domain Name : Rotor37
+
+     Total Number of Nodes                                =      424646
+
+     Total Number of Elements                             =     1653199
+         Total Number of Tetrahedrons                     =     1283798
+         Total Number of Prisms                           =      368128
+         Total Number of Pyramids                         =        1273
+
+     Total Number of Faces                                =      101779
+
+ Domain Interface Name : Periodic
+
+     Discretization type                                  =         GGI
+     Intersection type                                    =      Direct
+     Non-overlap area fraction on side 1                  =    1.81E-05
+     Non-overlap area fraction on side 2                  =    2.46E-05
+
+ +--------------------------------------------------------------------+
+ |                     Vertex Based Partitioning                      |
+ +--------------------------------------------------------------------+
+
+ Partitioning of domain: Rotor37
+
+ - Partitioning tool:       MeTiS multilevel k-way algorithm
+ - Number of partitions:             4
+ - Number of graph-nodes:       424646
+ - Number of graph-edges:      4702818
+
+ +--------------------------------------------------------------------+
+ |                 Iso-Partition Connection Statistics                |
+ +--------------------------------------------------------------------+
+ | Domains in Group          |        |           Vertices            |
+ |                           | Smooth +---------+----------+----------+
+ |                           | Sweeps |  Moves  |   <25%   |   <50%   |
+ +---------------------------+--------+---------+----------+----------+
+ | Rotor37                   |     4  |      20 |       0  |      50  |
+ +---------------------------+--------+---------+----------+----------+
+
+ +--------------------------------------------------------------------+
+ |                      Partitioning Information                      |
+ +--------------------------------------------------------------------+
+
+ Partitioning information for domain: Rotor37
+
+        +------------------+------------------------+-----------------+
+        |     Elements     |        Vertices        |     Faces       |
+ +------+------------------+------------------------+-----------------+
+ | Part |   Number     %   |   Number     %   %Ovlp |  Number     %   |
+ +------+------------------+------------------------+-----------------+
+ | Full |   1653199        |    424646              |   101779        |
+ +------+------------------+------------------------+-----------------+
+ |    1 |    407674   24.3 |    106360   24.3   3.1 |    26199   25.2 |
+ |    2 |    402595   24.0 |    108253   24.7   4.9 |    26042   25.0 |
+ |    3 |    426803   25.4 |    111017   25.4   1.8 |    26373   25.3 |
+ |    4 |    440327   26.3 |    111772   25.6   2.0 |    25519   24.5 |
+ +------+------------------+------------------------+-----------------+
+ | Min  |    402595   24.0 |    106360   24.3   1.8 |    25519   24.5 |
+ |(part)|           (    2)|           (    1     3)|          (    4)|
+ +------+------------------+------------------------+-----------------+
+ | Max  |    440327   26.3 |    111772   25.6   4.9 |    26373   25.3 |
+ |(part)|           (    4)|           (    4     2)|          (    3)|
+ +------+------------------+------------------------+-----------------+
+ | Ave  |    419350   25.0 |    109351   25.0   2.9 |    26033   25.0 |
+ +------+------------------+------------------------+-----------------+
+ | Sum  |   1677399  100.0 |    437402  100.0       |   104133  100.0 |
+ +------+------------------+------------------------+-----------------+
+
+
+ +--------------------------------------------------------------------+
+ |            Host Memory Information (Mbytes): Partitioner           |
+ +--------------------------------------------------------------------+
+ |          Host           |     System     |      Peak      |   %    |
+ +-------------------------+----------------+----------------+--------+
+ | MELIKA-PC               |     16125.42   |       310.74   |   1.93 |
+ +-------------------------+----------------+----------------+--------+
+
+ +--------------------------------------------------------------------+
+ |                CPU Time Requirements of Partitioner                |
+ +--------------------------------------------------------------------+
+ 
+ GGI Intersection               5.50E-02    1.2 %
+ Preparations                   1.16E+00   25.5 %
+ Low-level Mesh Partitioning    2.68E-01    5.9 %
+ File Reading                   5.14E-01   11.3 %
+ Partition Smoothing            1.18E+00   26.0 %
+ Topology - Domain Interface    5.00E-03    0.1 %
+ Topology - Global              2.20E-02    0.5 %
+ Topology - Element/Face/Patch  6.20E-02    1.4 %
+ Topology - Vertex              1.70E-02    0.4 %
+ Data Compression               8.00E-03    0.2 %
+ Variable Updates               1.00E-03    0.0 %
+ File Writing                   2.77E-01    6.1 %
+ Miscellaneous                  9.68E-01   21.4 %
+                                --------
+ Total                          4.53E+00
+
+ +--------------------------------------------------------------------+
+ |                   Job Information at End of Run                    |
+ +--------------------------------------------------------------------+
+
+ Host computer:  MELIKA-PC (PID:14000)
+
+ Job finished:   Sat Dec 26 14:09:12 2026
+
+ Total wall clock time: 4.025E+00 seconds
+             or: (          0:         0:         0:     4.025 )
+                 (       Days:     Hours:   Minutes:   Seconds )
+
+ 
+ +--------------------------------------------------------------------+
+ |                                                                    |
+ |                               Solver                               |
+ |                                                                    |
+ +--------------------------------------------------------------------+
+ 
+
+
+
+ +--------------------------------------------------------------------+
+ |                                                                    |
+ |                       ANSYS(R) CFX(R) Solver                       |
+ |                                                                    |
+ | 2024 R2                                                            |
+ | Build 24.2 2024-05-13T11:42:54.771873                              |
+ | Mon May 13 12:23:24 PDT 2024                                       |
+ |                                                                    |
+ |                        Executable Attributes                       |
+ |                                                                    |
+ |           double-64bit-int32-archfort-optimised-std-lcomp          |
+ |                                                                    |
+ | (C) 1996-2024 ANSYS, Inc.                                          |
+ |                                                                    |
+ | All rights reserved. Unauthorized use, distribution or duplication |
+ | is prohibited. This product is subject to U.S. laws governing      |
+ | export and re-export. For full Legal Notice, see documentation.    |
+ +--------------------------------------------------------------------+
+
+
+
+
+ +--------------------------------------------------------------------+
+ |                  Job Information at Start of Run                   |
+ +--------------------------------------------------------------------+
+
+ Run mode:       parallel run (Intel(R) MPI Library 2021.8)
+
+ Job started:    Sat Dec 26 14:09:16 2026
+
+ +--------------------------------------------------------------------+
+ |                        License Information                         |
+ +--------------------------------------------------------------------+
+ 
+ License Cap:    ANSYS CFD Solver
+ License ID:     Melika-PC_PESG_local-Melika-30452-000053
+ 
+ License Cap:    ANSYS HPC Parallel
+ License ID:     Melika-PC_PESG_local-Melika-30452-000056
+
+
+ +--------------------------------------------------------------------+
+ |         Initial Memory Allocation  (Actual usage may vary)         |
+ +--------------------------------------------------------------------+
+
+ Allocated storage in:    Mwords
+                          Mbytes
+
+ Process   | Real       | Integer    | Character | Logical  | Double
+ ----------+------------+------------+-----------+----------+----------
+   Minimum |      47.29 |      16.41 |      9.45 |     0.12 |     0.01
+  (     1) |     360.77 |      62.59 |      9.01 |     0.46 |     0.06
+ ----------+------------+------------+-----------+----------+----------
+   Maximum |      50.27 |      17.32 |      9.45 |     0.12 |     0.01
+  (     3) |     383.53 |      66.07 |      9.01 |     0.46 |     0.06
+ ----------+------------+------------+-----------+----------+----------
+   Average |      48.83 |      16.89 |      9.45 |     0.12 |     0.01
+           |     372.51 |      64.45 |      9.01 |     0.46 |     0.06
+ ----------+------------+------------+-----------+----------+----------
+     Total |     195.30 |      67.58 |     37.79 |     0.48 |     0.03
+           |    1490.02 |     257.78 |     36.04 |     1.83 |     0.24
+ ----------+------------+------------+-----------+----------+----------
+
+
+ +--------------------------------------------------------------------+
+ |            Host Memory Information (Mbytes): Solver                |
+ +--------------------------------------------------------------------+
+ |           Host         | Nproc |   System    |  Allocated  |   %   |
+ +------------------------+-------+-------------+-------------+-------+
+ | MELIKA-PC              |    4  |    16125.42 |     1785.92 | 11.08 |
+ +------------------------+-------+-------------+-------------+-------+
+
+
+ +--------------------------------------------------------------------+
+ |                     ****** Notice ******                           |
+ | The Wall Heat Transfer Coefficient written to the results file for |
+ | any turbulent phase with heat transfer is based on the turbulent   |
+ | wall function coefficient. It is consistent with the Wall Heat Flux|
+ | the wall temperature, and the Wall Adjacent Temperature            |
+ | (near-wall temperature).  If you would like it to be based on a    |
+ | user-specified bulk temperature instead, please set the expert     |
+ | parameter "tbulk for htc = <value>".                               |
+ +--------------------------------------------------------------------+
+
+ +--------------------------------------------------------------------+
+ |                      Topology Simplification                       |
+ +--------------------------------------------------------------------+
+
+ +--------------------------------------------------------------------+
+ |                       ****** Warning ******                        |
+ |                                                                    |
+ | Topology simplification is activated with the following            |
+ | restrictions:                                                      |
+ |                                                                    |
+ | - Mesh regions referenced only within User Fortran and NOT         |
+ |   in the command file will cause the solver to stop.               |
+ | - The solver will stop during any "Edit Run in Progress" step      |
+ |   if new 2D regions are referenced.                                |
+ +--------------------------------------------------------------------+
+
+ +--------------------------------------------------------------------+
+ |                          Mesh Statistics                           |
+ +--------------------------------------------------------------------+
+ | Domain Name          | Orthog. Angle | Exp. Factor  | Aspect Ratio |
+ +----------------------+---------------+--------------+--------------+
+ |                      | Minimum [deg] |   Maximum    |    Maximum   |
+ +----------------------+---------------+--------------+--------------+
+ | Rotor37              |       29.0 ok |        54  ! |        11 OK |
+ +----------------------+---------------+--------------+--------------+
+ |                      |  %!  %ok  %OK | %!  %ok  %OK | %!  %ok  %OK |
+ +----------------------+---------------+--------------+--------------+
+ | Rotor37              |   0    2   98 | <1    6   94 |  0    0  100 |
+ +----------------------+---------------+--------------+--------------+
+
+ Domain Name : Rotor37
+
+     Total Number of Nodes                                =      424646
+
+     Total Number of Elements                             =     1653199
+         Total Number of Tetrahedrons                     =     1283798
+         Total Number of Prisms                           =      368128
+         Total Number of Pyramids                         =        1273
+
+     Total Number of Faces                                =      101779
+
+ Domain Interface Name : Periodic
+
+     Discretization type                                  =         GGI
+     Intersection type                                    = Partitioner
+     Non-overlap area fraction on side 1                  =    1.81E-05
+     Non-overlap area fraction on side 2                  =    2.46E-05
+
+ +--------------------------------------------------------------------+
+ |                     Average Scale Information                      |
+ +--------------------------------------------------------------------+
+
+ Domain Name : Rotor37
+     Global Length                                         = 6.3523E-02
+     Minimum Extent                                        = 8.7157E-02
+     Maximum Extent                                        = 1.1251E-01
+     Density                                               = 1.3722E+00
+     Dynamic Viscosity                                     = 1.8310E-05
+     Velocity                                              = 3.5871E+02
+     Advection Time                                        = 1.7709E-04
+     Reynolds Number                                       = 1.7077E+06
+     Speed of Sound                                        = 3.4035E+02
+     Mach Number                                           = 1.0539E+00
+     Thermal Conductivity                                  = 2.6100E-02
+     Specific Heat Capacity at Constant Pressure           = 1.0044E+03
+     Specific Heat Capacity at Constant Volume             = 7.1730E+02
+     Specific Heat Ratio                                   = 1.4003E+00
+     Prandtl Number                                        = 7.0462E-01
+
+ +--------------------------------------------------------------------+
+ |                Checking for Isolated Fluid Regions                 |
+ +--------------------------------------------------------------------+
+ 
+ No isolated fluid regions were found.
+
+ +--------------------------------------------------------------------+
+ |              The Equations Solved in This Calculation              |
+ +--------------------------------------------------------------------+
+
+ Subsystem : Wall Scale
+
+   Wallscale
+
+ Subsystem : Momentum and Mass
+
+   U-Mom
+   V-Mom
+   W-Mom
+   P-Mass
+
+ Subsystem : Heat Transfer
+
+   H-Energy
+
+ Subsystem : TurbKE and TurbFreq
+
+   K-TurbKE
+   O-TurbFreq
+                   
+ CFD Solver started: Sat Dec 26 14:09:24 2026
+
+
+ +--------------------------------------------------------------------+
+ |                       Convergence History                          |
+ +--------------------------------------------------------------------+
+
+ ======================================================================
+ |                        Timescale Information                       |
+ ----------------------------------------------------------------------
+ |       Equation       |         Type          |      Timescale      |
+ +----------------------+-----------------------+---------------------+
+ | U-Mom                | Auto Timescale        |     5.34519E-05     |
+ | V-Mom                | Auto Timescale        |     5.34519E-05     |
+ | W-Mom                | Auto Timescale        |     5.34519E-05     |
+ | P-Mass               | Auto Timescale        |     5.34519E-05     |
+ +----------------------+-----------------------+---------------------+
+ | H-Energy             | Auto Timescale        |     5.34519E-05     |
+ +----------------------+-----------------------+---------------------+
+ | K-TurbKE             | Auto Timescale        |     5.34519E-05     |
+ | O-TurbFreq           | Auto Timescale        |     5.34519E-05     |
+ +----------------------+-----------------------+---------------------+
+
+ ======================================================================
+ OUTER LOOP ITERATION =    1                    CPU SECONDS = 3.897E+01
+ ----------------------------------------------------------------------
+ |       Equation       | Rate | RMS Res | Max Res |  Linear Solution |
+ +----------------------+------+---------+---------+------------------+
+ | Wallscale            | 0.00 | 4.9E-04 | 1.1E-02 | 28.1  8.7E-02  OK|
+ +----------------------+------+---------+---------+------------------+
+ | U-Mom                | 0.00 | 9.3E-03 | 4.5E-01 |       5.2E-03  OK|
+ | V-Mom                | 0.00 | 2.0E-03 | 1.2E-01 |       1.9E-02  OK|
+ | W-Mom                | 0.00 | 1.0E-02 | 3.8E-01 |       8.4E-03  OK|
+ | P-Mass               | 0.00 | 5.5E-02 | 3.8E-01 |  9.5  1.6E-02  OK|
+ +----------------------+------+---------+---------+------------------+
+ | H-Energy             | 0.00 | 1.8E-02 | 8.4E-01 |  5.6  1.0E-02  OK|
+ +----------------------+------+---------+---------+------------------+
+ | K-TurbKE             | 0.00 | 1.2E-01 | 1.0E+00 |  5.6  1.1E-04  OK|
+ | O-TurbFreq           | 0.00 | 3.1E-02 | 9.4E-01 |  7.0  3.4E-05  OK|
+ +----------------------+------+---------+---------+------------------+
+
+ ======================================================================
+ OUTER LOOP ITERATION =    2                    CPU SECONDS = 1.396E+02
+ ----------------------------------------------------------------------
+ |       Equation       | Rate | RMS Res | Max Res |  Linear Solution |
+ +----------------------+------+---------+---------+------------------+
+ | Wallscale            | 1.23 | 6.0E-04 | 4.2E-02 | 10.0  8.7E-02  OK|
+ +----------------------+------+---------+---------+------------------+
+ | U-Mom                | 1.43 | 1.3E-02 | 7.6E-02 |       6.6E-02  OK|
+ | V-Mom                | 1.45 | 2.9E-03 | 4.8E-02 |       1.8E-01  ok|
+ | W-Mom                | 2.81 | 2.9E-02 | 2.4E+00 |       5.5E-02  OK|
+ | P-Mass               | 0.80 | 4.4E-02 | 4.8E-01 |  5.2  6.3E-02  OK|
+ +--------------------------------------------------------------------+
+ |                     ****** Notice ******                           |
+ |  A wall has been placed at portion(s) of an INLET                  |
+ |  boundary condition (at  42.6% of the faces,  41.9% of the area)   |
+ |  to prevent fluid from flowing out of the domain.                  |
+ |  The boundary condition name is: INLET.                            |
+ |  The fluid name is: Fluid 1.                                       |
+ |  If this situation persists, consider switching                    |
+ |  to an Opening type boundary condition instead.                    |
+ +--------------------------------------------------------------------+
+ +----------------------+------+---------+---------+------------------+
+ | H-Energy             | 0.25 | 4.5E-03 | 2.6E-01 |  5.6  1.2E-02  OK|
+ +----------------------+------+---------+---------+------------------+
+ | K-TurbKE             | 0.16 | 1.9E-02 | 5.3E-01 |  5.6  5.3E-04  OK|
+ | O-TurbFreq           | 0.29 | 9.2E-03 | 2.4E-01 |  7.1  1.1E-04  OK|
+ +----------------------+------+---------+---------+------------------+
+
+ ======================================================================
+ OUTER LOOP ITERATION =    3                    CPU SECONDS = 2.197E+02
+ ----------------------------------------------------------------------
+ |       Equation       | Rate | RMS Res | Max Res |  Linear Solution |
+ +----------------------+------+---------+---------+------------------+
+ | Wallscale            | 0.44 | 2.6E-04 | 2.0E-02 | 14.6  8.0E-02  OK|
+ +----------------------+------+---------+---------+------------------+
+ | U-Mom                | 1.50 | 2.0E-02 | 1.9E-01 |       5.2E-02  OK|
+ | V-Mom                | 1.48 | 4.3E-03 | 2.4E-01 |       9.1E-02  OK|
+ | W-Mom                | 1.21 | 3.6E-02 | 5.3E+00 |       3.6E-02  OK|
+ | P-Mass               | 0.35 | 1.5E-02 | 2.3E-01 |  5.2  5.0E-02  OK|
+ +--------------------------------------------------------------------+
+ |                     ****** Notice ******                           |
+ |  A wall has been placed at portion(s) of an INLET                  |
+ |  boundary condition (at  78.2% of the faces,  77.7% of the area)   |
+ |  to prevent fluid from flowing out of the domain.                  |
+ |  The boundary condition name is: INLET.                            |
+ |  The fluid name is: Fluid 1.                                       |
+ |  If this situation persists, consider switching                    |
+ |  to an Opening type boundary condition instead.                    |
+ +--------------------------------------------------------------------+
+ +----------------------+------+---------+---------+------------------+
+ | H-Energy             | 1.26 | 5.7E-03 | 5.2E-01 |  5.6  7.5E-03  OK|
+ +----------------------+------+---------+---------+------------------+
+ | K-TurbKE             | 0.78 | 1.5E-02 | 3.3E-01 |  5.6  3.2E-03  OK|
+ | O-TurbFreq           | 0.68 | 6.3E-03 | 1.7E-01 |  7.1  2.7E-04  OK|
+ +----------------------+------+---------+---------+------------------+
+
+ ======================================================================
+ OUTER LOOP ITERATION =    4                    CPU SECONDS = 3.027E+02
+ ----------------------------------------------------------------------
+ |       Equation       | Rate | RMS Res | Max Res |  Linear Solution |
+ +----------------------+------+---------+---------+------------------+
+ | Wallscale            | 0.52 | 1.4E-04 | 1.1E-02 | 14.6  8.1E-02  OK|
+ +----------------------+------+---------+---------+------------------+
+ | U-Mom                | 1.38 | 2.8E-02 | 2.6E-01 |       4.4E-02  OK|
+ | V-Mom                | 1.16 | 5.0E-03 | 2.4E-01 |       6.4E-02  OK|
+ | W-Mom                | 0.81 | 2.9E-02 | 1.2E+00 |       3.8E-02  OK|
+ | P-Mass               | 0.52 | 8.0E-03 | 1.2E-01 |  5.2  8.3E-02  OK|
+ +--------------------------------------------------------------------+
+ |                     ****** Notice ******                           |
+ |  A wall has been placed at portion(s) of an INLET                  |
+ |  boundary condition (at  89.5% of the faces,  88.3% of the area)   |
+ |  to prevent fluid from flowing out of the domain.                  |
+ |  The boundary condition name is: INLET.                            |
+ |  The fluid name is: Fluid 1.                                       |
+ |  If this situation persists, consider switching                    |
+ |  to an Opening type boundary condition instead.                    |
+ +--------------------------------------------------------------------+
+ +----------------------+------+---------+---------+------------------+
+ | H-Energy             | 0.66 | 3.7E-03 | 4.6E-01 |  5.6  1.0E-02  OK|
+ +----------------------+------+---------+---------+------------------+
+ | K-TurbKE             | 0.70 | 1.0E-02 | 2.9E-01 |  5.6  8.2E-03  OK|
+ | O-TurbFreq           | 0.72 | 4.5E-03 | 6.8E-02 |  7.1  5.4E-04  OK|
+ +----------------------+------+---------+---------+------------------+
+
+ ======================================================================
+ OUTER LOOP ITERATION =    5                    CPU SECONDS = 3.887E+02
+ ----------------------------------------------------------------------
+ |       Equation       | Rate | RMS Res | Max Res |  Linear Solution |
+ +----------------------+------+---------+---------+------------------+
+ | Wallscale            | 0.47 | 6.3E-05 | 5.2E-03 | 14.6  8.9E-02  OK|
+ +----------------------+------+---------+---------+------------------+
+ | U-Mom                | 1.14 | 3.1E-02 | 3.0E-01 |       1.1E-02  OK|
+ | V-Mom                | 1.06 | 5.3E-03 | 2.3E-01 |       1.4E-02  OK|
+ | W-Mom                | 1.11 | 3.2E-02 | 7.8E-01 |       8.7E-03  OK|
+ | P-Mass               | 0.91 | 7.3E-03 | 1.1E-01 |  9.5  3.3E-02  OK|
+ +--------------------------------------------------------------------+
+ |                     ****** Notice ******                           |
+ |  A wall has been placed at portion(s) of an INLET                  |
+ |  boundary condition (at  92.5% of the faces,  91.3% of the area)   |
+ |  to prevent fluid from flowing out of the domain.                  |
+ |  The boundary condition name is: INLET.                            |
+ |  The fluid name is: Fluid 1.                                       |
+ |  If this situation persists, consider switching                    |
+ |  to an Opening type boundary condition instead.                    |
+ +--------------------------------------------------------------------+
+ +----------------------+------+---------+---------+------------------+
+ | H-Energy             | 0.71 | 2.6E-03 | 1.7E-01 |  5.6  1.0E-02  OK|
+ +----------------------+------+---------+---------+------------------+
+ | K-TurbKE             | 1.25 | 1.3E-02 | 3.0E-01 |  5.6  1.2E-02  OK|
+ | O-TurbFreq           | 1.10 | 4.9E-03 | 8.4E-02 |  7.1  8.9E-04  OK|
+ +----------------------+------+---------+---------+------------------+
+
+ ======================================================================
+ |                        Timescale Information                       |
+ ----------------------------------------------------------------------
+ |       Equation       |         Type          |      Timescale      |
+ +----------------------+-----------------------+---------------------+
+ | U-Mom                | Auto Timescale        |     5.55557E-05     |
+ | V-Mom                | Auto Timescale        |     5.55557E-05     |
+ | W-Mom                | Auto Timescale        |     5.55557E-05     |
+ | P-Mass               | Auto Timescale        |     5.55557E-05     |
+ +----------------------+-----------------------+---------------------+
+ | H-Energy             | Auto Timescale        |     5.55557E-05     |
+ +----------------------+-----------------------+---------------------+
+ | K-TurbKE             | Auto Timescale        |     5.55557E-05     |
+ | O-TurbFreq           | Auto Timescale        |     5.55557E-05     |
+ +----------------------+-----------------------+---------------------+
+
+ ======================================================================
+ OUTER LOOP ITERATION =    6                    CPU SECONDS = 4.821E+02
+ ----------------------------------------------------------------------
+ |       Equation       | Rate | RMS Res | Max Res |  Linear Solution |
+ +----------------------+------+---------+---------+------------------+
+ | Wallscale            | 0.48 | 3.0E-05 | 2.5E-03 | 14.6  9.6E-02  OK|
+ +----------------------+------+---------+---------+------------------+
+ | U-Mom                | 1.12 | 3.5E-02 | 3.5E-01 |       1.1E-02  OK|
+ | V-Mom                | 1.08 | 5.7E-03 | 1.5E-01 |       1.6E-02  OK|
+ | W-Mom                | 1.14 | 3.6E-02 | 5.6E-01 |       9.1E-03  OK|
+ | P-Mass               | 0.93 | 6.8E-03 | 9.9E-02 |  9.5  5.2E-02  OK|
+ +--------------------------------------------------------------------+
+ |                     ****** Notice ******                           |
+ |  A wall has been placed at portion(s) of an INLET                  |
+ |  boundary condition (at  92.0% of the faces,  90.9% of the area)   |
+ |  to prevent fluid from flowing out of the domain.                  |
+ |  The boundary condition name is: INLET.                            |
+ |  The fluid name is: Fluid 1.                                       |
+ |  If this situation persists, consider switching                    |
+ |  to an Opening type boundary condition instead.                    |
+ +--------------------------------------------------------------------+
+ +----------------------+------+---------+---------+------------------+
+ | H-Energy             | 0.85 | 2.3E-03 | 1.1E-01 |  5.6  8.6E-03  OK|
+ +----------------------+------+---------+---------+------------------+
+ | K-TurbKE             | 1.55 | 2.0E-02 | 4.5E-01 |  5.6  7.8E-03  OK|
+ | O-TurbFreq           | 0.86 | 4.2E-03 | 1.1E-01 |  7.1  1.2E-03  OK|
+ +----------------------+------+---------+---------+------------------+
+
+ ======================================================================
+ OUTER LOOP ITERATION =    7                    CPU SECONDS = 5.670E+02
+ ----------------------------------------------------------------------
+ |       Equation       | Rate | RMS Res | Max Res |  Linear Solution |
+ +----------------------+------+---------+---------+------------------+
+ | Wallscale            | 0.49 | 1.5E-05 | 1.2E-03 | 19.1  7.0E-02  OK|
+ +----------------------+------+---------+---------+------------------+
+ | U-Mom                | 1.09 | 3.8E-02 | 3.8E-01 |       1.1E-02  OK|
+ | V-Mom                | 1.07 | 6.1E-03 | 1.6E-01 |       1.4E-02  OK|
+ | W-Mom                | 1.06 | 3.9E-02 | 3.3E-01 |       8.4E-03  OK|
+ | P-Mass               | 0.94 | 6.4E-03 | 1.0E-01 |  9.5  6.5E-02  OK|
+ +--------------------------------------------------------------------+
+ |                     ****** Notice ******                           |
+ |  A wall has been placed at portion(s) of an INLET                  |
+ |  boundary condition (at  85.4% of the faces,  84.2% of the area)   |
+ |  to prevent fluid from flowing out of the domain.                  |
+ |  The boundary condition name is: INLET.                            |
+ |  The fluid name is: Fluid 1.                                       |
+ |  If this situation persists, consider switching                    |
+ |  to an Opening type boundary condition instead.                    |
+ +--------------------------------------------------------------------+
+ +----------------------+------+---------+---------+------------------+
+ | H-Energy             | 0.90 | 2.0E-03 | 6.0E-02 |  5.6  6.4E-03  OK|
+ +----------------------+------+---------+---------+------------------+
+ | K-TurbKE             | 1.13 | 2.3E-02 | 4.4E-01 |  5.6  4.3E-03  OK|
+ | O-TurbFreq           | 1.14 | 4.8E-03 | 9.4E-02 |  7.1  1.4E-03  OK|
+ +----------------------+------+---------+---------+------------------+
+
+ ======================================================================
+ OUTER LOOP ITERATION =    8                    CPU SECONDS = 6.500E+02
+ ----------------------------------------------------------------------
+ |       Equation       | Rate | RMS Res | Max Res |  Linear Solution |
+ +----------------------+------+---------+---------+------------------+
+ | Wallscale            | 0.50 | 7.5E-06 | 5.8E-04 | 14.6  9.3E-02  OK|
+ +----------------------+------+---------+---------+------------------+
+ | U-Mom                | 0.90 | 3.4E-02 | 3.4E-01 |       1.1E-02  OK|
+ | V-Mom                | 0.89 | 5.5E-03 | 1.3E-01 |       1.2E-02  OK|
+ | W-Mom                | 0.87 | 3.4E-02 | 4.9E-01 |       6.8E-03  OK|
+ | P-Mass               | 0.91 | 5.8E-03 | 9.0E-02 |  9.5  6.4E-02  OK|
+ +--------------------------------------------------------------------+
+ |                     ****** Notice ******                           |
+ |  A wall has been placed at portion(s) of an INLET                  |
+ |  boundary condition (at  78.9% of the faces,  78.3% of the area)   |
+ |  to prevent fluid from flowing out of the domain.                  |
+ |  The boundary condition name is: INLET.                            |
+ |  The fluid name is: Fluid 1.                                       |
+ |  If this situation persists, consider switching                    |
+ |  to an Opening type boundary condition instead.                    |
+ +--------------------------------------------------------------------+
+ +--------------------------------------------------------------------+
+ |                     ****** Notice ******                           |
+ |  A wall has been placed at portion(s) of an OUTLET                 |
+ |  boundary condition (at  26.0% of the faces,  26.0% of the area)   |
+ |  to prevent fluid from flowing into the domain.                    |
+ |  The boundary condition name is: OUTLET.                           |
+ |  The fluid name is: Fluid 1.                                       |
+ |  If this situation persists, consider switching                    |
+ |  to an Opening type boundary condition instead.                    |
+ +--------------------------------------------------------------------+
+ +----------------------+------+---------+---------+------------------+
+ | H-Energy             | 1.01 | 2.0E-03 | 9.4E-02 |  5.6  4.2E-03  OK|
+ +----------------------+------+---------+---------+------------------+
+ | K-TurbKE             | 0.72 | 1.7E-02 | 5.5E-01 |  5.6  2.0E-03  OK|
+ | O-TurbFreq           | 1.08 | 5.2E-03 | 2.1E-01 |  7.1  8.7E-04  OK|
+ +----------------------+------+---------+---------+------------------+
+
+ ======================================================================
+ OUTER LOOP ITERATION =    9                    CPU SECONDS = 7.306E+02
+ ----------------------------------------------------------------------
+ |       Equation       | Rate | RMS Res | Max Res |  Linear Solution |
+ +----------------------+------+---------+---------+------------------+
+ | U-Mom                | 0.80 | 2.7E-02 | 2.4E-01 |       1.0E-02  OK|
+ | V-Mom                | 0.81 | 4.4E-03 | 1.2E-01 |       1.1E-02  OK|
+ | W-Mom                | 0.82 | 2.8E-02 | 4.3E-01 |       5.6E-03  OK|
+ | P-Mass               | 0.99 | 5.8E-03 | 8.8E-02 |  9.5  4.6E-02  OK|
+ +--------------------------------------------------------------------+
+ |                     ****** Notice ******                           |
+ |  A wall has been placed at portion(s) of an INLET                  |
+ |  boundary condition (at  76.6% of the faces,  76.6% of the area)   |
+ |  to prevent fluid from flowing out of the domain.                  |
+ |  The boundary condition name is: INLET.                            |
+ |  The fluid name is: Fluid 1.                                       |
+ |  If this situation persists, consider switching                    |
+ |  to an Opening type boundary condition instead.                    |
+ +--------------------------------------------------------------------+
+ +--------------------------------------------------------------------+
+ |                     ****** Notice ******                           |
+ |  A wall has been placed at portion(s) of an OUTLET                 |
+ |  boundary condition (at  54.5% of the faces,  52.6% of the area)   |
+ |  to prevent fluid from flowing into the domain.                    |
+ |  The boundary condition name is: OUTLET.                           |
+ |  The fluid name is: Fluid 1.                                       |
+ |  If this situation persists, consider switching                    |
+ |  to an Opening type boundary condition instead.                    |
+ +--------------------------------------------------------------------+
+ +----------------------+------+---------+---------+------------------+
+ | H-Energy             | 1.04 | 2.1E-03 | 9.6E-02 |  5.6  3.6E-03  OK|
+ +----------------------+------+---------+---------+------------------+
+ | K-TurbKE             | 0.86 | 1.4E-02 | 3.0E-01 |  5.6  2.2E-03  OK|
+ | O-TurbFreq           | 0.99 | 5.1E-03 | 2.3E-01 |  7.1  1.3E-03  OK|
+ +----------------------+------+---------+---------+------------------+
+
+ ======================================================================
+ OUTER LOOP ITERATION =   10                    CPU SECONDS = 8.048E+02
+ ----------------------------------------------------------------------
+ |       Equation       | Rate | RMS Res | Max Res |  Linear Solution |
+ +----------------------+------+---------+---------+------------------+
+ | U-Mom                | 0.78 | 2.1E-02 | 1.8E-01 |       1.0E-02  OK|
+ | V-Mom                | 0.93 | 4.1E-03 | 8.0E-02 |       1.2E-02  OK|
+ | W-Mom                | 0.83 | 2.3E-02 | 3.2E-01 |       6.5E-03  OK|
+ | P-Mass               | 0.89 | 5.1E-03 | 7.6E-02 |  9.5  4.2E-02  OK|
+ +--------------------------------------------------------------------+
+ |                     ****** Notice ******                           |
+ |  A wall has been placed at portion(s) of an INLET                  |
+ |  boundary condition (at  78.5% of the faces,  78.5% of the area)   |
+ |  to prevent fluid from flowing out of the domain.                  |
+ |  The boundary condition name is: INLET.                            |
+ |  The fluid name is: Fluid 1.                                       |
+ |  If this situation persists, consider switching                    |
+ |  to an Opening type boundary condition instead.                    |
+ +--------------------------------------------------------------------+
+ +--------------------------------------------------------------------+
+ |                     ****** Notice ******                           |
+ |  A wall has been placed at portion(s) of an OUTLET                 |
+ |  boundary condition (at  78.1% of the faces,  76.8% of the area)   |
+ |  to prevent fluid from flowing into the domain.                    |
+ |  The boundary condition name is: OUTLET.                           |
+ |  The fluid name is: Fluid 1.                                       |
+ |  If this situation persists, consider switching                    |
+ |  to an Opening type boundary condition instead.                    |
+ +--------------------------------------------------------------------+
+ +----------------------+------+---------+---------+------------------+
+ | H-Energy             | 1.04 | 2.2E-03 | 1.0E-01 |  5.6  4.2E-03  OK|
+ +----------------------+------+---------+---------+------------------+
+ | K-TurbKE             | 1.08 | 1.5E-02 | 4.3E-01 |  5.6  2.5E-03  OK|
+ | O-TurbFreq           | 0.79 | 4.1E-03 | 1.1E-01 |  7.1  2.9E-03  OK|
+ +----------------------+------+---------+---------+------------------+
+
+ ======================================================================
+ |                        Timescale Information                       |
+ ----------------------------------------------------------------------
+ |       Equation       |         Type          |      Timescale      |
+ +----------------------+-----------------------+---------------------+
+ | U-Mom                | Auto Timescale        |     5.55557E-05     |
+ | V-Mom                | Auto Timescale        |     5.55557E-05     |
+ | W-Mom                | Auto Timescale        |     5.55557E-05     |
+ | P-Mass               | Auto Timescale        |     5.55557E-05     |
+ +----------------------+-----------------------+---------------------+
+ | H-Energy             | Auto Timescale        |     5.55557E-05     |
+ +----------------------+-----------------------+---------------------+
+ | K-TurbKE             | Auto Timescale        |     5.55557E-05     |
+ | O-TurbFreq           | Auto Timescale        |     5.55557E-05     |
+ +----------------------+-----------------------+---------------------+
+
+ ======================================================================
+ OUTER LOOP ITERATION =   11                    CPU SECONDS = 8.818E+02
+ ----------------------------------------------------------------------
+ |       Equation       | Rate | RMS Res | Max Res |  Linear Solution |
+ +----------------------+------+---------+---------+------------------+
+ | U-Mom                | 1.01 | 2.1E-02 | 2.8E-01 |       9.7E-03  OK|
+ | V-Mom                | 1.07 | 4.4E-03 | 1.1E-01 |       9.1E-03  OK|
+ | W-Mom                | 0.94 | 2.1E-02 | 1.2E+00 |       6.9E-03  OK|
+ | P-Mass               | 0.96 | 4.9E-03 | 7.5E-02 |  9.5  4.1E-02  OK|
+ +--------------------------------------------------------------------+
+ |                     ****** Notice ******                           |
+ |  A wall has been placed at portion(s) of an INLET                  |
+ |  boundary condition (at  85.3% of the faces,  84.4% of the area)   |
+ |  to prevent fluid from flowing out of the domain.                  |
+ |  The boundary condition name is: INLET.                            |
+ |  The fluid name is: Fluid 1.                                       |
+ |  If this situation persists, consider switching                    |
+ |  to an Opening type boundary condition instead.                    |
+ +--------------------------------------------------------------------+
+ +--------------------------------------------------------------------+
+ |                     ****** Notice ******                           |
+ |  A wall has been placed at portion(s) of an OUTLET                 |
+ |  boundary condition (at  96.6% of the faces,  97.0% of the area)   |
+ |  to prevent fluid from flowing into the domain.                    |
+ |  The boundary condition name is: OUTLET.                           |
+ |  The fluid name is: Fluid 1.                                       |
+ |  If this situation persists, consider switching                    |
+ |  to an Opening type boundary condition instead.                    |
+ +--------------------------------------------------------------------+
+ +----------------------+------+---------+---------+------------------+
+ | H-Energy             | 1.03 | 2.3E-03 | 7.7E-02 |  5.6  6.3E-03  OK|
+ +----------------------+------+---------+---------+------------------+
+ | K-TurbKE             | 0.83 | 1.3E-02 | 3.2E-01 |  5.6  3.3E-03  OK|
+ | O-TurbFreq           | 1.11 | 4.5E-03 | 8.5E-02 |  7.1  5.6E-03  OK|
+ +----------------------+------+---------+---------+------------------+
+
+ ======================================================================
+ OUTER LOOP ITERATION =   12                    CPU SECONDS = 9.565E+02
+ ----------------------------------------------------------------------
+ |       Equation       | Rate | RMS Res | Max Res |  Linear Solution |
+ +----------------------+------+---------+---------+------------------+
+ | U-Mom                | 1.10 | 2.4E-02 | 2.7E-01 |       9.7E-03  OK|
+ | V-Mom                | 0.97 | 4.3E-03 | 8.1E-02 |       8.3E-03  OK|
+ | W-Mom                | 0.95 | 2.0E-02 | 2.2E-01 |       9.3E-03  OK|
+ | P-Mass               | 1.07 | 5.3E-03 | 8.6E-02 |  9.5  3.3E-02  OK|
+ +--------------------------------------------------------------------+
+ |                     ****** Notice ******                           |
+ |  A wall has been placed at portion(s) of an INLET                  |
+ |  boundary condition (at  88.5% of the faces,  87.2% of the area)   |
+ |  to prevent fluid from flowing out of the domain.                  |
+ |  The boundary condition name is: INLET.                            |
+ |  The fluid name is: Fluid 1.                                       |
+ |  If this situation persists, consider switching                    |
+ |  to an Opening type boundary condition instead.                    |
+ +--------------------------------------------------------------------+
+ +--------------------------------------------------------------------+
+ |                     ****** Notice ******                           |
+ |  A wall has been placed at portion(s) of an OUTLET                 |
+ |  boundary condition (at 100.0% of the faces, 100.0% of the area)   |
+ |  to prevent fluid from flowing into the domain.                    |
+ |  The boundary condition name is: OUTLET.                           |
+ |  The fluid name is: Fluid 1.                                       |
+ |  If this situation persists, consider switching                    |
+ |  to an Opening type boundary condition instead.                    |
+ +--------------------------------------------------------------------+
+ +----------------------+------+---------+---------+------------------+
+ | H-Energy             | 1.01 | 2.3E-03 | 5.5E-02 |  5.6  8.6E-03  OK|
+ +----------------------+------+---------+---------+------------------+
+ | K-TurbKE             | 0.66 | 8.4E-03 | 1.6E-01 |  5.6  5.5E-03  OK|
+ | O-TurbFreq           | 1.16 | 5.2E-03 | 1.0E-01 |  7.1  9.3E-03  OK|
+ +----------------------+------+---------+---------+------------------+
+
+ ======================================================================
+ OUTER LOOP ITERATION =   13                    CPU SECONDS = 1.030E+03
+ ----------------------------------------------------------------------
+ |       Equation       | Rate | RMS Res | Max Res |  Linear Solution |
+ +----------------------+------+---------+---------+------------------+
+ | U-Mom                | 0.97 | 2.3E-02 | 2.0E-01 |       9.4E-03  OK|
+ | V-Mom                | 1.00 | 4.3E-03 | 9.9E-02 |       8.7E-03  OK|
+ | W-Mom                | 0.99 | 2.0E-02 | 1.9E-01 |       6.4E-03  OK|
+ | P-Mass               | 0.91 | 4.8E-03 | 9.7E-02 |  9.5  2.9E-02  OK|
+ +--------------------------------------------------------------------+
+ |                     ****** Notice ******                           |
+ |  A wall has been placed at portion(s) of an INLET                  |
+ |  boundary condition (at  91.5% of the faces,  90.4% of the area)   |
+ |  to prevent fluid from flowing out of the domain.                  |
+ |  The boundary condition name is: INLET.                            |
+ |  The fluid name is: Fluid 1.                                       |
+ |  If this situation persists, consider switching                    |
+ |  to an Opening type boundary condition instead.                    |
+ +--------------------------------------------------------------------+
+ +--------------------------------------------------------------------+
+ |                     ****** Notice ******                           |
+ |  A wall has been placed at portion(s) of an OUTLET                 |
+ |  boundary condition (at 100.0% of the faces, 100.0% of the area)   |
+ |  to prevent fluid from flowing into the domain.                    |
+ |  The boundary condition name is: OUTLET.                           |
+ |  The fluid name is: Fluid 1.                                       |
+ |  If this situation persists, consider switching                    |
+ |  to an Opening type boundary condition instead.                    |
+ +--------------------------------------------------------------------+
+ +----------------------+------+---------+---------+------------------+
+ | H-Energy             | 1.06 | 2.4E-03 | 5.5E-02 |  5.6  7.7E-03  OK|
+ +----------------------+------+---------+---------+------------------+
+ | K-TurbKE             | 0.66 | 5.6E-03 | 1.1E-01 |  5.6  7.3E-03  OK|
+ | O-TurbFreq           | 0.94 | 4.9E-03 | 9.8E-02 |  7.1  6.2E-03  OK|
+ +----------------------+------+---------+---------+------------------+
+
+
+ Execution terminating: STP file found.
+ 
+
+
+                   
+ CFD Solver finished: Sat Dec 26 14:13:50 2026
+ CFD Solver wall clock seconds: 2.6685E+02
+
+ ======================================================================
+              Termination and Interrupt Condition Summary
+ ======================================================================
+    
+ CFD Solver: Stop instruction received
+
+ ======================================================================
+              Boundary Flow and Total Source Term Summary
+ ======================================================================
+
+ +--------------------------------------------------------------------+
+ |                               U-Mom                                |
+ +--------------------------------------------------------------------+
+ Boundary         : BLADE                                  -3.8767E+01
+ Boundary         : HUB                                    -6.3087E-01
+ Boundary         : INLET                                  -1.4337E-05
+ Boundary         : OUTLET                                  5.5404E-10
+ Boundary         : SHROUD                                  2.9110E-01
+ Domain Src (Neg) : Rotor37                                -1.2547E+01
+ Domain Src (Pos) : Rotor37                                 8.1828E+00
+ Domain Interface : Periodic (Side 1)                       6.2480E+02
+ Domain Interface : Periodic (Side 2)                      -6.1941E+02
+                                                           -----------
+ Domain Imbalance :                                        -3.8080E+01
+
+ +--------------------------------------------------------------------+
+ |                               V-Mom                                |
+ +--------------------------------------------------------------------+
+ Boundary         : BLADE                                  -1.4993E+01
+ Boundary         : HUB                                    -2.1973E+02
+ Boundary         : INLET                                  -7.8121E-05
+ Boundary         : OUTLET                                  1.4855E-10
+ Boundary         : SHROUD                                  4.7125E+02
+ Domain Src (Neg) : Rotor37                                -1.1999E+02
+ Domain Src (Pos) : Rotor37                                 6.5137E-02
+ Domain Interface : Periodic (Side 1)                      -2.4231E+01
+ Domain Interface : Periodic (Side 2)                      -8.4579E+01
+                                                           -----------
+ Domain Imbalance :                                         7.8047E+00
+
+ +--------------------------------------------------------------------+
+ |                               W-Mom                                |
+ +--------------------------------------------------------------------+
+ Boundary         : BLADE                                   5.7804E+01
+ Boundary         : HUB                                    -3.4054E+01
+ Boundary         : INLET                                   2.0289E+02
+ Boundary         : OUTLET                                 -1.9650E+02
+ Boundary         : SHROUD                                 -7.2243E+01
+ Domain Interface : Periodic (Side 1)                      -3.6056E+02
+ Domain Interface : Periodic (Side 2)                       3.6055E+02
+                                                           -----------
+ Domain Imbalance :                                        -4.2117E+01
+
+ +--------------------------------------------------------------------+
+ |                               P-Mass                               |
+ +--------------------------------------------------------------------+
+ Boundary         : INLET                                   1.3117E-02
+ Domain Interface : Periodic (Side 1)                       4.3963E-01
+ Domain Interface : Periodic (Side 2)                      -4.3811E-01
+                                                           -----------
+ Domain Imbalance :                                         1.4632E-02
+
+ +--------------------------------------------------------------------+
+ |                              H-Energy                              |
+ +--------------------------------------------------------------------+
+ Boundary         : INLET                                  -1.9136E+03
+ Bnd Src/Visc Work: INLET                                   4.6001E-03
+ Bnd Src/Visc Work: OUTLET                                  1.2800E-02
+ Bnd Src/Visc Work: Periodic Side 1                         2.5722E-01
+ Bnd Src/Visc Work: Periodic Side 2                         1.2348E-01
+ Bnd Src/Visc Work: SHROUD                                  4.2788E+02
+ Domain Src (Neg) : Rotor37                                -1.2194E+02
+ Domain Src (Pos) : Rotor37                                 1.2194E+02
+ Domain Interface : Periodic (Side 1)                      -1.7947E+04
+ Domain Interface : Periodic (Side 2)                       1.7894E+04
+                                                           -----------
+ Domain Imbalance :                                        -1.5388E+03
+
+
+ +--------------------------------------------------------------------+
+ |                     Normalised Imbalance Summary                   |
+ +--------------------------------------------------------------------+
+ |       Equation       |      Maximum Flow     |     Imbalance (%)   |
+ +--------------------------------------------------------------------+
+ | U-Mom                |       6.2480E+02      |       -6.0947       |
+ | V-Mom                |       6.2480E+02      |        1.2492       |
+ | W-Mom                |       6.2480E+02      |       -6.7409       |
+ | P-Mass               |       4.3963E-01      |        3.3282       |
+ +----------------------+-----------------------+---------------------+
+ | H-Energy             |       1.7947E+04      |       -8.5740       |
+ +----------------------+-----------------------+---------------------+
+
+ ======================================================================
+                     Wall Force and Moment Summary
+ ======================================================================
+                                                                          
+ Notes:
+ 1. Pressure integrals exclude the reference pressure.  To include
+    it, set the expert parameter 'include pref in forces = t'.
+ 2. These quantities are evaluated in a reference frame fixed to
+    the initial domain orientation and are not rotated if the orientation
+    changes (e.g. transient run or specified rotational offset).
+
+
+ +--------------------------------------------------------------------+
+ |                      Pressure Force On Walls                       |
+ +--------------------------------------------------------------------+
+                                    X-Comp.      Y-Comp.      Z-Comp.
+
+ Domain Group: Rotor37
+
+ BLADE                            3.8803E+01   1.5046E+01  -5.7764E+01
+ HUB                              6.0918E-01   2.1973E+02   3.3981E+01
+ SHROUD                           6.4010E-01  -4.7127E+02   7.2228E+01
+                                  -----------  -----------  -----------
+ Domain Group Totals :            4.0052E+01  -2.3649E+02   4.8444E+01
+
+
+ +--------------------------------------------------------------------+
+ |                       Viscous Force On Walls                       |
+ +--------------------------------------------------------------------+
+                                    X-Comp.      Y-Comp.      Z-Comp.
+
+ Domain Group: Rotor37
+
+ BLADE                           -3.5788E-02  -5.2928E-02  -3.9914E-02
+ HUB                              2.1696E-02  -6.1800E-03   7.2307E-02
+ SHROUD                          -9.3120E-01   1.5224E-02   1.5513E-02
+                                  -----------  -----------  -----------
+ Domain Group Totals :           -9.4529E-01  -4.3884E-02   4.7907E-02
+
+
+ +--------------------------------------------------------------------+
+ |                      Pressure Moment On Walls                      |
+ +--------------------------------------------------------------------+
+                                    X-Comp.      Y-Comp.      Z-Comp.
+
+ Domain Group: Rotor37
+
+ BLADE                            1.2547E+01   2.5270E-01   8.5976E+00
+ HUB                             -1.1968E+01  -7.1755E-01  -2.5799E-05
+ SHROUD                          -7.6855E+00   1.5541E+00  -2.0439E-03
+                                  -----------  -----------  -----------
+ Domain Group Totals :           -7.1061E+00   1.0893E+00   8.5955E+00
+
+
+ +--------------------------------------------------------------------+
+ |                       Viscous Moment On Walls                      |
+ +--------------------------------------------------------------------+
+                                    X-Comp.      Y-Comp.      Z-Comp.
+
+ Domain Group: Rotor37
+
+ BLADE                            9.4105E-03  -8.8431E-04  -7.3595E-03
+ HUB                             -1.2775E-02   2.9056E-03   4.2496E-03
+ SHROUD                          -1.6311E-03  -1.3256E-02  -2.3387E-01
+                                  -----------  -----------  -----------
+ Domain Group Totals :           -4.9956E-03  -1.1234E-02  -2.3698E-01
+
+
+ +--------------------------------------------------------------------+
+ |                   Locations of Maximum Residuals                   |
+ +--------------------------------------------------------------------+
+ |       Equation       |      Domain Name      |     Node Number     |
+ +--------------------------------------------------------------------+
+ | U-Mom                | Rotor37               |         293516      |
+ | V-Mom                | Rotor37               |          86958      |
+ | W-Mom                | Rotor37               |         303062      |
+ | P-Mass               | Rotor37               |         377683      |
+ +----------------------+-----------------------+---------------------+
+ | H-Energy             | Rotor37               |         324951      |
+ +----------------------+-----------------------+---------------------+
+ | K-TurbKE             | Rotor37               |         326321      |
+ | O-TurbFreq           | Rotor37               |         403511      |
+ +----------------------+-----------------------+---------------------+
+
+ ======================================================================
+ |                     False Transient Information                    |
+ +--------------------------------------------------------------------+
+ |       Equation       |         Type          | Elapsed Pseudo-Time |
+ +--------------------------------------------------------------------+
+ | U-Mom                | Auto Timescale        |     7.11705E-04     |
+ | V-Mom                | Auto Timescale        |     7.11705E-04     |
+ | W-Mom                | Auto Timescale        |     7.11705E-04     |
+ | P-Mass               | Auto Timescale        |     7.11705E-04     |
+ +----------------------+-----------------------+---------------------+
+ | H-Energy             | Auto Timescale        |     7.11705E-04     |
+ +----------------------+-----------------------+---------------------+
+ | K-TurbKE             | Auto Timescale        |     7.11705E-04     |
+ | O-TurbFreq           | Auto Timescale        |     7.11705E-04     |
+ +----------------------+-----------------------+---------------------+
+
+ +--------------------------------------------------------------------+
+ |                     Average Scale Information                      |
+ +--------------------------------------------------------------------+
+
+ Domain Name : Rotor37
+     Global Length                                         = 6.3523E-02
+     Minimum Extent                                        = 8.7157E-02
+     Maximum Extent                                        = 1.1251E-01
+     Density                                               = 8.3980E-01
+     Dynamic Viscosity                                     = 1.8310E-05
+     Velocity                                              = 1.9178E+02
+     Advection Time                                        = 3.3123E-04
+     Reynolds Number                                       = 5.5876E+05
+     Speed of Sound                                        = 3.5719E+02
+     Mach Number                                           = 5.3691E-01
+     Thermal Conductivity                                  = 2.6100E-02
+     Specific Heat Capacity at Constant Pressure           = 1.0044E+03
+     Specific Heat Capacity at Constant Volume             = 7.1730E+02
+     Specific Heat Ratio                                   = 1.4003E+00
+     Prandtl Number                                        = 7.0462E-01
+     Temperature Range                                     = 1.8764E+02
+
+ +--------------------------------------------------------------------+
+ |                     Variable Range Information                     |
+ +--------------------------------------------------------------------+
+
+ Domain Name : Rotor37
+ +--------------------------------------------------------------------+
+ |      Variable Name                         |    min    |    max    |
+ +--------------------------------------------------------------------+
+ | Density                                    |  4.06E-01 |  1.26E+00 |
+ | Specific Heat Capacity at Constant Pressure|  1.00E+03 |  1.00E+03 |
+ | Dynamic Viscosity                          |  1.83E-05 |  1.83E-05 |
+ | Thermal Conductivity                       |  2.61E-02 |  2.61E-02 |
+ | Isothermal Compressibility                 |  7.90E-06 |  2.65E-05 |
+ | Static Entropy                             | -2.17E+02 |  4.21E+02 |
+ | Velocity u                                 | -2.77E+02 |  3.13E+02 |
+ | Velocity v                                 | -1.93E+02 |  1.68E+02 |
+ | Velocity w                                 | -5.17E+02 |  1.49E+02 |
+ | Pressure                                   |  3.77E+04 |  1.27E+05 |
+ | Turbulence Kinetic Energy                  |  1.03E-02 |  1.88E+03 |
+ | Turbulence Eddy Frequency                  |  2.86E+04 |  7.75E+07 |
+ | Eddy Viscosity                             |  2.77E-07 |  7.13E-03 |
+ | Temperature                                |  2.06E+02 |  3.93E+02 |
+ | Static Enthalpy                            | -9.28E+04 |  9.56E+04 |
+ | Total Enthalpy                             | -6.57E+04 |  1.09E+05 |
+ | Wall Scale                                 | -2.40E-06 |  5.05E-04 |
+ | Wall Distance                              |  0.00E+00 |  3.11E-02 |
+ +--------------------------------------------------------------------+
+
+
+ +--------------------------------------------------------------------+
+ |            Host Memory Information (Mbytes): Solver                |
+ +--------------------------------------------------------------------+
+ |           Host         | Nproc |   System    |    Peak     |   %   |
+ +------------------------+-------+-------------+-------------+-------+
+ | MELIKA-PC              |    4  |    16125.42 |     2080.42 | 12.90 |
+ +------------------------+-------+-------------+-------------+-------+
+
+ +--------------------------------------------------------------------+
+ |              CPU Time Requirements of Solver - Total               |
+ +--------------------------------------------------------------------+
+ 
+ Subsystem Name                  Discretization       Linear Solution
+                                (secs.   %total)     (secs.   %total) 
+ ----------------------------------------------------------------------
+ Wall Scale                     3.51E+01   3.1 %     1.88E+01   1.7 %
+ Momentum and Mass              4.90E+02  43.2 %     7.91E+01   7.0 %
+ Heat Transfer                  1.38E+02  12.2 %     1.88E+01   1.7 %
+ TurbKE and TurbFreq            1.44E+02  12.7 %     4.02E+01   3.5 %
+                                -------- -------     --------  ------
+ Subsystem Summary              8.07E+02  71.1 %     1.57E+02  13.8 %
+
+ GGI Intersection               4.10E-02    0.0 %
+ File Reading                   1.31E+01    1.2 %
+ Variable Updates               9.61E+01    8.5 %
+ File Writing                   2.98E+01    2.6 %
+ Miscellaneous                  3.21E+01    2.8 %
+                                --------
+ Total                          1.14E+03
+
+ +--------------------------------------------------------------------+
+ |                   Job Information at End of Run                    |
+ +--------------------------------------------------------------------+
+
+ Job finished:   Sat Dec 26 14:13:58 2026
+
+ Total wall clock time: 2.819E+02 seconds
+             or: (          0:         0:         4:    41.918 )
+                 (       Days:     Hours:   Minutes:   Seconds )
+
+
+
+ --> Final synchronization point reached by all processes.
+End of solution stage.
+
+ +--------------------------------------------------------------------+
+ | The results from this run of the ANSYS CFX Solver have been        |
+ | written to C:\Users\Melika\Desktop\comp X\Run37\r125_001.res       |
+ +--------------------------------------------------------------------+
+
+
+This run of the ANSYS CFX Solver has finished.

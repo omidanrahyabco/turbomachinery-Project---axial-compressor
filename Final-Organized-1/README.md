@@ -1,5 +1,9 @@
 # فاینال مرتب‌شده ۱ | کمپرسور محوری M701JAC
 
+[تحویل نهایی و روش دریافت ۱۶۲۸ فایل](Final-4-Update/Delivery/) · [گزارش نهایی](Final-4-Update/Results5/Report.pdf) · [نتایج R1 و R2](Final-4-Update/Results5/)
+
+**[از اینجا شروع کنید](Final-4-Update/)** · [جدول سه حل همگرا](Final-4-Update/Run37/comparison.csv) · [گزارش بازطراحی](Final-4-Update/Design7/)
+
 این مسیر از پیشنهاد اولیه تا آخرین مدل و خروجی ثبت‌شده ادامه دارد. پوشه‌های پیشین در ریشه مخزن حفظ شده‌اند.
 
 ۱. [جزوه و راهنمای مطالعه](../study_guide/README.md)، [پیشنهاد اولیه](../proposal) و [ویدئو](../video) مربوط به شروع پروژه با MGT-70 هستند.
@@ -13,7 +17,7 @@
 | بخش | نتیجه |
 |---|---|
 | [۱. مش Rotor 37](ANSYS/Rotor37/01-Mesh/README.md) | ۴۲۴٬۶۴۶ گره و ۱٬۶۵۳٬۱۹۹ المان |
-| [۲. اجرای CFX](ANSYS/Rotor37/02-CFX/README.md) | سه توقف در Setup، بدون نتیجه حل جریان |
+| [۲. اجرای CFX](ANSYS/Rotor37/02-CFX/README.md) | [نتیجهٔ سه فشار پس از اصلاح Setup](Final-4-Update/Run37/) |
 | [مدل Workbench و داده‌های خام](ANSYS/Rotor37/Project) | نسخهٔ ثبت‌شدهٔ WB37E |
 
 ## مدل‌ها و خروجی‌های بعد از Final-2

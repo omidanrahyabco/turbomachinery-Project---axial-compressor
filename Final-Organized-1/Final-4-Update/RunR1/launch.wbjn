@@ -1,0 +1,36 @@
+SetScriptVersion(Version="24.2")
+import os,traceback
+BASE=r"C:\Users\Melika\Desktop\Comp M701JAC\comp X\RunR1"
+f=open(BASE+"/journal.log","a")
+def say(x):
+ f.write(str(x)+"\n");f.flush()
+for case in ['iso','tehran_hot']:
+    d = os.path.join(BASE, case)
+    try:
+        Reset()
+        say("=== %s" % case)
+        t = GetTemplate(TemplateName="Fluid Flow", Solver="CFX")
+        s = t.CreateSystem(Name=case)
+        s.DisplayText = case
+        s.GetContainer(ComponentName="Geometry").SetFile(FilePath=os.path.join(d, "passage.stp"))
+        s.GetComponent(Name="Mesh").Refresh()
+        mesh = s.GetContainer(ComponentName="Mesh")
+        mesh.Edit(Interactive=False)
+        cmd = open(os.path.join(d, "mesh.py")).read()
+        cmd = cmd.replace("@@INFO@@", os.path.join(d, "info.json")).replace("@@LOG@@", os.path.join(d, "mesh_log.txt"))
+        mesh.SendCommand(Language="Python", Command=cmd)
+        mesh.Exit()
+        if 'done' not in open(os.path.join(d,'mesh_log.txt')).read(): raise Exception('Mesh validation failed')
+        s.GetComponent(Name="Mesh").Update(AllDependencies=True)
+        say("mesh updated")
+        setup=s.GetContainer(ComponentName="Setup")
+        setup.Edit(Interactive=False)
+        setup.SendCommand(Command=open(d+'/input.ccl').read())
+        setup.SendCommand(Command=">writeCaseFile filename="+d.replace(chr(92),"/")+"/case.def,operation=write def file")
+        setup.Exit()
+        Save(FilePath=d+"/R1.wbpj",Overwrite=True)
+        say("saved "+case)
+    except:
+        say(traceback.format_exc())
+        for msg in GetMessages():say(msg.Summary)
+say("end")

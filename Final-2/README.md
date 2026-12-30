@@ -2,7 +2,7 @@
 
 ## آخرین مدل ساخته‌شده • G633
 
-[دانلود بسته کامل سالیدورک](https://github.com/omidanrahyabco/turbomachinery-Project---axial-compressor/raw/refs/heads/final-2/Final-2/outputs/Gap633/SolidWorks633.zip) · [قطعات و اسمبلی‌های مجزا](outputs/Gap633/Native) · [STEP مونتاژ](outputs/Gap633/Assembly633.stp) · [STEP تک‌بدنه](outputs/Gap633/SingleBody) · [برنامه ادامه پروژه](Roadmap.md)
+[دانلود بسته کامل سالیدورک](https://github.com/omidanrahyabco/turbomachinery-Project---axial-compressor/raw/refs/heads/main/Final-2/outputs/Gap633/SolidWorks633.zip) · [قطعات و اسمبلی‌های مجزا](outputs/Gap633/Native) · [STEP مونتاژ](outputs/Gap633/Assembly633.stp) · [STEP تک‌بدنه](outputs/Gap633/SingleBody) · [برنامه ادامه پروژه](Roadmap.md)
 
 ![نمای برش‌خورده مدل جدید](outputs/Gap633/Cutaway.png)
 

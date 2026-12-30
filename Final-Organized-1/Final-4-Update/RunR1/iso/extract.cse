@@ -1,0 +1,27 @@
+!($m1,$u)=evaluate("massFlow()\@INLET");
+!($m2,$u)=evaluate("massFlow()\@OUTLET");
+!($p1,$u)=evaluate("massFlowAve(Total Pressure in Stn Frame)\@INLET");
+!($t1,$u)=evaluate("massFlowAve(Total Temperature in Stn Frame)\@INLET");
+!($p2,$u)=evaluate("massFlowAve(Total Pressure in Stn Frame)\@OUTLET");
+!($t2,$u)=evaluate("massFlowAve(Total Temperature in Stn Frame)\@OUTLET");
+!($ps,$u)=evaluate("areaAve(Pressure)\@OUTLET");
+!($ax,$u)=evaluate("massFlowAve(Velocity in Stn Frame u)\@OUTLET");
+!($vy,$u)=evaluate("massFlowAve(Velocity in Stn Frame v)\@OUTLET");
+!($vz,$u)=evaluate("massFlowAve(Velocity in Stn Frame w)\@OUTLET");
+!($y,$u)=evaluate("massFlowAve(Y)\@OUTLET");
+!($z,$u)=evaluate("massFlowAve(Z)\@OUTLET");
+!open(OUT, ">C:/Users/Melika/Desktop/Comp M701JAC/comp X/RunR1/iso/raw.csv"); print OUT "$m1,$m2,$p1,$t1,$p2,$t2,$ps,$ax,$vy,$vz,$y,$z\n"; close(OUT);
+EXPORT:
+  Export Type = Generic
+  Export File = C:/Users/Melika/Desktop/Comp M701JAC/comp X/RunR1/iso/field.csv
+  Location List = R1iso
+  Variable List = Pressure, Mach Number, Velocity u, Velocity v, Velocity w
+  Export Geometry = On
+  Export Connectivity = Off
+  Export Node Numbers = Off
+  Export Variable Type = Current
+  Overwrite = On
+  Separator = ","
+  Precision = 8
+END
+>export

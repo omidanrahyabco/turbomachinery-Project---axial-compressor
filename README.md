@@ -1,60 +1,44 @@
-# فاینال مرتب‌شده ۱
+# Phase 3 · M701JAC final design
 
-[راهنمای کل پروژه](Final-Organized-1/README.md) · [آرشیو مدل‌های ANSYS](Final-Organized-1/ANSYS/Archives/) · [گزارش مش Rotor 37](Final-Organized-1/ANSYS/Rotor37/01-Mesh/README.md) · [گزارش اجرای CFX](Final-Organized-1/ANSYS/Rotor37/02-CFX/README.md)
+**Alireza Bayati and Melika Bali** · Supervised by **Dr. Nader Montazerin**  
+Department of Mechanical Engineering · Amirkabir University of Technology (Tehran Polytechnic) · Turbomachinery, 2026
 
----
+[Overview](https://github.com/omidanrahyabco/turbomachinery-Project---axial-compressor/tree/main) · [Phase 1 · Proposal](https://github.com/omidanrahyabco/turbomachinery-Project---axial-compressor/tree/phase-1) · [Phase 2 · Analysis](https://github.com/omidanrahyabco/turbomachinery-Project---axial-compressor/tree/phase-2) · [Phase 3 · Final design](https://github.com/omidanrahyabco/turbomachinery-Project---axial-compressor/tree/phase-3-final)
 
-# فاینال ۲ | Final 2 · M701JAC
+How much of a compressor can we design from a manufacturer’s performance table? We followed that question from a first estimate of air flow to a rotating 3D assembly, then checked individual blade rows against flow simulations.
 
-[مدل جدید و فایل‌های هر مرحله](Final-2/README.md) · [دانلود اسمبلی SolidWorks](https://github.com/omidanrahyabco/turbomachinery-Project---axial-compressor/raw/refs/heads/final-2/Final-2/outputs/Gap633/SolidWorks633.zip) · [همه قطعات](Final-2/outputs/Gap633/Native) · [تک‌بدنه STEP](Final-2/outputs/Gap633/SingleBody)
+[Watch the 2:58 film](phase%203%20video/M701JAC_Final.mp4) · [Download the interactive lab](https://github.com/omidanrahyabco/turbomachinery-Project---axial-compressor/raw/refs/heads/main/Axial%20Compressor%20Lab/build/Axial%20Compressor%20Lab.html) · [Final report in Persian](Final-Organized-1/Final-4-Update/Results5/Report.pdf)
 
-![G633](Final-2/outputs/Gap633/Cutaway.png)
+## December 19 to 28 · From design candidates to blades
 
----
+We sampled **4,096 candidate compressors**. For each one, we adjusted blade turning to match the pressure ratio and used continuity to size the inlet. Of the 2,922 candidates that passed the aerodynamic checks, design 2771 scored best under our chosen weights. Its mean radius was 1.081 m.
 
-# AI-Assisted Reverse Engineering of an Axial-Flow Compressor
+The detailed loss model predicted choking at the original design flow. We iterated on blade span, flow deviation and running clearances. The third outer iteration reached a pressure ratio of 25.00 with a maximum clearance change of 0.00017 mm. The resulting assembly has **4,214 blades and vanes in 30 rows**.
 
-**Turbomachinery course project, Amirkabir University of Technology (Tehran Polytechnic)**
-Team: **Alireza Bayati · Melika Bali** · Supervisor: **Dr. Nader Montazerin**
-Phase 1 submission: 24 Mehr 1405 (16 October 2026)
+[Candidate data](Final-2/outputs/candidates.csv) · [Iteration history](Final-2/outputs/iterations.csv) · [Calibration log](Final-Organized-1/Final-4/results/calibration.json) · [STEP assembly](Final-Organized-1/Final-4/CAD/Final4_blading.stp)
 
-The project pursues two goals at the same time: learning how an axial compressor works, and studying what current AI tools can do in a specialised mechanical-engineering task. The use of AI is required by the course brief and is openly declared.
+![G633 cutaway showing alternating blade rows, an intermediate CAD design](Final-2/outputs/Gap633/Cutaway.png)
 
-## Current status
+*The G633 assembly shows the blade layout before the final span and clearance adjustments.*
 
-* **Phase 2 target machine: Mitsubishi Power M701JAC** (15-stage axial compressor, PR 25, 3000 rpm). Everything for it is in [`m701jac/`](m701jac/): source index, team dossier, assumption audit, dossier review, and the real-gas analysis with uncertainty ranges.
-* The Phase 1 proposal and video below were built around the MAPNA MGT-70(3). They are kept as submitted. Their assumed starting numbers (efficiency, constant c_p, equal stage pressure ratio, inlet velocity and so on) are reviewed in [`m701jac/docs/ASSUMPTIONS_AUDIT.md`](m701jac/docs/ASSUMPTIONS_AUDIT.md).
+### What the calculations tell us
 
-## How an Axial Compressor Works · 28 December 2026
+| ISO operating point | Value | Basis |
+|---|---:|---|
+| Shaft speed | 3,000 rpm | Machine specification |
+| Overall pressure ratio | 25:1 | Calibration target |
+| Inlet air flow | 744.65 kg/s | Exhaust flow less calculated fuel flow |
+| Compressor discharge total temperature | 496.2 °C | Mean-line prediction |
+| Compressor shaft demand | 374.62 MW | Calculated air enthalpy rise |
 
-[Watch the M701JAC video](phase%203%20video/M701JAC_Final.mp4) · [Chapters, CAD and rendering source](phase%203%20video/)
+The design is an academic reconstruction. Multiple geometries can match the published performance. The CFD archive covers three NASA Rotor 37 benchmark points and four independent CFX runs for the first two rotors at ISO and hot Tehran conditions. These runs leave the coupled 15-stage flow field unverified.
 
-Follow air through all 15 stages in this 2 min 58 s animation. See how rotors add energy, stators recover static pressure, and rotating stall differs from surge.
+[Performance table](Final-Organized-1/Final-4/results/performance_summary.csv) · [Mechanical analysis](Final-Organized-1/ANSYS/Mechanical/) · [CFX comparison](Final-Organized-1/Final-4-Update/Results5/comparison.csv) · [CFD report](Final-Organized-1/Final-4-Update/Results5/CFX.pdf) · [Open questions](Final-Organized-1/Final-4-Update/Results5/Status.md)
 
-## Phase 1 deliverables (submitted 24 Mehr 1405, MGT-70(3) target)
+### Explore the design
 
-| File | What it is |
-|---|---|
-| [`proposal/Axial_Compressor_Project_Proposal.docx`](proposal/Axial_Compressor_Project_Proposal.docx) | Project proposal (Word, English). Covers the working principle, an introductory theoretical framework (thermodynamics, fluid dynamics, maps, stall/surge, blade stress and vibration), the candidate survey and selection of the **MAPNA MGT-70(3)** 16-stage compressor, a first-pass catalogue-based estimate, methodology, timeline, risks, an AI transparency statement and the original prompt (Appendix A). |
-| [`proposal/Axial_Compressor_Project_Proposal_preview.pdf`](proposal/Axial_Compressor_Project_Proposal_preview.pdf) | PDF preview of the proposal, rendered with LibreOffice. Word is the reference layout: when the .docx is opened, Word asks to update fields, which refreshes the table of contents. |
-| [`video/Axial_Compressor_AI_Explainer.mp4`](video/Axial_Compressor_AI_Explainer.mp4) | Silent explainer video (≈ 2 min, 1920 × 1080, 30 fps, H.264, no audio). |
+The final film follows the air through all 15 stages and explains rotating stall and surge in separate views. In the offline lab, select a stage to inspect velocity, temperature, pressure and flow area. Change shaft speed or inlet conditions to see how the estimated operating point moves.
 
-## How the video was made
+[Video and rendering code](phase%203%20video/) · [Lab source and instructions](Axial%20Compressor%20Lab/) · [Report and diagrams](Final-Organized-1/Final-4-Update/Delivery/M701JAC-Report-Kit.zip)
 
-The video contains no stock footage and no hand animation. Every frame is produced from code written by the AI:
-
-* `video/source/src/design.js`: mean-line design of a 16-stage, 50 % reaction compressor (φ = 0.55, ψ = 0.35, π = 12, η_p = 0.90) and the free-vortex blade angles.
-* `geometry.js`: twisted blades lofted from cambered NACA-65-like sections wrapped on cylinders, plus the hub and casing of revolution.
-* `scene3d.js`: the three.js scene (≈ 1 800 instanced blades, cut-away casing, combustor and turbine) and the flow particles coloured by total temperature.
-* `cascade.js`, `plots.js`: the 2-D blade cascade with velocity triangles and pressure field, the T–s diagram, the compressor map and the rotating-stall view.
-* `overlay.js`, `main.js`: KaTeX equations, labels and the 118-second timeline.
-* `render.js`: renders the page frame by frame in headless Chromium (deterministic `seek(t)`), then `encode.sh` encodes the frames with FFmpeg.
-
-To rebuild: `npm install` in `video/source`, serve that folder on `http://127.0.0.1:8123`, run `node render.js --from 0 --to 3540 --out frames`, then `./encode.sh`.
-
-## How the proposal was made
-
-`proposal/source/proposal.md` (pandoc Markdown with LaTeX equations, converted to native Word equations) → `build.py` (pandoc + `post.py` styling + cached table of contents). `calc.py` contains the first-pass MGT-70(3) estimate and `figs.py` generates Figures 1–6.
-
----
-Prepared with the assistance of Claude (Anthropic).
+The team used AI assistance for calculations, code and visualization. The reports document the assumptions and the engineering checks.

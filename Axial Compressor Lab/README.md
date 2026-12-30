@@ -1,6 +1,6 @@
 # Axial Compressor Lab
 
-[Download the standalone Windows browser app](https://github.com/omidanrahyabco/turbomachinery-Project---axial-compressor/raw/refs/heads/claude/pensive-archimedes-a5rhlh/Axial%20Compressor%20Lab/build/Axial%20Compressor%20Lab.html)
+[Download the standalone Windows browser app](https://github.com/omidanrahyabco/turbomachinery-Project---axial-compressor/raw/refs/heads/main/Axial%20Compressor%20Lab/build/Axial%20Compressor%20Lab.html)
 
 Save the HTML file, then open it in Chrome or Edge with WebGL 2 enabled. The file contains the 3D geometry, controls and operating data. You can share it on its own and use it offline.
 

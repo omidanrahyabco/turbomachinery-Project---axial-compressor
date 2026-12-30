@@ -1,0 +1,45 @@
+INLET area() 0.00306641473434865 m^2
+INLET areaAve(X) -0.0343842245638371 m
+INLET areaAve(Y) -0.215477883815765 m
+INLET areaAve(Z) -0.0350000001490116 m
+INLET areaAve(Pressure) 56678.90234375 kg m^-1 s^-2
+INLET areaAve(Velocity u) 41.4160041809082 m s^-1
+INLET areaAve(Velocity v) -10.2857027053833 m s^-1
+INLET areaAve(Velocity w) 27.1253128051758 m s^-1
+INLET areaAve(Velocity in Stn Frame v) 51.6057815551758 m s^-1
+OUTLET area() 0.00188825326040387 m^2
+OUTLET areaAve(X) 0.0253448076546192 m
+OUTLET areaAve(Y) -0.215268984436989 m
+OUTLET areaAve(Z) 0.0700000002980232 m
+OUTLET areaAve(Pressure) 97400.9765625 kg m^-1 s^-2
+OUTLET areaAve(Velocity u) 156.054107666016 m s^-1
+OUTLET areaAve(Velocity v) 51.0117645263672 m s^-1
+OUTLET areaAve(Velocity w) -12.686336517334 m s^-1
+OUTLET areaAve(Velocity in Stn Frame v) 5.39119815826416 m s^-1
+HUB area() 0.00320647866465151 m^2
+HUB areaAve(X) -0.00469894707202911 m
+HUB areaAve(Y) -0.181056246161461 m
+HUB areaAve(Z) 0.0183787196874619 m
+HUB areaAve(Pressure) 65998.3984375 kg m^-1 s^-2
+HUB areaAve(Velocity u) 40.1641540527344 m s^-1
+HUB areaAve(Velocity v) -0.313741952180862 m s^-1
+HUB areaAve(Velocity w) 45.2714958190918 m s^-1
+HUB areaAve(Velocity in Stn Frame v) 8.14434623718262 m s^-1
+BLADE area() 0.00746917491778731 m^2
+BLADE areaAve(X) -0.00152722129132599 m
+BLADE areaAve(Y) -0.215247631072998 m
+BLADE areaAve(Z) 0.0189913045614958 m
+BLADE areaAve(Pressure) 83241.9453125 kg m^-1 s^-2
+BLADE areaAve(Velocity u) -58.1491546630859 m s^-1
+BLADE areaAve(Velocity v) -49.7404441833496 m s^-1
+BLADE areaAve(Velocity w) -36.6177940368652 m s^-1
+BLADE areaAve(Velocity in Stn Frame v) -46.9914512634277 m s^-1
+SHROUD area() 0.00463488791137934 m^2
+SHROUD areaAve(X) -0.00491318665444851 m
+SHROUD areaAve(Y) -0.247173473238945 m
+SHROUD areaAve(Z) 0.0168368201702833 m
+SHROUD areaAve(Pressure) 97480.6640625 kg m^-1 s^-2
+SHROUD areaAve(Velocity u) 164.993103027344 m s^-1
+SHROUD areaAve(Velocity v) -1.04912352561951 m s^-1
+SHROUD areaAve(Velocity w) 13.6555013656616 m s^-1
+SHROUD areaAve(Velocity in Stn Frame v) 7.79459524154663 m s^-1

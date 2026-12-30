@@ -1,0 +1,14 @@
+perl: warning: Setting locale failed.
+perl: warning: Please check that your locale settings:
+	LC_ALL = "C.UTF-8",
+	(possibly more locale environment variables)
+	LANG = "C.UTF-8"
+    are supported and installed on your system.
+perl: warning: Falling back to the system default locale ("English_United States.1252").
+An error has occurred in cfx5solve:
+
+Errors were encountered in the CFX Command Language for this run:
+
+ Error: Parameter 'Pressure Profile Blend' is not allowed in /FLOW:Flow Analysis 1/DOMAIN:Rotor37/BOUNDARY:OUTLET/BOUNDARY CONDITIONS/MASS AND MOMENTUM
+ Error: Parameter 'Relative Pressure' is not allowed in /FLOW:Flow Analysis 1/DOMAIN:Rotor37/BOUNDARY:OUTLET/BOUNDARY CONDITIONS/MASS AND MOMENTUM
+

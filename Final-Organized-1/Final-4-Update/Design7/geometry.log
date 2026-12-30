@@ -1,0 +1,533 @@
+BUILD R1
+BUILD S1
+BUILD R2
+BUILD S2
+BUILD R3
+BUILD S3
+BUILD R4
+BUILD S4
+BUILD R5
+BUILD S5
+
+*******************************************************************
+******        Statistics on Transfer (Write)                 ******
+
+*******************************************************************
+******        Transfer Mode = 0  I.E.  As Is       ******
+
+******        Transferring Shape, ShapeType = 2                      ******
+
+** WorkSession : Sending all data
+
+ Step File Name : CAD/R1.stp(26614 ents)  Write  Done
+
+
+*******************************************************************
+******        Statistics on Transfer (Write)                 ******
+
+*******************************************************************
+******        Transfer Mode = 0  I.E.  As Is       ******
+
+******        Transferring Shape, ShapeType = 2                      ******
+
+** WorkSession : Sending all data
+
+ Step File Name : CAD/S1.stp(7207 ents)  Write  Done
+
+
+*******************************************************************
+******        Statistics on Transfer (Write)                 ******
+
+*******************************************************************
+******        Transfer Mode = 0  I.E.  As Is       ******
+
+******        Transferring Shape, ShapeType = 2                      ******
+
+** WorkSession : Sending all data
+
+ Step File Name : CAD/R2.stp(26536 ents)  Write  Done
+
+
+*******************************************************************
+******        Statistics on Transfer (Write)                 ******
+
+*******************************************************************
+******        Transfer Mode = 0  I.E.  As Is       ******
+
+******        Transferring Shape, ShapeType = 2                      ******
+
+** WorkSession : Sending all data
+
+ Step File Name : CAD/S2.stp(5299 ents)  Write  Done
+
+
+*******************************************************************
+******        Statistics on Transfer (Write)                 ******
+
+*******************************************************************
+******        Transfer Mode = 0  I.E.  As Is       ******
+
+******        Transferring Shape, ShapeType = 2                      ******
+
+** WorkSession : Sending all data
+
+ Step File Name : CAD/R3.stp(24817 ents)  Write  Done
+
+
+*******************************************************************
+******        Statistics on Transfer (Write)                 ******
+
+*******************************************************************
+******        Transfer Mode = 0  I.E.  As Is       ******
+
+******        Transferring Shape, ShapeType = 2                      ******
+
+** WorkSession : Sending all data
+
+ Step File Name : CAD/S3.stp(5161 ents)  Write  Done
+
+
+*******************************************************************
+******        Statistics on Transfer (Write)                 ******
+
+*******************************************************************
+******        Transfer Mode = 0  I.E.  As Is       ******
+
+******        Transferring Shape, ShapeType = 2                      ******
+
+** WorkSession : Sending all data
+
+ Step File Name : CAD/R4.stp(24661 ents)  Write  Done
+
+
+*******************************************************************
+******        Statistics on Transfer (Write)                 ******
+
+*******************************************************************
+******        Transfer Mode = 0  I.E.  As Is       ******
+
+******        Transferring Shape, ShapeType = 2                      ******
+
+** WorkSession : Sending all data
+
+ Step File Name : CAD/S4.stp(5047 ents)  Write  Done
+
+
+*******************************************************************
+******        Statistics on Transfer (Write)                 ******
+
+*******************************************************************
+******        Transfer Mode = 0  I.E.  As Is       ******
+
+******        Transferring Shape, ShapeType = 2                      ******
+
+** WorkSession : Sending all data
+
+ Step File Name : CAD/R5.stp(24589 ents)  Write  Done
+
+
+*******************************************************************
+******        Statistics on Transfer (Write)                 ******
+
+*******************************************************************
+******BUILD R6
+BUILD S6
+BUILD R7
+BUILD S7
+BUILD R8
+BUILD S8
+BUILD R9
+BUILD S9
+BUILD R10
+        Transfer Mode = 0  I.E.  As Is       ******
+
+******        Transferring Shape, ShapeType = 2                      ******
+
+** WorkSession : Sending all data
+
+ Step File Name : CAD/S5.stp(4846 ents)  Write  Done
+
+
+*******************************************************************
+******        Statistics on Transfer (Write)                 ******
+
+*******************************************************************
+******        Transfer Mode = 0  I.E.  As Is       ******
+
+******        Transferring Shape, ShapeType = 2                      ******
+
+** WorkSession : Sending all data
+
+ Step File Name : CAD/R6.stp(4705 ents)  Write  Done
+
+
+*******************************************************************
+******        Statistics on Transfer (Write)                 ******
+
+*******************************************************************
+******        Transfer Mode = 0  I.E.  As Is       ******
+
+******        Transferring Shape, ShapeType = 2                      ******
+
+** WorkSession : Sending all data
+
+ Step File Name : CAD/S6.stp(4726 ents)  Write  Done
+
+
+*******************************************************************
+******        Statistics on Transfer (Write)                 ******
+
+*******************************************************************
+******        Transfer Mode = 0  I.E.  As Is       ******
+
+******        Transferring Shape, ShapeType = 2                      ******
+
+** WorkSession : Sending all data
+
+ Step File Name : CAD/R7.stp(24199 ents)  Write  Done
+
+
+*******************************************************************
+******        Statistics on Transfer (Write)                 ******
+
+*******************************************************************
+******        Transfer Mode = 0  I.E.  As Is       ******
+
+******        Transferring Shape, ShapeType = 2                      ******
+
+** WorkSession : Sending all data
+
+ Step File Name : CAD/S7.stp(4747 ents)  Write  Done
+
+
+*******************************************************************
+******        Statistics on Transfer (Write)                 ******
+
+*******************************************************************
+******        Transfer Mode = 0  I.E.  As Is       ******
+
+******        Transferring Shape, ShapeType = 2                      ******
+
+** WorkSession : Sending all data
+
+ Step File Name : CAD/R8.stp(24247 ents)  Write  Done
+
+
+*******************************************************************
+******        Statistics on Transfer (Write)                 ******
+
+*******************************************************************
+******        Transfer Mode = 0  I.E.  As Is       ******
+
+******        Transferring Shape, ShapeType = 2                      ******
+
+** WorkSession : Sending all data
+
+ Step File Name : CAD/S8.stp(24331 ents)  Write  Done
+
+
+*******************************************************************
+******        Statistics on Transfer (Write)                 ******
+
+*******************************************************************
+******        Transfer Mode = 0  I.E.  As Is       ******
+
+******        Transferring Shape, ShapeType = 2                      ******
+
+** WorkSession : Sending all data
+
+ Step File Name : CAD/R9.stp(24127 ents)  Write  Done
+
+
+*******************************************************************
+******        Statistics on Transfer (Write)                 ******
+
+*******************************************************************
+******        Transfer Mode = 0  I.E.  As Is       ******
+
+******        Transferring Shape, ShapeType = 2                      ******
+
+** WorkSession : Sending all data
+
+ Step File Name : CAD/S9.stp(24127 ents)  Write  Done
+
+
+*******************************************************************
+******        Statistics on Transfer (Write)                 ******
+
+*******************************************************************
+******        Transfer Mode = 0  I.E.  As Is       ******
+
+******        Transferring Shape, ShapeType = 2                      ******
+
+** WorkSession : Sending all data
+
+ Step File Name : CAD/R10.stp(24007 ents)  WritBUILD S10
+BUILD R11
+BUILD S11
+BUILD R12
+BUILD S12
+retry S12 0.2 AssertionError(('S12', 18.168062991361467))
+retry S12 0.28 AssertionError(('S12', 24.554532677885845))
+retry S12 0.15 AssertionError(('S12', 14.176507335942688))
+retry S12 0.32 AssertionError(('S12', 27.747758470895747))
+retry S12 0.23 AssertionError(('S12', 20.562991933017997))
+e  Done
+
+
+*******************************************************************
+******        Statistics on Transfer (Write)                 ******
+
+*******************************************************************
+******        Transfer Mode = 0  I.E.  As Is       ******
+
+******        Transferring Shape, ShapeType = 2                      ******
+
+** WorkSession : Sending all data
+
+ Step File Name : CAD/S10.stp(7240 ents)  Write  Done
+
+
+*******************************************************************
+******        Statistics on Transfer (Write)                 ******
+
+*******************************************************************
+******        Transfer Mode = 0  I.E.  As Is       ******
+
+******        Transferring Shape, ShapeType = 2                      ******
+
+** WorkSession : Sending all data
+
+ Step File Name : CAD/R11.stp(7234 ents)  Write  Done
+
+
+*******************************************************************
+******        Statistics on Transfer (Write)                 ******
+
+*******************************************************************
+******        Transfer Mode = 0  I.E.  As Is       ******
+
+******        Transferring Shape, ShapeType = 2                      ******
+
+** WorkSession : Sending all data
+
+ Step File Name : CAD/S11.stp(7252 ents)  Write  Done
+
+
+*******************************************************************
+******        Statistics on Transfer (Write)                 ******
+
+*******************************************************************
+******        Transfer Mode = 0  I.E.  As Is       ******
+
+******        Transferring Shape, ShapeType = 2                      ******
+
+** WorkSession : Sending all data
+
+ Step File Name : CAD/R12.stp(7288 ents)  Write  Done
+
+
+*******************************************************************
+******        Statistics on Transfer (Write)                 ******
+
+*******************************************************************
+******        Transfer Mode = 0  I.E.  As Is       ******
+
+******        Transferring Shape, ShapeType = 2                      ******
+
+** WorkSession : Sending all data
+
+ Step File Name : CAD/S12.stp(9597 ents)  Write  Done
+
+
+*******************************************************************
+******        Statistics on Transfer (Write)                 ******
+
+*******************************************************************
+******        Transfer Mode = 0  I.E.  As Is       ******
+
+******        Transferring Shape, ShapeType = 2                      ******
+
+** WorkSession : Sending all data
+
+ Step File Name : CAD/S12.stp(9635 ents)  Write  Done
+
+
+*******************************************************************
+******        Statistics on Transfer (Write)                 ******
+
+*******************************************************************
+******        Transfer Mode = 0  I.E.  As Is       ******
+
+******        Transferring Shape, ShapeType = 2                      ******
+
+** WorkSession : Sending all data
+
+ Step File Name : CAD/S12.stp(5011 ents)  Write  Done
+
+
+*******************************************************************
+******        Statistics on Transfer (Write)                 ******
+
+*******************************************************************
+******        Transfer Mode = 0  I.E.  As Is       ******
+
+******        Transferring Shape, ShapeType = 2                      ******
+
+** WorkSession : Sending all data
+
+ Step File Name : CAD/S12.stp(9635 ents)  Write  Done
+
+
+*******************************************************************
+******        Statistics on Transfer (Write)                 ******
+
+*******************************************************************
+******        Transfer Mode = 0  I.E.  As Is       ******
+
+******        Transferring Shape, ShapeType = 2                      ******
+
+** WorkSession : Sending all data
+
+ Step File Name : CAD/S12.stp(9594 ents)  Write  Done
+
+
+*******************************************************************
+******        Statistics on Transfer (Write)                 ******
+
+*************************************************************BUILD R13
+BUILD S13
+BUILD R14
+BUILD S14
+BUILD R15
+retry R15 0.2 ValueError('not enough values to unpack (expected 1, got 0)')
+BUILD S15
+retry S15 0.2 AssertionError(('S15', 12.784807237045015))
+retry S15 0.28 AssertionError(('S15', 17.365451012826725))
+******
+******        Transfer Mode = 0  I.E.  As Is       ******
+
+******        Transferring Shape, ShapeType = 2                      ******
+
+** WorkSession : Sending all data
+
+ Step File Name : CAD/S12.stp(7231 ents)  Write  Done
+
+
+*******************************************************************
+******        Statistics on Transfer (Write)                 ******
+
+*******************************************************************
+******        Transfer Mode = 0  I.E.  As Is       ******
+
+******        Transferring Shape, ShapeType = 2                      ******
+
+** WorkSession : Sending all data
+
+ Step File Name : CAD/R13.stp(7240 ents)  Write  Done
+
+
+*******************************************************************
+******        Statistics on Transfer (Write)                 ******
+
+*******************************************************************
+******        Transfer Mode = 0  I.E.  As Is       ******
+
+******        Transferring Shape, ShapeType = 2                      ******
+
+** WorkSession : Sending all data
+
+ Step File Name : CAD/S13.stp(7192 ents)  Write  Done
+
+
+*******************************************************************
+******        Statistics on Transfer (Write)                 ******
+
+*******************************************************************
+******        Transfer Mode = 0  I.E.  As Is       ******
+
+******        Transferring Shape, ShapeType = 2                      ******
+
+** WorkSession : Sending all data
+
+ Step File Name : CAD/R14.stp(7249 ents)  Write  Done
+
+
+*******************************************************************
+******        Statistics on Transfer (Write)                 ******
+
+*******************************************************************
+******        Transfer Mode = 0  I.E.  As Is       ******
+
+******        Transferring Shape, ShapeType = 2                      ******
+
+** WorkSession : Sending all data
+
+ Step File Name : CAD/S14.stp(4462 ents)  Write  Done
+
+
+*******************************************************************
+******        Statistics on Transfer (Write)                 ******
+
+*******************************************************************
+******        Transfer Mode = 0  I.E.  As Is       ******
+
+******        Transferring Shape, ShapeType = 2                      ******
+
+** WorkSession : Sending all data
+
+ Step File Name : CAD/R15.stp(7222 ents)  Write  Done
+
+
+*******************************************************************
+******        Statistics on Transfer (Write)                 ******
+
+*******************************************************************
+******        Transfer Mode = 0  I.E.  As Is       ******
+
+******        Transferring Shape, ShapeType = 2                      ******
+
+** WorkSession : Sending all data
+
+ Step File Name : CAD/S15.stp(9475 ents)  Write  Done
+
+
+*******************************************************************
+******        Statistics on Transfer (Write)                 ******
+
+*******************************************************************
+******        Transfer Mode = 0  I.E.  As Is       ******
+
+******        Transferring Shape, ShapeType = 2                      ******
+
+** WorkSession : Sending all data
+
+ Step File Name : CAD/S15.stp(9448 ents)  Write  Done
+
+
+*******************************************************************
+******        Statistics on Transfer (Write)                 ******
+
+*******************************************************************
+******        Transfer Mode = 0  I.E.  As Is       ******
+
+******        Transferring Shape, ShapeType = 2                      ******
+
+** WorkSession : Sending all data
+
+ Step File Name : CAD/S15.stp(7094 ents)  Write  Done
+
+
+*******************************************************************
+******        Statistics on Transfer (Write)                 ******
+
+*******************************************************************
+******        Transfer Mode = 0  I.E.  As Is       ******
+
+******        Transferring Shape, ShapeType = 0                      ******
+
+** WorkSession : Sending all data
+
+ Step File Name : CAD/Final4_oPASS
+ne_per_row.stp(391100 ents)  Write  Done
+

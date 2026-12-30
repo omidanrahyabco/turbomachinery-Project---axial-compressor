@@ -1,0 +1,352 @@
+# encoding: utf-8
+# 2024 R2
+SetScriptVersion(Version="24.2.133")
+template1 = GetTemplate(
+    TemplateName="Fluid Flow",
+    Solver="CFX")
+system1 = template1.CreateSystem(Name="tehran_hot")
+system1.DisplayText = "tehran_hot"
+geometry1 = system1.GetContainer(ComponentName="Geometry")
+geometry1.SetFile(FilePath="C:/Users/Melika/Desktop/Comp M701JAC/comp X/RunR1/tehran_hot/passage.stp")
+meshComponent1 = system1.GetComponent(Name="Mesh")
+meshComponent1.Refresh()
+mesh1 = system1.GetContainer(ComponentName="Mesh")
+mesh1.Edit(Interactive=False)
+mesh1.SendCommand(
+    Command="""# Ansys Meshing 2024 R2 script (sent by cfd_journal.wbjn). Classifies the passage faces, creates the named
+# selections INLET, OUTLET, HUB, SHROUD, BLADE, PER1, PER2 and FLUID, sets CFD sizing / inflation and meshes.
+import math, json, os, traceback
+def wrap_angle(x,y): return (x+y/2.0)%y-y/2.0
+CASE = r\"R1\"
+INFO = json.loads(open(r\"C:\\Users\\Melika\\Desktop\\Comp M701JAC\\comp X\\RunR1\\tehran_hot\\info.json\").read())
+GLOBAL_MM, BLADE_MM, FIRST_MM, LAYERS = 16.0, 5.0, 0.02, 4
+log = open(r\"C:\\Users\\Melika\\Desktop\\Comp M701JAC\\comp X\\RunR1\\tehran_hot\\mesh_log.txt\", \"w\")
+def say(t):
+    log.write(str(t) + \"\\n\"); log.flush()
+try:
+    model = ExtAPI.DataModel.Project.Model
+    faces, bodies = [], []
+    for a in ExtAPI.DataModel.GeoData.Assemblies:
+        for p in a.Parts:
+            for b in p.Bodies:
+                bodies.append(b)
+                for f in b.Faces:
+                    faces.append(f)
+    say(str([(f.Id,f.Centroid[0],f.Area) for f in faces]))
+    assert len(faces)==15
+    scale=1000 if max(f.Area for f in faces)<1 else 1
+    sel={k:[] for k in ('HUB','SHROUD','PER1','PER2','INLET','OUTLET','BLADE')}
+    for f in faces:
+        x,y,z=[v*scale for v in f.Centroid];r=math.hypot(y,z);a=f.Area*scale**2
+        if x< -30:n='INLET'
+        elif x>300:n='OUTLET'
+        elif a>220000:n='PER1' if z<0 else 'PER2'
+        elif r<850:n='HUB'
+        elif r>1300 and a>5000:n='SHROUD'
+        else:n='BLADE'
+        sel[n].append(f)
+    say(str({n:[f.Id for f in v] for n,v in sel.items()}))
+    assert [len(sel[n]) for n in ['HUB','SHROUD','BLADE','PER1','PER2','INLET','OUTLET']]==[4,3,4,1,1,1,1]
+    ns = {}
+    def named(name, ids):
+        s = ExtAPI.SelectionManager.CreateSelectionInfo(SelectionTypeEnum.GeometryEntities)
+        s.Ids = ids
+        n = model.AddNamedSelection(); n.Location = s; n.Name = name
+        return s
+    for n, v in sel.items():
+        ns[n] = named(n, [f.Id for f in v])
+    ns[\"FLUID\"] = named(\"FLUID\", [b.Id for b in bodies])
+
+    mesh = model.Mesh
+    mesh.PhysicsPreference = MeshPhysicsPreferenceType.CFD
+    try:
+        mesh.SolverPreference = MeshSolverPreferenceType.CFX
+    except Exception as e:
+        say(\"solver preference not set: %s\" % e)
+    mesh.ElementSize = Quantity(\"%g [mm]\" % GLOBAL_MM)
+    sz = mesh.AddSizing(); sz.Location = ns[\"BLADE\"]; sz.ElementSize = Quantity(\"%g [mm]\" % BLADE_MM)
+    walls = ExtAPI.SelectionManager.CreateSelectionInfo(SelectionTypeEnum.GeometryEntities)
+    walls.Ids = [f.Id for f in sel[\"BLADE\"] + sel[\"HUB\"] + sel[\"SHROUD\"]]
+    inf = mesh.AddInflation()
+    inf.Location = ns[\"FLUID\"]
+    inf.BoundaryLocation = walls
+    say('automatic inflation option %s' % inf.InflationOption)
+    inf.MaximumLayers = LAYERS
+    inf.GrowthRate = 1.2
+    mesh.GenerateMesh()
+    say(\"mesh: %d nodes, %d elements\" % (mesh.Nodes, mesh.Elements))
+    say(\"done\")
+except Exception as e:
+    say(\"ERROR: %s\" % e); say(traceback.format_exc())
+log.close()
+
+
+
+
+""",
+    Language="Python")
+mesh1.Exit()
+meshComponent1.Update(AllDependencies=True)
+setup1 = system1.GetContainer(ComponentName="Setup")
+setup1.Edit(Interactive=False)
+setup1.SendCommand(Command="""LIBRARY:
+  MATERIAL: Air Ideal Gas
+    Material Description = Air Ideal Gas (constant Cp)
+    Material Group = Air Data, Calorically Perfect Ideal Gases
+    Option = Pure Substance
+    Thermodynamic State = Gas
+    PROPERTIES:
+      Option = General Material
+      EQUATION OF STATE:
+        Molar Mass = 28.96 [kg kmol^-1]
+        Option = Ideal Gas
+      END
+      SPECIFIC HEAT CAPACITY:
+        Option = Value
+        Specific Heat Capacity = 1.0044E+03 [J kg^-1 K^-1]
+        Specific Heat Type = Constant Pressure
+      END
+      REFERENCE STATE:
+        Option = Specified Point
+        Reference Pressure = 1 [atm]
+        Reference Specific Enthalpy = 0. [J/kg]
+        Reference Specific Entropy = 0. [J/kg/K]
+        Reference Temperature = 25 [C]
+      END
+      DYNAMIC VISCOSITY:
+        Dynamic Viscosity = 1.831E-05 [kg m^-1 s^-1]
+        Option = Value
+      END
+      THERMAL CONDUCTIVITY:
+        Option = Value
+        Thermal Conductivity = 2.61E-2 [W m^-1 K^-1]
+      END
+    END
+  END
+END
+FLOW: Flow Analysis 1
+  SOLUTION UNITS:
+    Angle Units = [rad]
+    Length Units = [m]
+    Mass Units = [kg]
+    Solid Angle Units = [sr]
+    Temperature Units = [K]
+    Time Units = [s]
+  END
+  ANALYSIS TYPE:
+    Option = Steady State
+    EXTERNAL SOLVER COUPLING:
+      Option = None
+    END
+  END
+  DOMAIN: R1tehranhot
+    Coord Frame = Coord 0
+    Domain Type = Fluid
+    Location = FLUID
+    BOUNDARY: INLET
+      Boundary Type = INLET
+      Frame Type = Stationary
+      Location = INLET
+      BOUNDARY CONDITIONS:
+        FLOW DIRECTION:
+          Option = Cylindrical Components
+          Unit Vector Axial Component = 0.8860418044686583
+          Unit Vector r Component = 0
+          Unit Vector Theta Component = 0.46360535019984805
+          AXIS DEFINITION:
+            Option = Coordinate Axis
+            Rotation Axis = Coord 0.1
+          END
+        END
+        FLOW REGIME:
+          Option = Subsonic
+        END
+        HEAT TRANSFER:
+          Option = Stationary Frame Total Temperature
+          Stationary Frame Total Temperature = 312.0388888888889 [K]
+        END
+        MASS AND MOMENTUM:
+          Option = Stationary Frame Total Pressure
+          Relative Pressure = 87356.49886920661 [Pa]
+        END
+        TURBULENCE:
+          Option = Medium Intensity and Eddy Viscosity Ratio
+        END
+      END
+    END
+    BOUNDARY: OUTLET
+      Boundary Type = OUTLET
+      Location = OUTLET
+      BOUNDARY CONDITIONS:
+        FLOW REGIME:
+          Option = Subsonic
+        END
+        MASS AND MOMENTUM:
+          Option = Average Static Pressure
+          Pressure Profile Blend = 0.05
+          Relative Pressure = 86692.85982152536 [Pa]
+        END
+        PRESSURE AVERAGING:
+          Option = Average Over Whole Outlet
+        END
+      END
+    END
+    BOUNDARY: HUB
+      Boundary Type = WALL
+      Location = HUB
+      BOUNDARY CONDITIONS:
+        HEAT TRANSFER:
+          Option = Adiabatic
+        END
+        MASS AND MOMENTUM:
+          Option = No Slip Wall
+        END
+        WALL ROUGHNESS:
+          Option = Smooth Wall
+        END
+      END
+    END
+    BOUNDARY: BLADE
+      Boundary Type = WALL
+      Location = BLADE
+      BOUNDARY CONDITIONS:
+        HEAT TRANSFER:
+          Option = Adiabatic
+        END
+        MASS AND MOMENTUM:
+          Option = No Slip Wall
+        END
+        WALL ROUGHNESS:
+          Option = Smooth Wall
+        END
+      END
+    END
+    BOUNDARY: SHROUD
+      Boundary Type = WALL
+      Location = SHROUD
+      BOUNDARY CONDITIONS:
+        HEAT TRANSFER:
+          Option = Adiabatic
+        END
+        MASS AND MOMENTUM:
+          Option = No Slip Wall
+          WALL VELOCITY:
+            Option = Counter Rotating Wall
+          END
+        END
+        WALL ROUGHNESS:
+          Option = Smooth Wall
+        END
+      END
+    END
+    DOMAIN MODELS:
+      BUOYANCY MODEL:
+        Option = Non Buoyant
+      END
+      DOMAIN MOTION:
+        Angular Velocity = 314.1593 [radian s^-1]
+        Option = Rotating
+        AXIS DEFINITION:
+          Option = Coordinate Axis
+          Rotation Axis = Coord 0.1
+        END
+      END
+      MESH DEFORMATION:
+        Option = None
+      END
+      REFERENCE PRESSURE:
+        Reference Pressure = 0 [Pa]
+      END
+    END
+    FLUID DEFINITION: Fluid 1
+      Material = Air Ideal Gas
+      Option = Material Library
+      MORPHOLOGY:
+        Option = Continuous Fluid
+      END
+    END
+    FLUID MODELS:
+      COMBUSTION MODEL:
+        Option = None
+      END
+      HEAT TRANSFER MODEL:
+        Include Viscous Work Term = On
+        Option = Total Energy
+      END
+      THERMAL RADIATION MODEL:
+        Option = None
+      END
+      TURBULENCE MODEL:
+        Option = SST
+      END
+      TURBULENT WALL FUNCTIONS:
+        Option = Automatic
+      END
+    END
+  END
+  DOMAIN INTERFACE: Periodic
+    Boundary List1 = Periodic Side 1
+    Boundary List2 = Periodic Side 2
+    Interface Type = Fluid Fluid
+    Interface Region List1 = PER1
+    Interface Region List2 = PER2
+    INTERFACE MODELS:
+      Option = Rotational Periodicity
+      AXIS DEFINITION:
+        Option = Coordinate Axis
+        Rotation Axis = Coord 0.1
+      END
+    END
+    MESH CONNECTION:
+      Option = GGI
+    END
+  END
+  INITIALISATION:
+    Option = Automatic
+    INITIAL CONDITIONS:
+      Velocity Type = Cartesian
+      CARTESIAN VELOCITY COMPONENTS:
+        Option = Automatic
+      END
+      STATIC PRESSURE:
+        Option = Automatic
+      END
+      TEMPERATURE:
+        Option = Automatic
+      END
+      TURBULENCE INITIAL CONDITIONS:
+        Option = Medium Intensity and Eddy Viscosity Ratio
+      END
+    END
+  END
+  OUTPUT CONTROL:
+    RESULTS:
+      File Compression Level = Default
+      Option = Standard
+    END
+  END
+  SOLVER CONTROL:
+    Turbulence Numerics = High Resolution
+    ADVECTION SCHEME:
+      Option = High Resolution
+    END
+    CONVERGENCE CONTROL:
+      Length Scale Option = Conservative
+      Maximum Number of Iterations = 300
+      Minimum Number of Iterations = 1
+      Timescale Control = Auto Timescale
+      Timescale Factor = 0.55
+    END
+    CONVERGENCE CRITERIA:
+      Residual Target = 1.E-5
+      Residual Type = RMS
+    END
+    DYNAMIC MODEL CONTROL:
+      Global Dynamic Model Control = On
+    END
+  END
+END
+""")
+setup1.SendCommand(Command=">writeCaseFile filename=C:/Users/Melika/Desktop/Comp M701JAC/comp X/RunR1/tehran_hot/case.def,operation=write def file")
+setup1.Exit()
+Save(Overwrite=True)

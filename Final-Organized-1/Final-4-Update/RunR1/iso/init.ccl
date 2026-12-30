@@ -1,0 +1,23 @@
+FLOW: Flow Analysis 1
+  INITIALISATION:
+    Option = Automatic
+    Frame Type = Stationary
+    INITIAL CONDITIONS:
+      Velocity Type = Cartesian
+      CARTESIAN VELOCITY COMPONENTS:
+        Option = Automatic with Value
+        U = (194.470541 [m s^-1]+-10.043847 [m s^-1]*(0.5+0.5*tanh((x-0.13431 [m])/0.06 [m])))
+        V = -1*(101.753194 [m s^-1]+106.043415 [m s^-1]*(0.5+0.5*tanh((x-0.13431 [m])/0.06 [m])))*z/sqrt(y^2+z^2)
+        W = (101.753194 [m s^-1]+106.043415 [m s^-1]*(0.5+0.5*tanh((x-0.13431 [m])/0.06 [m])))*y/sqrt(y^2+z^2)
+      END
+      STATIC PRESSURE:
+        Option = Automatic with Value
+        Relative Pressure = (74267.766627 [Pa]+21433.182864999995 [Pa]*(0.5+0.5*tanh((x-0.13431 [m])/0.06 [m])))
+      END
+      TEMPERATURE:
+        Option = Automatic with Value
+        Temperature = (264.218681 [K]+21.36496299999999 [K]*(0.5+0.5*tanh((x-0.13431 [m])/0.06 [m])))
+      END
+    END
+  END
+END

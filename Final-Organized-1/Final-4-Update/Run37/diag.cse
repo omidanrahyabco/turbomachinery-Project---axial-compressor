@@ -1,0 +1,8 @@
+!open(OUT, ">C:/Users/Melika/Desktop/comp X/Run37/diag.txt");
+!foreach $loc ("INLET","OUTLET","HUB","BLADE","SHROUD") {
+!foreach $exp ("area()","areaAve(X)","areaAve(Y)","areaAve(Z)","areaAve(Pressure)","areaAve(Velocity u)","areaAve(Velocity v)","areaAve(Velocity w)","areaAve(Velocity in Stn Frame v)") {
+!($val,$u)=evaluate("$exp\@$loc");
+!print OUT "$loc $exp $val $u\n";
+!}
+!}
+!close(OUT);

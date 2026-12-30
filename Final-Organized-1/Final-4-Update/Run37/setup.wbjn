@@ -1,0 +1,24 @@
+SetScriptVersion(Version="24.2")
+import os,traceback
+b=r"C:\Users\Melika\Desktop\comp X\Run37"
+f=open(b+"/steps.log","a")
+def log(x):
+ f.write(str(x)+"\n");f.flush()
+try:
+ if not GetAllSystems(): Open(FilePath=b+"/M701JAC_CFD.wbpj")
+ s=GetAllSystems()[0]
+ log(s.Name)
+ setup=s.GetContainer(ComponentName="Setup")
+ setup.Edit(Interactive=False)
+ log("opened")
+ setup.SendCommand(Command=open(b+"/Rotor37/setup_p125k.ccl").read())
+ log("sent")
+ setup.SendCommand(Command=">writeCaseFile filename="+b.replace("\\","/")+"/r125.def,operation=write def file")
+ log("write")
+ setup.Exit()
+ Save(Overwrite=True)
+ log("saved")
+except:
+ log(traceback.format_exc())
+for m in GetMessages():log(m.Summary)
+f.close()

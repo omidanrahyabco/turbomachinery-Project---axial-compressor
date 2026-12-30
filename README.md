@@ -1,13 +1,31 @@
-# Phase 3 · M701JAC final design
+# Axial compressor design · From catalog to CAD
 
 **Alireza Bayati and Melika Bali** · Supervised by **Dr. Nader Montazerin**  
 Department of Mechanical Engineering · Amirkabir University of Technology (Tehran Polytechnic) · Turbomachinery, 2026
 
-[Overview](https://github.com/omidanrahyabco/turbomachinery-Project---axial-compressor/tree/main) · [Phase 1 · Proposal](https://github.com/omidanrahyabco/turbomachinery-Project---axial-compressor/tree/phase-1) · [Phase 2 · Analysis](https://github.com/omidanrahyabco/turbomachinery-Project---axial-compressor/tree/phase-2) · [Phase 3 · Final design](https://github.com/omidanrahyabco/turbomachinery-Project---axial-compressor/tree/phase-3-final)
-
 How much of a compressor can we design from a manufacturer’s performance table? We followed that question from a first estimate of air flow to a rotating 3D assembly, then checked individual blade rows against flow simulations.
 
 [Watch the 2:58 film](phase%203%20video/M701JAC_Final.mp4) · [Download the interactive lab](https://github.com/omidanrahyabco/turbomachinery-Project---axial-compressor/raw/refs/heads/main/Axial%20Compressor%20Lab/build/Axial%20Compressor%20Lab.html) · [Final report in Persian](Final-Organized-1/Final-4-Update/Results5/Report.pdf)
+
+[Overview](https://github.com/omidanrahyabco/turbomachinery-Project---axial-compressor/tree/main) · [Phase 1 · Proposal](https://github.com/omidanrahyabco/turbomachinery-Project---axial-compressor/tree/phase-1) · [Phase 2 · Analysis](https://github.com/omidanrahyabco/turbomachinery-Project---axial-compressor/tree/phase-2) · [Phase 3 · Final design](https://github.com/omidanrahyabco/turbomachinery-Project---axial-compressor/tree/phase-3-final)
+
+## October 16 · Choosing a starting point
+
+We began with the **MAPNA MGT-70(3)**. Its 16 stages and 12:1 pressure ratio gave us a way to connect velocity triangles to a complete machine. We used the proposal to document our assumptions and made a silent animation showing how the moving blades add energy and the stationary vanes recover static pressure.
+
+[Proposal PDF](proposal/Axial_Compressor_Project_Proposal_preview.pdf) · [Original video](video/Axial_Compressor_AI_Explainer.mp4) · [Proposal calculations](proposal/source/) · [Animation source](video/source/)
+
+![The original compressor animation from the Phase 1 proposal](proposal/source/fig/fig7_video.jpg)
+
+## October 28 to November 13 · Changing the design target
+
+We switched to the **Mitsubishi Power M701JAC** for a harder aerodynamic problem. It compresses air to 25 times inlet total pressure in just 15 stages. The equivalent average pressure ratio per stage rises from 1.17 to 1.24. That raised a practical question. How fast would the air move relative to the first rotor tips?
+
+We reviewed the original assumptions, used temperature-dependent air properties and compared annulus designs. Our November 6 report follows the calculation from inlet mass flow to stage loading and velocity triangles. The course notes and November study guide accompany this phase.
+
+[Phase 2 report](m701jac/report2/M701JAC_Report2.pdf) · [Assumption audit](m701jac/docs/ASSUMPTIONS_AUDIT.md) · [Calculation script](m701jac/report2/report2_calc.py) · [Study guide](study_guide/Axial_Compressor_Study_Guide.pdf)
+
+![Comparison of constant mean diameter and constant tip diameter](m701jac/report2/fig3_annulus.png)
 
 ## December 19 to 28 · From design candidates to blades
 

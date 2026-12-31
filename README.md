@@ -7,6 +7,10 @@ How much of a compressor can we design from a manufacturer’s performance table
 
 [Watch the 2:58 film](phase%203%20video/M701JAC_Final.mp4) · [Download the interactive lab](https://github.com/omidanrahyabco/turbomachinery-Project---axial-compressor/raw/refs/heads/main/Axial%20Compressor%20Lab/build/Axial%20Compressor%20Lab.html) · [Final report in Persian](Final-Organized-1/Final-4-Update/Results5/Report.pdf)
 
+**Class presentation** · [Download the animated PowerPoint](https://github.com/omidanrahyabco/turbomachinery-Project---axial-compressor/raw/refs/heads/main/Presentation/AXIAL-Click.pptx) · [Download the Persian rehearsal guide](https://github.com/omidanrahyabco/turbomachinery-Project---axial-compressor/raw/refs/heads/main/Presentation/AXIAL-Click-Guide.html)
+
+Start Slide Show mode in PowerPoint and click through the calculations, from Euler’s equation to the Python search across 4,096 designs. Save the HTML guide and open it in a browser for slide previews, speaking notes and practice questions.
+
 [Overview](https://github.com/omidanrahyabco/turbomachinery-Project---axial-compressor/tree/main) · [Phase 1 · Proposal](https://github.com/omidanrahyabco/turbomachinery-Project---axial-compressor/tree/phase-1) · [Phase 2 · Analysis](https://github.com/omidanrahyabco/turbomachinery-Project---axial-compressor/tree/phase-2) · [Phase 3 · Final design](https://github.com/omidanrahyabco/turbomachinery-Project---axial-compressor/tree/phase-3-final)
 
 ## October 16 · Choosing a starting point

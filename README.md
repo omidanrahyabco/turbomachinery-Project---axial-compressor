@@ -5,6 +5,14 @@ Department of Mechanical Engineering · Amirkabir University of Technology (Tehr
 
 How much of a compressor can we design from a manufacturer’s performance table? We followed that question from a first estimate of air flow to a rotating 3D assembly, then checked individual blade rows against flow simulations.
 
+## Design7 English report and assembly
+
+[Read the 33-page PDF](Design7-Report/Report/M701JAC.pdf) · [Download Word](https://github.com/omidanrahyabco/turbomachinery-Project---axial-compressor/raw/refs/heads/main/Design7-Report/Report/M701JAC.docx) · [Download SOLIDWORKS with all parts](https://github.com/omidanrahyabco/turbomachinery-Project---axial-compressor/raw/refs/heads/main/Design7-Report/Design7-Views.zip) · [Download the flow viewer](https://github.com/omidanrahyabco/turbomachinery-Project---axial-compressor/raw/refs/heads/main/Design7-Report/Interactive/FlowPath.html)
+
+[Assembly and parts](Design7-Report/SolidWorks/) · [Full render](Design7-Report/Figures/Hero.png) · [Blade detail](Design7-Report/Figures/Close.png) · [SOLIDWORKS view](Design7-Report/Figures/SW.png) · [CFX fields and stage diagrams](Design7-Report/README.md#figures-and-data)
+
+Extract the ZIP before opening D7_View.SLDASM. The assembly illustrates the blade layout with a reconstructed hub and inlet vanes. Open FlowPath.html locally to step through the 31 row exits.
+
 [Watch the 2:58 film](phase%203%20video/M701JAC_Final.mp4) · [Download the interactive lab](https://github.com/omidanrahyabco/turbomachinery-Project---axial-compressor/raw/refs/heads/main/Axial%20Compressor%20Lab/build/Axial%20Compressor%20Lab.html) · [Final report in Persian](Final-Organized-1/Final-4-Update/Results5/Report.pdf)
 
 **Class presentation** · [Download the animated PowerPoint](https://github.com/omidanrahyabco/turbomachinery-Project---axial-compressor/raw/refs/heads/main/Presentation/AXIAL-Rotor.pptx) · [Download the Persian rehearsal guide](https://github.com/omidanrahyabco/turbomachinery-Project---axial-compressor/raw/refs/heads/main/Presentation/AXIAL-Rotor-Guide.html)
@@ -51,11 +59,11 @@ The detailed loss model predicted choking at the original design flow. We iterat
 | Overall pressure ratio | 25:1 | Calibration target |
 | Inlet air flow | 744.65 kg/s | Exhaust flow less calculated fuel flow |
 | Compressor discharge total temperature | 496.2 °C | Mean-line prediction |
-| Compressor shaft demand | 374.62 MW | Calculated air enthalpy rise |
+| Compressor shaft demand | 374.68 MW | Design7 calculated air enthalpy rise |
 
 The design is an academic reconstruction. Multiple geometries can match the published performance. The CFD archive covers three NASA Rotor 37 benchmark points and four independent CFX runs for the first two rotors at ISO and hot Tehran conditions. These runs leave the coupled 15-stage flow field unverified.
 
-[Performance table](Final-Organized-1/Final-4/results/performance_summary.csv) · [Mechanical analysis](Final-Organized-1/ANSYS/Mechanical/) · [CFX comparison](Final-Organized-1/Final-4-Update/Results5/comparison.csv) · [CFD report](Final-Organized-1/Final-4-Update/Results5/CFX.pdf) · [Open questions](Final-Organized-1/Final-4-Update/Results5/Status.md)
+[Design7 performance](Final-Organized-1/Final-4-Update/Design7/results/performance_summary.csv) · [Earlier performance table](Final-Organized-1/Final-4/results/performance_summary.csv) · [Mechanical analysis](Final-Organized-1/ANSYS/Mechanical/) · [CFX comparison](Final-Organized-1/Final-4-Update/Results5/comparison.csv) · [CFD report](Final-Organized-1/Final-4-Update/Results5/CFX.pdf) · [Open questions](Final-Organized-1/Final-4-Update/Results5/Status.md)
 
 ### Explore the design
 

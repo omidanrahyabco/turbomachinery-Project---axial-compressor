@@ -1,0 +1,17 @@
+M701JAC | Technical booklet | Design 7
+Extract to a short path. Run from the extracted root with Python 3.12, NumPy, SciPy, Matplotlib and Cantera 3.2. Use a working copy as these commands overwrite derived tables. Optional STEP audit requires cadquery-ocp.
+Source snapshot 509ee290d1d5459bf8e7460a1c582ed15676e519. See outputs/LinkAudit.csv for links. Git paths checked against repository tree. Public HTTP checks refer to base resources.
+
+The 30 representative blade solids are in work/review/Final-Organized-1/Final-4-Update/Design7/CAD. The FE grid interpolates 11 Design7 sections per blade. Consult work/cad_check.csv for the STEP topology audit. The structure is a clamped blade. See the booklet for loads, material choices and omissions. Modes and stress screens do not certify life or operation. No earlier modal files used.
+Commands in order (mesh counts along chord, span and thickness)
+python work/newfea.py 12 10 1 iso
+python work/newfea.py 16 12 2 iso
+python work/newfea.py 16 12 2 tehran_hot
+python work/refine7.py
+python work/result7.py
+python work/tempcurve.py
+python work/plots7.py
+python work/plates.py
+
+Check 30 rows in each Design7_*.csv. Refinement.csv contains six additional local checks. NPZ mode shapes illustrate the first mesh at ISO. Use the refined frequency tables for comparisons. The annual humidity is fixed for the temperature sweep. The inherited MW_net column describes generator terminal output before station auxiliaries.
+Only R1 and R2 have CFX passage samples at ISO and hot Tehran. Archived fields are supplied for inspection. Remaining stages use row models. For the optional calculation audit run python outputs/Review509/replay.py work/review. Use 100 times the difference between eta_saved and matched_eta for a like-for-like efficiency comparison, as the diagnostic matched_delta_pts uses a constant gamma convention. The numerical tables and illustrated stage sheets accompany the Word and PDF files distributed separately.

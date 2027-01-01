@@ -5,7 +5,17 @@ Department of Mechanical Engineering · Amirkabir University of Technology (Tehr
 
 How much of a compressor can we design from a manufacturer’s performance table? We followed that question from a first estimate of air flow to a rotating 3D assembly, then checked individual blade rows against flow simulations.
 
-## Design7 English report and assembly
+## Design7 technical booklet · 59 pages
+
+[Read the PDF](Design7-Booklet/Report/M701JAC-Technical-Booklet.pdf) · [Download Word](https://github.com/omidanrahyabco/turbomachinery-Project---axial-compressor/raw/refs/heads/main/Design7-Booklet/Report/M701JAC-Technical-Booklet.docx) · [Download all calculations, geometry and results (ZIP, 75 MB)](https://github.com/omidanrahyabco/turbomachinery-Project---axial-compressor/raw/refs/heads/main/Design7-Booklet/Design7-Engineering-Supplement.zip)
+
+[Stage atlas](Design7-Booklet/Stages/) · [Numerical results](Design7-Booklet/Results/) · [Python code](Design7-Booklet/Code/) · [Figures](Design7-Booklet/Figures/) · [Link audit](Design7-Booklet/Results/LinkAudit.csv)
+
+The revised edition covers all 15 stages and computes eight modes for each of the 30 Design7 blade rows at ISO and hot Tehran conditions. The four archived CFX cases cover R1 and R2. Other stages use mean-line analysis. The structural results screen individual blades for further testing.
+
+[Explore the analysis guide](Design7-Booklet/README.md) · [ISO results](Design7-Booklet/Results/Design7_iso_16_2.csv) · [Hot Tehran results](Design7-Booklet/Results/Design7_tehran_hot_16_2.csv) · [Temperature curves](Design7-Booklet/Results/TemperatureRating.csv)
+
+## SOLIDWORKS assembly, viewer and previous 33-page edition
 
 [Read the 33-page PDF](Design7-Report/Report/M701JAC.pdf) · [Download Word](https://github.com/omidanrahyabco/turbomachinery-Project---axial-compressor/raw/refs/heads/main/Design7-Report/Report/M701JAC.docx) · [Download SOLIDWORKS with all parts](https://github.com/omidanrahyabco/turbomachinery-Project---axial-compressor/raw/refs/heads/main/Design7-Report/Design7-Views.zip) · [Download the flow viewer](https://github.com/omidanrahyabco/turbomachinery-Project---axial-compressor/raw/refs/heads/main/Design7-Report/Interactive/FlowPath.html)
 
